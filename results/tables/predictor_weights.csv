@@ -1,0 +1,274 @@
+"state","predictor","weight"
+"Alabama","lnincome",0.274568311696759
+"Alabama","age15to24",0.107287598346884
+"Alabama","retprice",0.000446049213581245
+"Alabama","special.beer.1984.1988",0.13187712628084
+"Alabama","special.cigsale.1988",0.034577454778423
+"Alabama","special.cigsale.1980",0.0549553633830569
+"Alabama","special.cigsale.1975",0.396288096300456
+"Arkansas","lnincome",0.000970166943980939
+"Arkansas","age15to24",0.0050233179734538
+"Arkansas","retprice",0.00163864003649577
+"Arkansas","special.beer.1984.1988",0.0388798081619528
+"Arkansas","special.cigsale.1988",0.309246565031842
+"Arkansas","special.cigsale.1980",0.100760079613177
+"Arkansas","special.cigsale.1975",0.543481422239098
+"California","lnincome",0.000227738813040904
+"California","age15to24",0.0114990838968303
+"California","retprice",0.0769080665693206
+"California","special.beer.1984.1988",0.0195884514115183
+"California","special.cigsale.1988",0.0279523125096224
+"California","special.cigsale.1980",0.391360358248921
+"California","special.cigsale.1975",0.472463988550746
+"Colorado","lnincome",0.054991383947469
+"Colorado","age15to24",0.00101713961167354
+"Colorado","retprice",0.0369933432111256
+"Colorado","special.beer.1984.1988",0.197513325907557
+"Colorado","special.cigsale.1988",0.103039060754737
+"Colorado","special.cigsale.1980",0.584306767164495
+"Colorado","special.cigsale.1975",0.0221389794029427
+"Connecticut","lnincome",0.180807045113795
+"Connecticut","age15to24",0.269701647982434
+"Connecticut","retprice",0.108844807260689
+"Connecticut","special.beer.1984.1988",0.216184142075602
+"Connecticut","special.cigsale.1988",0.10766857076422
+"Connecticut","special.cigsale.1980",0.0474851824915351
+"Connecticut","special.cigsale.1975",0.0693086043117247
+"Delaware","lnincome",0.0513973740726156
+"Delaware","age15to24",1.2074968287196e-11
+"Delaware","retprice",0.00768865795178333
+"Delaware","special.beer.1984.1988",0.0207501025335086
+"Delaware","special.cigsale.1988",0.00030058001529887
+"Delaware","special.cigsale.1980",0.399841340857845
+"Delaware","special.cigsale.1975",0.520021944556873
+"Georgia","lnincome",0.0838779469366881
+"Georgia","age15to24",0.000734990015080001
+"Georgia","retprice",0.00111269662518906
+"Georgia","special.beer.1984.1988",0.0773459666897066
+"Georgia","special.cigsale.1988",0.123950591350172
+"Georgia","special.cigsale.1980",0.0197594393865657
+"Georgia","special.cigsale.1975",0.693218368996598
+"Idaho","lnincome",0.00492903231091345
+"Idaho","age15to24",1.69365321945366e-06
+"Idaho","retprice",0.000585891760168312
+"Idaho","special.beer.1984.1988",1.9601827904994e-06
+"Idaho","special.cigsale.1988",0.00308328641740057
+"Idaho","special.cigsale.1980",0.161712833635098
+"Idaho","special.cigsale.1975",0.829685302040409
+"Illinois","lnincome",0.355430449945552
+"Illinois","age15to24",0.12691269895727
+"Illinois","retprice",0.0223890668872921
+"Illinois","special.beer.1984.1988",0.260040765060666
+"Illinois","special.cigsale.1988",0.187538670352802
+"Illinois","special.cigsale.1980",0.00218613582626101
+"Illinois","special.cigsale.1975",0.0455022129701561
+"Indiana","lnincome",0.0769498553484921
+"Indiana","age15to24",0.163514231779653
+"Indiana","retprice",0.109910804673194
+"Indiana","special.beer.1984.1988",0.124617435748379
+"Indiana","special.cigsale.1988",0.00533547889405741
+"Indiana","special.cigsale.1980",0.00704328385086699
+"Indiana","special.cigsale.1975",0.512628909705358
+"Iowa","lnincome",0.0058302729275018
+"Iowa","age15to24",0.158990685108292
+"Iowa","retprice",0.19096169166928
+"Iowa","special.beer.1984.1988",0.0296405417950284
+"Iowa","special.cigsale.1988",0.381501497710348
+"Iowa","special.cigsale.1980",0.217616312397476
+"Iowa","special.cigsale.1975",0.0154589983920739
+"Kansas","lnincome",1.97502110491514e-05
+"Kansas","age15to24",0.0214362426077281
+"Kansas","retprice",0.179364126437054
+"Kansas","special.beer.1984.1988",0.29623848357406
+"Kansas","special.cigsale.1988",0.0488236088383527
+"Kansas","special.cigsale.1980",0.162892280267021
+"Kansas","special.cigsale.1975",0.291225508064736
+"Kentucky","lnincome",0.00225264859806623
+"Kentucky","age15to24",0.405157057038866
+"Kentucky","retprice",0.00117588605347615
+"Kentucky","special.beer.1984.1988",0.00302459514932693
+"Kentucky","special.cigsale.1988",0.0194752154034016
+"Kentucky","special.cigsale.1980",0.00381911285455654
+"Kentucky","special.cigsale.1975",0.565095484902306
+"Louisiana","lnincome",0.000748712677401974
+"Louisiana","age15to24",0.000831148279320286
+"Louisiana","retprice",0.00245032821631063
+"Louisiana","special.beer.1984.1988",0.000207551539685978
+"Louisiana","special.cigsale.1988",0.359278500262359
+"Louisiana","special.cigsale.1980",0.10583639123205
+"Louisiana","special.cigsale.1975",0.530647367792872
+"Maine","lnincome",0.0740392882251325
+"Maine","age15to24",5.6103626344375e-05
+"Maine","retprice",0.163389408254073
+"Maine","special.beer.1984.1988",0.0628571468525027
+"Maine","special.cigsale.1988",0.00398889528174735
+"Maine","special.cigsale.1980",0.00432507304626001
+"Maine","special.cigsale.1975",0.691344084713941
+"Minnesota","lnincome",0.203301129040524
+"Minnesota","age15to24",0.35645955044826
+"Minnesota","retprice",0.0455499203827577
+"Minnesota","special.beer.1984.1988",0.0160143786542308
+"Minnesota","special.cigsale.1988",0.00363019192794727
+"Minnesota","special.cigsale.1980",0.374082351078255
+"Minnesota","special.cigsale.1975",0.000962478468024684
+"Mississippi","lnincome",0.00143699690246767
+"Mississippi","age15to24",0.00186809692769692
+"Mississippi","retprice",0.000409885450140828
+"Mississippi","special.beer.1984.1988",0.593354671835223
+"Mississippi","special.cigsale.1988",0.29823061104176
+"Mississippi","special.cigsale.1980",0.059920218811812
+"Mississippi","special.cigsale.1975",0.0447795190309005
+"Missouri","lnincome",0.000136289060080702
+"Missouri","age15to24",0.244982103606023
+"Missouri","retprice",0.0152357040272493
+"Missouri","special.beer.1984.1988",0.0133596166173431
+"Missouri","special.cigsale.1988",0.136885897037831
+"Missouri","special.cigsale.1980",0.322799280925766
+"Missouri","special.cigsale.1975",0.266601108725707
+"Montana","lnincome",0.000257449648092006
+"Montana","age15to24",2.4567866784061e-05
+"Montana","retprice",0.00164022163815598
+"Montana","special.beer.1984.1988",0.00122183799471501
+"Montana","special.cigsale.1988",0.0452988900482189
+"Montana","special.cigsale.1980",0.411002261089277
+"Montana","special.cigsale.1975",0.540554771714757
+"Nebraska","lnincome",0.00391221873124439
+"Nebraska","age15to24",0.000568749863991144
+"Nebraska","retprice",0.0336201253419882
+"Nebraska","special.beer.1984.1988",0.00432095787576011
+"Nebraska","special.cigsale.1988",0.0720075084888852
+"Nebraska","special.cigsale.1980",0.382960402945913
+"Nebraska","special.cigsale.1975",0.502610036752218
+"Nevada","lnincome",0.00146109323141681
+"Nevada","age15to24",1.13232040355421e-10
+"Nevada","retprice",1.81129086989082e-10
+"Nevada","special.beer.1984.1988",0.000772529547355501
+"Nevada","special.cigsale.1988",6.02692015037343e-09
+"Nevada","special.cigsale.1980",0.94798373902742
+"Nevada","special.cigsale.1975",0.049782631872527
+"New Hampshire","lnincome",0.0163813984316566
+"New Hampshire","age15to24",0.0910161686496514
+"New Hampshire","retprice",0.0110882499964685
+"New Hampshire","special.beer.1984.1988",0.00923233586047907
+"New Hampshire","special.cigsale.1988",0.302559324839408
+"New Hampshire","special.cigsale.1980",0.343210930986128
+"New Hampshire","special.cigsale.1975",0.226511591236208
+"New Mexico","lnincome",0.103141763944684
+"New Mexico","age15to24",1.98139758310241e-06
+"New Mexico","retprice",0.113747682347652
+"New Mexico","special.beer.1984.1988",0.000128884120594725
+"New Mexico","special.cigsale.1988",0.0698178141686098
+"New Mexico","special.cigsale.1980",0.711361072346411
+"New Mexico","special.cigsale.1975",0.00180080167446552
+"North Carolina","lnincome",0.00713572512551376
+"North Carolina","age15to24",2.58742028643188e-06
+"North Carolina","retprice",0.000161514964873861
+"North Carolina","special.beer.1984.1988",0.00412431266757225
+"North Carolina","special.cigsale.1988",0.0859640994182098
+"North Carolina","special.cigsale.1980",0.406079518208622
+"North Carolina","special.cigsale.1975",0.496532242194921
+"North Dakota","lnincome",0.00304013507301938
+"North Dakota","age15to24",0.000382113119993037
+"North Dakota","retprice",0.0554394141356067
+"North Dakota","special.beer.1984.1988",4.38873347019792e-07
+"North Dakota","special.cigsale.1988",0.069008544034957
+"North Dakota","special.cigsale.1980",0.377363467274343
+"North Dakota","special.cigsale.1975",0.494765887488734
+"Ohio","lnincome",0.0950107515256295
+"Ohio","age15to24",0.0666791813331632
+"Ohio","retprice",1.11922175131791e-10
+"Ohio","special.beer.1984.1988",0.000435324245390301
+"Ohio","special.cigsale.1988",0.0307726814226574
+"Ohio","special.cigsale.1980",0.582204410720271
+"Ohio","special.cigsale.1975",0.224897650640966
+"Oklahoma","lnincome",0.000319812339961732
+"Oklahoma","age15to24",0.000252903977094556
+"Oklahoma","retprice",0.000735113594543239
+"Oklahoma","special.beer.1984.1988",0.000884006122665823
+"Oklahoma","special.cigsale.1988",0.0200338046257038
+"Oklahoma","special.cigsale.1980",0.649236609467919
+"Oklahoma","special.cigsale.1975",0.328537749872112
+"Pennsylvania","lnincome",5.52323087776012e-05
+"Pennsylvania","age15to24",0.00177484845022388
+"Pennsylvania","retprice",0.000210175771180659
+"Pennsylvania","special.beer.1984.1988",2.68284539567039e-06
+"Pennsylvania","special.cigsale.1988",0.066993359698861
+"Pennsylvania","special.cigsale.1980",0.430578845042608
+"Pennsylvania","special.cigsale.1975",0.500384855882953
+"Rhode Island","lnincome",8.88932202679253e-10
+"Rhode Island","age15to24",0.067137885407669
+"Rhode Island","retprice",6.60148807111191e-05
+"Rhode Island","special.beer.1984.1988",4.32127382196688e-08
+"Rhode Island","special.cigsale.1988",0.0240362414441132
+"Rhode Island","special.cigsale.1980",0.407398302710417
+"Rhode Island","special.cigsale.1975",0.50136151145542
+"South Carolina","lnincome",0.0139157247923578
+"South Carolina","age15to24",0.00076251507666214
+"South Carolina","retprice",0.00315646642979292
+"South Carolina","special.beer.1984.1988",0.0157848214489467
+"South Carolina","special.cigsale.1988",0.0541220829507837
+"South Carolina","special.cigsale.1980",0.232029426981394
+"South Carolina","special.cigsale.1975",0.680228962320063
+"South Dakota","lnincome",0.360377183477466
+"South Dakota","age15to24",0.0838075046214914
+"South Dakota","retprice",0.201389957329005
+"South Dakota","special.beer.1984.1988",0.0881694488063916
+"South Dakota","special.cigsale.1988",0.254250085462009
+"South Dakota","special.cigsale.1980",0.0120013665394577
+"South Dakota","special.cigsale.1975",4.45376417936775e-06
+"Tennessee","lnincome",0.00113372853406999
+"Tennessee","age15to24",1.95378254660739e-06
+"Tennessee","retprice",0.000474722569301209
+"Tennessee","special.beer.1984.1988",1.02590026148888e-05
+"Tennessee","special.cigsale.1988",0.178318117980695
+"Tennessee","special.cigsale.1980",0.297298394926597
+"Tennessee","special.cigsale.1975",0.522762823204175
+"Texas","lnincome",0.00175705777876781
+"Texas","age15to24",0.000817689893188927
+"Texas","retprice",0.00229721961352415
+"Texas","special.beer.1984.1988",0.00195552467656536
+"Texas","special.cigsale.1988",0.0292224358303684
+"Texas","special.cigsale.1980",0.483696455659359
+"Texas","special.cigsale.1975",0.480253616548227
+"Utah","lnincome",7.68918609046319e-05
+"Utah","age15to24",0.000242538077404384
+"Utah","retprice",0.00294825907089885
+"Utah","special.beer.1984.1988",0.0237831057289688
+"Utah","special.cigsale.1988",0.0780749360706937
+"Utah","special.cigsale.1980",0.400606274909307
+"Utah","special.cigsale.1975",0.494267994281822
+"Vermont","lnincome",1.4764050556425e-05
+"Vermont","age15to24",0.00518267012188075
+"Vermont","retprice",1.18278121125258e-06
+"Vermont","special.beer.1984.1988",0.000289855931113221
+"Vermont","special.cigsale.1988",0.0027273660060883
+"Vermont","special.cigsale.1980",0.816186088444834
+"Vermont","special.cigsale.1975",0.175598072664316
+"Virginia","lnincome",0.000166697630173767
+"Virginia","age15to24",0.152172794276367
+"Virginia","retprice",0.0151011020950511
+"Virginia","special.beer.1984.1988",0.478910464438991
+"Virginia","special.cigsale.1988",0.302502196121778
+"Virginia","special.cigsale.1980",0.0473910145251913
+"Virginia","special.cigsale.1975",0.0037557309124477
+"West Virginia","lnincome",2.85372163801927e-07
+"West Virginia","age15to24",4.53622758954072e-08
+"West Virginia","retprice",4.31261558983981e-06
+"West Virginia","special.beer.1984.1988",0.0702902538168069
+"West Virginia","special.cigsale.1988",1.3057211340861e-05
+"West Virginia","special.cigsale.1980",0.418833038121148
+"West Virginia","special.cigsale.1975",0.510859007500675
+"Wisconsin","lnincome",0.0328808614312906
+"Wisconsin","age15to24",0.00012882342770416
+"Wisconsin","retprice",0.000797831672178554
+"Wisconsin","special.beer.1984.1988",2.54323494458007e-05
+"Wisconsin","special.cigsale.1988",0.0940647314429477
+"Wisconsin","special.cigsale.1980",0.432310123274822
+"Wisconsin","special.cigsale.1975",0.439792196401611
+"Wyoming","lnincome",0.0740809391564175
+"Wyoming","age15to24",0.0631485330494288
+"Wyoming","retprice",0.238712423636222
+"Wyoming","special.beer.1984.1988",0.000613323760852763
+"Wyoming","special.cigsale.1988",0.00701763665455138
+"Wyoming","special.cigsale.1980",0.0646620434126204
+"Wyoming","special.cigsale.1975",0.551765100329907

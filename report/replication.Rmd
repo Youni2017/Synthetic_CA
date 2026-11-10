@@ -1,0 +1,335 @@
+---
+title: "Replicating California's Proposition 99 Study"
+subtitle: "STAT 5900 project — Part 1: synthetic control and state placebos"
+date: "November 10, 2026"
+output:
+  html_document:
+    self_contained: true
+    toc: true
+    toc_depth: 2
+    number_sections: true
+    theme: readable
+  pdf_document:
+    latex_engine: xelatex
+    number_sections: true
+    keep_tex: false
+fontsize: 10pt
+geometry: margin=0.85in
+header-includes:
+  - \usepackage{float}
+  - \usepackage{booktabs}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo=FALSE, warning=FALSE, message=FALSE, fig.pos="!htbp", out.width="90%")
+read_table <- function(name) read.csv(file.path("results/tables", name), check.names=FALSE)
+stat <- read_table("placebo_statistics.csv")
+ca <- stat[stat$state=="California", ]
+balance <- read_table("predictor_balance.csv")
+weights <- read_table("donor_weights.csv")
+filters <- read_table("placebo_filters.csv")
+annual <- read_table("yearly_effects.csv")
+comparison <- read_table("published_comparison.csv")
+verification <- read_table("verification.csv")
+p_rank <- mean(stat$mspe_ratio >= ca$mspe_ratio)
+num <- function(x, digits=2) formatC(x, digits=digits, format="f")
+tab <- function(x, digits=2, caption=NULL) {
+  knitr::kable(x, digits=digits, row.names=FALSE, caption=caption, booktabs=TRUE)
+}
+fig <- function(name) knitr::include_graphics(
+  normalizePath(file.path("results/figures", paste0(name,".png"))),
+  auto_pdf=TRUE, rel_path=FALSE)
+```
+
+# Replication result
+
+Re-estimating the synthetic control model in Abadie, Diamond, and Hainmueller
+(2010, hereafter ADH) reproduces the paper's substantive result: cigarette sales
+in California fall substantially below their estimated counterfactual after
+Proposition 99. The fitted average effect over 1989–2000 is
+**`r num(ca$average_post_gap)` packs per person per year**, a
+**`r num(-ca$relative_change_percent,1)`% reduction** relative to synthetic
+California. The year-2000 effect is **`r num(ca$gap_2000)` packs**.
+California's post/pre mean squared prediction error (MSPE) ratio ranks
+**`r ca$ratio_rank` of 39**, with upper-tail placebo rank
+**`r num(p_rank,5)` (`r round(p_rank*39)`/39)**.
+
+The original paper reports almost 20 fewer packs on average, approximately 25%
+lower sales, about 26 fewer packs in 2000, and a ratio rank of 1/39.
+The results are a close numerical replication, rather than an exact reproduction
+of every printed coefficient or placebo cutoff count. All estimates below are
+computed from the data; published numbers appear separately for comparison.
+
+This completes the baseline synthetic control and in-space placebo analysis
+specified in the proposal. The difference-in-differences, alternative predictor
+and donor specifications, and bracketing analyses belong to the later extensions.
+
+# Data and estimation
+
+The input is the authors' `smoking.dta`, distributed with their Stata `synth`
+software. It has **1,209 state-year observations: California and 38 donors,
+1970–2000**. The outcome is annual tax-paid cigarette sales in packs divided by
+the state's total population. It measures sales, which can differ from actual
+consumption because of cross-border purchases and smuggling.
+
+The pre-treatment period is **1970–1988 (19 years)** and the post-treatment period
+is **1989–2000 (12 years)**. Proposition 99 passed in November 1988 and took effect
+in January 1989. The donor pool excludes Arizona, Florida, Massachusetts, and
+Oregon because of large tobacco-control programs; Alaska, Hawaii, Maryland,
+Michigan, New Jersey, New York, and Washington because of large cigarette-tax
+increases; and the District of Columbia. These exclusions match ADH Section 3.2.
+
+There are seven predictors: mean log income per capita, the population share
+aged 15–24, and mean cigarette retail price over **1980–1988**; mean per-capita
+beer consumption over **1984–1988**; and cigarette sales in **1975, 1980, and
+1988**. The beer window follows the note to ADH Table 1. Missing covariates outside
+these windows are retained in the panel but do not enter estimation. No values
+are interpolated or imputed. All outcome and selected predictor inputs are
+observed. The age share is multiplied by 100 only when displayed as a percentage.
+
+For predictor weights $V$, the nonnegative donor weights solve
+
+\[
+\widehat W(V)=\arg\min_{W\geq 0,\;\mathbf{1}'W=1}
+  (X_1-X_0W)'V(X_1-X_0W).
+\]
+
+The diagonal predictor weights are chosen to minimize pre-treatment outcome
+MSPE, $19^{-1}\sum_{t=1970}^{1988}(Y_{\mathrm{CA},t}-Y_{0t}\widehat W(V))^2$.
+The estimated annual effect is
+$\widehat\tau_t=Y_{\mathrm{CA},t}-\sum_j\widehat w_jY_{jt}$.
+A negative effect denotes a reduction in California's sales. The percentage
+reduction reported here is
+$-100\sum_{t=1989}^{2000}\widehat\tau_t/\sum_{t=1989}^{2000}\widehat Y_{\mathrm{CA},t}(0)$.
+
+Estimation uses **R `Synth` 1.1-10**, its predictor standardization and nested
+optimization, and `kernlab::ipop` with seven significant figures. The outer
+search compares Nelder–Mead, BFGS, and `nlminb` from Synth's equal-weight and
+regression-based starts, retaining the lowest pre-treatment loss. An additional
+Nelder–Mead refinement allows up to 10,000 iterations (relative tolerance
+$10^{-8}$), and is retained only if it improves the pre-treatment loss. Identical
+search settings are used for all 39 state assignments. If the seven-figure inner
+solver fails, the same search is retried at Synth's default five-figure precision;
+the actual precision is recorded for each state. Post-treatment data are not used
+to select donor or predictor weights. The verification script replaces all
+post-treatment outcomes and covariates with extreme values and confirms that
+the four optimizer input matrices remain identical for every assignment.
+These are local numerical searches; a global optimum is not guaranteed.
+The seven-figure solver required the documented fallback for
+`r paste(stat$state[stat$sigf_ipop_used!=7],collapse=", ")`.
+The refinement returned Nelder–Mead code 10 (simplex degeneracy) for
+`r sum(stat$refinement_code==10)` assignments; their best finite solutions were
+retained only when the re-solved model improved pre-MSPE. California's refinement
+returned code `r ca$refinement_code`. Every state’s status and actual solver
+precision are recorded in `placebo_statistics.csv`, with warnings preserved
+separately. These numerical limitations are part of the replication record.
+
+# Pre-treatment fit and donor composition
+
+```{r predictor-balance}
+b <- data.frame(Predictor=balance$predictor,
+                California=balance$replicated_california,
+                `Synthetic (replication)`=balance$replicated_synthetic,
+                `Synthetic (ADH)`=balance$published_synthetic,
+                check.names=FALSE)
+tab(b, caption="Pre-treatment predictor balance and the published synthetic values (ADH Table 1).")
+```
+
+The fitted pre-treatment **MSPE is `r num(ca$pre_mspe,3)`** and the **root MSPE
+is `r num(ca$pre_rmspe,3)` packs**. The maximum absolute annual pre-treatment
+gap is `r num(ca$max_abs_pre_gap,2)` packs. Prices, age composition, beer
+consumption, and selected lagged sales are closely matched; log income is less
+closely matched, as in the original paper. Good fit on these observed inputs
+supports the comparison but does not establish the absence of unobserved
+California-specific changes after 1988.
+
+```{r donor-weights}
+w <- weights[weights$published_weight>0 | weights$weight>=0.001, ]
+w <- w[order(-w$weight), ]
+tab(data.frame(State=w$donor_state, `Estimated weight`=w$weight,
+               `Published weight`=w$published_weight, check.names=FALSE),
+    digits=3, caption="Donors with published positive weights or estimated weights of at least 0.001 (ADH Table 2).")
+```
+
+The main contributing states are the same five reported by ADH: Colorado,
+Connecticut, Montana, Nevada, and Utah. Small differences in their weights are
+reported explicitly. All 38 unrounded donor weights, including tiny numerical
+weights on other states, are saved in `donor_weights.csv`; weights are neither
+rounded nor thresholded when computing effects.
+
+```{r paths, fig.cap="California closely tracks its synthetic control before treatment and diverges afterward (replication of ADH Figure 2)."}
+fig("figure2_paths")
+```
+
+# Post-treatment effects
+
+```{r gaps, fig.cap="Annual California-minus-synthetic gaps (replication of ADH Figure 3)."}
+fig("figure3_gaps")
+```
+
+The gap is negative in all `r sum(annual$gap[annual$year>=1989]<0)` post-treatment
+years. It is `r num(annual$gap[annual$year==1989])` packs in 1989 and
+`r num(ca$gap_2000)` packs in 2000. The estimated reduction generally grows over
+time. Averaged across the twelve post-treatment years, observed sales are
+`r num(mean(annual$observed[annual$year>=1989]))` packs, compared with a
+counterfactual `r num(mean(annual$synthetic[annual$year>=1989]))` packs per person
+per year. The `r num(ca$average_post_gap)`-pack difference is close to ADH's
+reported average of almost 20 packs.
+
+# In-space placebo analysis
+
+Each of the 38 donors is assigned a placebo intervention beginning in 1989 and
+its model is re-estimated with the same predictors, windows, and optimization
+settings. The pseudo-treated state is excluded from its own donors, and
+**California is added to its donor pool**, matching ADH Section 3.4. Thus each
+assignment uses 38 potential donors. California's actual outcome is used when
+it is a placebo donor, exactly as in the paper's procedure.
+
+For assignment $i$, define
+
+\[
+\operatorname{MSPE}_{i,\mathrm{pre}}=
+  \frac{1}{19}\sum_{t=1970}^{1988}\widehat\tau_{it}^{\,2},\qquad
+\operatorname{MSPE}_{i,\mathrm{post}}=
+  \frac{1}{12}\sum_{t=1989}^{2000}\widehat\tau_{it}^{\,2},\qquad
+R_i=\frac{\operatorname{MSPE}_{i,\mathrm{post}}}
+          {\operatorname{MSPE}_{i,\mathrm{pre}}}.
+\]
+
+The placebo median pre-treatment MSPE is
+`r num(median(stat$pre_mspe[stat$state!="California"]),2)` (ADH reports about 6).
+The state with the worst fit is `r stat$state[which.max(stat$pre_mspe)]`, with
+pre-treatment MSPE `r num(max(stat$pre_mspe),1)` (ADH reports about 3,437).
+Large post-treatment gaps from poorly fitted states are difficult to compare
+with California. Therefore the gap plots apply the paper's **20x, 5x, and 2x
+pre-MSPE cutoffs**. These thresholds use MSPE, not root MSPE.
+
+```{r placebo-counts}
+f <- data.frame(`Pre-MSPE cutoff`=filters$cutoff,
+                `Replicated placebo count`=filters$placebo_states,
+                `Published placebo count`=filters$published_placebo_count,
+                check.names=FALSE)
+tab(f, digits=0, caption="Placebos retained at each pre-fit cutoff; California is additional to each count.")
+```
+
+```{r placebo5, fig.cap="Placebo gaps restricted to states with pre-treatment MSPE no greater than five times California's (replication of ADH Figure 6)."}
+fig("figure6_placebos_5x")
+```
+
+All four placebo gap plots are supplied as PNG and PDF files. The all-state,
+20x, and 2x versions appear in the appendix. Differences from the paper's retained
+state counts reflect numerical differences in the fitted pre-treatment errors;
+the counts above are computed without forcing agreement with the paper.
+
+California's post-treatment MSPE is `r num(ca$post_mspe,2)`, giving a post/pre
+ratio of **`r num(ca$mspe_ratio,2)`**. The largest placebo ratio is
+`r num(max(stat$mspe_ratio[stat$state!="California"]),2)`.
+Using all 39 assignments, including California itself, the upper-tail rank
+statistic is
+
+\[
+p_{\mathrm{rank}}=\frac{\#\{i:R_i\geq R_{\mathrm{CA}}\}}{39}
+=\frac{`r sum(stat$mspe_ratio>=ca$mspe_ratio)`}{39}
+=`r num(p_rank,5)`.
+\]
+
+```{r ratios, fig.cap="Distribution of post/pre MSPE ratios, using all 38 placebos plus California (replication of ADH Figure 8)."}
+fig("figure8_mspe_ratios")
+```
+
+This reproduces the paper's ratio-based placebo conclusion. The ratio uses
+squared gaps and therefore is not a directional test of a reduction. The negative
+California gap establishes the estimated direction. Because Proposition 99 was
+not randomly assigned across states, the rank statistic should be interpreted as
+placebo evidence of an unusually large discrepancy, rather than an unconditional
+randomized-experiment p-value. Its causal interpretation still depends on a
+credible counterfactual, no important spillovers, and the absence of unaccounted
+California-specific changes.
+
+# Numerical agreement and reproducibility
+
+```{r comparison}
+c <- comparison
+c$replicated <- num(c$replicated,3)
+tab(data.frame(Quantity=c$quantity, `ADH report`=c$paper_description,
+               Replication=c$replicated, check.names=FALSE),
+    caption="Published headline findings and independently re-estimated results.")
+```
+
+The software implementation and numerical search do not recover exactly the
+printed donor weights or predictor balance. As a diagnostic, applying ADH's
+**rounded published weights** to the same sales panel gives an average gap of
+`r num(comparison$rounded_published_weight_benchmark[1])` packs, a year-2000 gap
+of `r num(comparison$rounded_published_weight_benchmark[2])` packs, pre-MSPE
+`r num(comparison$rounded_published_weight_benchmark[4],3)`, and an MSPE ratio of
+`r num(comparison$rounded_published_weight_benchmark[5],2)`. This benchmark shows
+that the archived sales panel and reported weights closely reconstruct the
+published magnitudes. **It is separate from the fitted estimator and is never
+used for the main effects or placebos.** The available inputs do not establish
+the exact cause of every numerical discrepancy.
+
+The full predictor table CSV also includes ADH's reported population-weighted
+control averages, clearly marked as published reference values, and a separately
+computed unweighted donor average. The distributed seven-variable dataset does
+not include population counts. Consequently, the original national comparison
+in ADH Figure 1 and an independent reconstruction of that population-weighted
+column are not claimed here. The fitted California and synthetic columns of
+Table 1, donor weights in Table 2, and Figures 2–8 are reproduced and compared.
+
+Run the analysis from the project root:
+
+```{bash, eval=FALSE, echo=TRUE}
+LC_ALL=C Rscript scripts/00_setup.R
+LC_ALL=C Rscript scripts/01_replicate.R
+LC_ALL=C Rscript scripts/02_build_report.R
+```
+
+The original Stata file and its SHA-256 checksum are retained. The pipeline saves
+all fitted objects, predictor weights, donor weights, annual outcomes and gaps,
+39-state placebo statistics, filter membership, optimizer warnings, analysis
+settings, and R session information. Matching checkpoints allow the same analysis
+to be rerun without refitting. The automated verification completed
+**`r nrow(verification)` checks, all passing**: panel dimensions and selected
+inputs are additionally checked before fitting; saved synthetic outcomes agree
+with the donor weights; pre-MSPE agrees with the optimizer's pre-treatment loss;
+weights form convex combinations; all 38 placebos include California as an
+eligible donor; and post-treatment changes cannot alter optimizer inputs.
+
+The replication supports proceeding to the proposal's later comparisons. It does
+not separately identify the cigarette-tax component, media campaigns, or
+subsequent California tobacco policies, and does not rule out displacement from
+tax-paid sales into untaxed purchases.
+
+# References
+
+Abadie, A., Diamond, A., and Hainmueller, J. (2010). Synthetic control methods
+for comparative case studies: Estimating the effect of California's tobacco
+control program. *Journal of the American Statistical Association*, 105(490),
+493–505. [doi:10.1198/jasa.2009.ap08746](https://doi.org/10.1198/jasa.2009.ap08746).
+The project-supplied PDF is the reference for specifications and published values.
+
+Abadie, A., Diamond, A., and Hainmueller, J. (2011). Synth: An R package for
+synthetic control methods in comparative case studies. *Journal of Statistical
+Software*, 42(13), 1–17. [doi:10.18637/jss.v042.i13](https://doi.org/10.18637/jss.v042.i13).
+
+Authors' software and data distribution:
+[j-hai/synth-stata](https://github.com/j-hai/synth-stata),
+[`s/smoking.dta`](https://raw.githubusercontent.com/j-hai/synth-stata/main/s/smoking.dta).
+R package: [Synth on CRAN](https://cran.r-project.org/package=Synth).
+Data provenance and original variable definitions appear in `data/README.md`.
+
+\newpage
+
+# Appendix: remaining placebo gap plots
+
+```{r placeboall, fig.cap="All 38 placebo states, without exclusions (replication of ADH Figure 4)."}
+fig("figure4_placebos_all")
+```
+
+```{r placebo20, fig.cap="Placebos with pre-MSPE no greater than 20 times California's (replication of ADH Figure 5)."}
+fig("figure5_placebos_20x")
+```
+
+```{r placebo2, fig.cap="Placebos with pre-MSPE no greater than twice California's (replication of ADH Figure 7)."}
+fig("figure7_placebos_2x")
+```

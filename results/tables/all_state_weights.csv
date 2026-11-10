@@ -1,0 +1,1483 @@
+"treated_state","donor_id","donor_state","weight"
+"Alabama",2,"Arkansas",0.358154891897173
+"Alabama",3,"California",0.000326440657874114
+"Alabama",4,"Colorado",0.000332735603994059
+"Alabama",5,"Connecticut",0.000547276147471925
+"Alabama",6,"Delaware",0.000615939015857037
+"Alabama",7,"Georgia",5.82124623501615e-06
+"Alabama",8,"Idaho",0.000202732720817711
+"Alabama",9,"Illinois",0.000382137997897547
+"Alabama",10,"Indiana",0.000568051549367585
+"Alabama",11,"Iowa",0.000477551188065842
+"Alabama",12,"Kansas",0.000626345091546001
+"Alabama",13,"Kentucky",0.00306203917640784
+"Alabama",14,"Louisiana",0.000845553433905124
+"Alabama",15,"Maine",0.000602905643319888
+"Alabama",16,"Minnesota",0.000509266262643564
+"Alabama",17,"Mississippi",0.0128834779693895
+"Alabama",18,"Missouri",0.000489278050597596
+"Alabama",19,"Montana",0.000249107294621886
+"Alabama",20,"Nebraska",0.000377151772473329
+"Alabama",21,"Nevada",4.00698410426282e-05
+"Alabama",22,"New Hampshire",2.52724916313064e-05
+"Alabama",23,"New Mexico",0.000282555198021936
+"Alabama",24,"North Carolina",0.000508185197623552
+"Alabama",25,"North Dakota",0.000524277912059513
+"Alabama",26,"Ohio",0.000538170130812348
+"Alabama",27,"Oklahoma",0.000870019956879922
+"Alabama",28,"Pennsylvania",0.000388568899359407
+"Alabama",29,"Rhode Island",0.00052372506340725
+"Alabama",30,"South Carolina",0.203977174896892
+"Alabama",31,"South Dakota",0.000547415235251232
+"Alabama",32,"Tennessee",0.222756805431393
+"Alabama",33,"Texas",0.000381104853921128
+"Alabama",34,"Utah",0.185159957405184
+"Alabama",35,"Vermont",0.000495304024439118
+"Alabama",36,"Virginia",0.000488300173045676
+"Alabama",37,"West Virginia",0.000589665929935518
+"Alabama",38,"Wisconsin",0.000282245129379616
+"Alabama",39,"Wyoming",0.000362478639078378
+"Arkansas",1,"Alabama",0.267194514045766
+"Arkansas",3,"California",8.94761322407903e-09
+"Arkansas",4,"Colorado",8.25121735537686e-09
+"Arkansas",5,"Connecticut",0.0119433914026697
+"Arkansas",6,"Delaware",5.27418027625356e-09
+"Arkansas",7,"Georgia",1.14645941784808e-09
+"Arkansas",8,"Idaho",1.93532299743444e-08
+"Arkansas",9,"Illinois",8.86408652412153e-09
+"Arkansas",10,"Indiana",5.18263451406331e-09
+"Arkansas",11,"Iowa",1.24022552290643e-08
+"Arkansas",12,"Kansas",4.00833117756534e-09
+"Arkansas",13,"Kentucky",1.85066116829011e-08
+"Arkansas",14,"Louisiana",7.06102613444126e-09
+"Arkansas",15,"Maine",3.89395655932865e-09
+"Arkansas",16,"Minnesota",1.24659432214848e-08
+"Arkansas",17,"Mississippi",7.19129682654099e-09
+"Arkansas",18,"Missouri",6.46453404720954e-09
+"Arkansas",19,"Montana",1.0025809451393e-08
+"Arkansas",20,"Nebraska",1.18489637644958e-08
+"Arkansas",21,"Nevada",4.03538545281811e-09
+"Arkansas",22,"New Hampshire",1.0571490038618e-09
+"Arkansas",23,"New Mexico",6.69149218244785e-09
+"Arkansas",24,"North Carolina",1.90938312613515e-10
+"Arkansas",25,"North Dakota",9.07587094303521e-09
+"Arkansas",26,"Ohio",4.76066794339659e-09
+"Arkansas",27,"Oklahoma",0.0236282112493061
+"Arkansas",28,"Pennsylvania",1.1813439151063e-08
+"Arkansas",29,"Rhode Island",5.85801092631116e-09
+"Arkansas",30,"South Carolina",4.37999726051396e-09
+"Arkansas",31,"South Dakota",1.45469064720719e-08
+"Arkansas",32,"Tennessee",0.697233399841171
+"Arkansas",33,"Texas",6.63836031091053e-09
+"Arkansas",34,"Utah",-1.5505174518876e-14
+"Arkansas",35,"Vermont",5.54334476915154e-09
+"Arkansas",36,"Virginia",5.32658437877837e-09
+"Arkansas",37,"West Virginia",2.4372519330572e-07
+"Arkansas",38,"Wisconsin",4.2904206963031e-09
+"Arkansas",39,"Wyoming",4.63925339534745e-09
+"California",1,"Alabama",6.08553727497927e-08
+"California",2,"Arkansas",5.01297899999259e-08
+"California",4,"Colorado",0.145398892624836
+"California",5,"Connecticut",0.0617074927876894
+"California",6,"Delaware",6.97701411725234e-08
+"California",7,"Georgia",8.33780553902455e-08
+"California",8,"Idaho",6.05743425433922e-05
+"California",9,"Illinois",2.23690291372187e-07
+"California",10,"Indiana",1.08965731583572e-07
+"California",11,"Iowa",1.12818960413179e-07
+"California",12,"Kansas",1.43587288799205e-07
+"California",13,"Kentucky",3.09464823418827e-08
+"California",14,"Louisiana",3.16881281608628e-08
+"California",15,"Maine",5.715183000031e-08
+"California",16,"Minnesota",6.78970142914278e-09
+"California",17,"Mississippi",4.69883263903686e-08
+"California",18,"Missouri",1.01211560667976e-07
+"California",19,"Montana",0.211673986482049
+"California",20,"Nebraska",4.86841148967477e-07
+"California",21,"Nevada",0.238927686067442
+"California",22,"New Hampshire",3.13346302182334e-09
+"California",23,"New Mexico",0.000177386326044865
+"California",24,"North Carolina",7.31434120292317e-08
+"California",25,"North Dakota",1.42020203539741e-09
+"California",26,"Ohio",1.13347522445002e-07
+"California",27,"Oklahoma",1.24483492863649e-08
+"California",28,"Pennsylvania",1.99378009401967e-07
+"California",29,"Rhode Island",7.11536326027738e-08
+"California",30,"South Carolina",8.50300256150137e-08
+"California",31,"South Dakota",1.1229630670209e-07
+"California",32,"Tennessee",7.44543503696101e-08
+"California",33,"Texas",1.32667010916987e-08
+"California",34,"Utah",0.342049654477549
+"California",35,"Vermont",3.87985871732983e-08
+"California",36,"Virginia",1.67272080857153e-07
+"California",37,"West Virginia",6.69609617189435e-08
+"California",38,"Wisconsin",1.59664857747772e-06
+"California",39,"Wyoming",8.33267955633061e-08
+"Colorado",1,"Alabama",1.86109476430462e-05
+"Colorado",2,"Arkansas",1.46827143081521e-05
+"Colorado",3,"California",0.487767881467366
+"Colorado",5,"Connecticut",1.70838284908923e-09
+"Colorado",6,"Delaware",2.21308495192694e-06
+"Colorado",7,"Georgia",1.54722657387488e-05
+"Colorado",8,"Idaho",0.000101060466440345
+"Colorado",9,"Illinois",5.06120447442578e-06
+"Colorado",10,"Indiana",1.28756215094894e-05
+"Colorado",11,"Iowa",1.70441390330474e-05
+"Colorado",12,"Kansas",2.87001008289116e-05
+"Colorado",13,"Kentucky",1.39940550359665e-05
+"Colorado",14,"Louisiana",1.63947368706416e-05
+"Colorado",15,"Maine",8.17434638864629e-06
+"Colorado",16,"Minnesota",7.2013024481237e-06
+"Colorado",17,"Mississippi",2.26488429603702e-05
+"Colorado",18,"Missouri",8.79296112811111e-06
+"Colorado",19,"Montana",0.208644618017257
+"Colorado",20,"Nebraska",1.93246522724158e-05
+"Colorado",21,"Nevada",4.91211888236135e-06
+"Colorado",22,"New Hampshire",3.34456137806113e-08
+"Colorado",23,"New Mexico",3.91030020018108e-07
+"Colorado",24,"North Carolina",4.14823810479756e-05
+"Colorado",25,"North Dakota",6.74847596317388e-05
+"Colorado",26,"Ohio",9.29162783069577e-06
+"Colorado",27,"Oklahoma",2.64520936544933e-05
+"Colorado",28,"Pennsylvania",6.25708293769173e-06
+"Colorado",29,"Rhode Island",2.97814921967096e-06
+"Colorado",30,"South Carolina",4.29119653349516e-05
+"Colorado",31,"South Dakota",3.89694017542383e-05
+"Colorado",32,"Tennessee",1.57151777674512e-05
+"Colorado",33,"Texas",9.08699124125981e-07
+"Colorado",34,"Utah",0.000138059064043368
+"Colorado",35,"Vermont",5.03577898560835e-06
+"Colorado",36,"Virginia",0.156021376233186
+"Colorado",37,"West Virginia",1.47818613131899e-05
+"Colorado",38,"Wisconsin",1.02330241055613e-11
+"Colorado",39,"Wyoming",0.146838206069619
+"Connecticut",1,"Alabama",1.85320153266554e-08
+"Connecticut",2,"Arkansas",6.38888464938464e-08
+"Connecticut",3,"California",0.208330486706281
+"Connecticut",4,"Colorado",1.95156890811297e-08
+"Connecticut",6,"Delaware",1.94305072226384e-08
+"Connecticut",7,"Georgia",1.29108592230543e-08
+"Connecticut",8,"Idaho",4.04923282369164e-06
+"Connecticut",9,"Illinois",7.107351419758e-06
+"Connecticut",10,"Indiana",1.65304608318979e-08
+"Connecticut",11,"Iowa",3.87721363395282e-08
+"Connecticut",12,"Kansas",3.11705719468938e-07
+"Connecticut",13,"Kentucky",8.29372053237003e-09
+"Connecticut",14,"Louisiana",6.6429332391181e-09
+"Connecticut",15,"Maine",1.71431388073032e-07
+"Connecticut",16,"Minnesota",0.464276531207545
+"Connecticut",17,"Mississippi",5.25644375739933e-09
+"Connecticut",18,"Missouri",6.54850029238428e-08
+"Connecticut",19,"Montana",1.43343946855191e-08
+"Connecticut",20,"Nebraska",2.72449091929131e-08
+"Connecticut",21,"Nevada",5.82172364744062e-07
+"Connecticut",22,"New Hampshire",2.47859963563846e-08
+"Connecticut",23,"New Mexico",5.50465812074873e-09
+"Connecticut",24,"North Carolina",3.56184695997985e-09
+"Connecticut",25,"North Dakota",6.85182785293226e-09
+"Connecticut",26,"Ohio",2.92572462975559e-08
+"Connecticut",27,"Oklahoma",4.83022594498879e-07
+"Connecticut",28,"Pennsylvania",0.327379700670948
+"Connecticut",29,"Rhode Island",2.99411058118674e-08
+"Connecticut",30,"South Carolina",3.48882500128586e-10
+"Connecticut",31,"South Dakota",1.53781425268964e-08
+"Connecticut",32,"Tennessee",2.23700572880091e-08
+"Connecticut",33,"Texas",7.63308462259451e-09
+"Connecticut",34,"Utah",8.35489540823448e-09
+"Connecticut",35,"Vermont",8.86095056692767e-09
+"Connecticut",36,"Virginia",8.89199785856923e-09
+"Connecticut",37,"West Virginia",6.67840020403536e-08
+"Connecticut",38,"Wisconsin",5.47942400116901e-09
+"Connecticut",39,"Wyoming",1.56573671990415e-08
+"Delaware",1,"Alabama",0.00183272996565467
+"Delaware",2,"Arkansas",0.00581904804017183
+"Delaware",3,"California",1.75664065616637e-05
+"Delaware",4,"Colorado",0.00174184145425513
+"Delaware",5,"Connecticut",0.235469981005122
+"Delaware",7,"Georgia",0.0046209269279935
+"Delaware",8,"Idaho",0.000713853899796319
+"Delaware",9,"Illinois",9.41294011603939e-05
+"Delaware",10,"Indiana",0.00124838601387174
+"Delaware",11,"Iowa",0.00117488389090869
+"Delaware",12,"Kansas",0.000884256715059981
+"Delaware",13,"Kentucky",0.00121553897207767
+"Delaware",14,"Louisiana",0.00120794186919928
+"Delaware",15,"Maine",0.00254051730911992
+"Delaware",16,"Minnesota",0.00113265370862139
+"Delaware",17,"Mississippi",0.00150947216953379
+"Delaware",18,"Missouri",0.00482314205090079
+"Delaware",19,"Montana",0.000765762201481386
+"Delaware",20,"Nebraska",0.000961889916701882
+"Delaware",21,"Nevada",9.49222386844254e-05
+"Delaware",22,"New Hampshire",0.193156772857187
+"Delaware",23,"New Mexico",0.000808678520542798
+"Delaware",24,"North Carolina",0.000595390755715531
+"Delaware",25,"North Dakota",0.000867417023235814
+"Delaware",26,"Ohio",0.405014951139115
+"Delaware",27,"Oklahoma",0.00089757510426122
+"Delaware",28,"Pennsylvania",0.000543647902251451
+"Delaware",29,"Rhode Island",0.0120761601548487
+"Delaware",30,"South Carolina",0.00186241013764866
+"Delaware",31,"South Dakota",0.000954416807266276
+"Delaware",32,"Tennessee",0.0096995451596195
+"Delaware",33,"Texas",0.000130429211682357
+"Delaware",34,"Utah",0.000526372324659323
+"Delaware",35,"Vermont",2.71616541134417e-06
+"Delaware",36,"Virginia",0.000269887914489494
+"Delaware",37,"West Virginia",0.00136598056425482
+"Delaware",38,"Wisconsin",0.102930662809318
+"Delaware",39,"Wyoming",0.000427541156894716
+"Georgia",1,"Alabama",5.59478991084134e-08
+"Georgia",2,"Arkansas",3.67135137385865e-10
+"Georgia",3,"California",2.21042534383144e-07
+"Georgia",4,"Colorado",3.22983820554023e-07
+"Georgia",5,"Connecticut",0.113015560163542
+"Georgia",6,"Delaware",0.0910482157128859
+"Georgia",8,"Idaho",1.58521377709541e-07
+"Georgia",9,"Illinois",4.03349717759393e-07
+"Georgia",10,"Indiana",3.48589196746626e-07
+"Georgia",11,"Iowa",2.80090717647279e-07
+"Georgia",12,"Kansas",4.72771607714197e-07
+"Georgia",13,"Kentucky",7.64991591658171e-07
+"Georgia",14,"Louisiana",5.89082599421068e-07
+"Georgia",15,"Maine",2.87653448841524e-07
+"Georgia",16,"Minnesota",3.0698431309576e-07
+"Georgia",17,"Mississippi",3.27117345428403e-07
+"Georgia",18,"Missouri",5.06569112707154e-07
+"Georgia",19,"Montana",1.8701387291664e-07
+"Georgia",20,"Nebraska",2.23052502406788e-07
+"Georgia",21,"Nevada",5.48216761295852e-08
+"Georgia",22,"New Hampshire",4.04743556540264e-08
+"Georgia",23,"New Mexico",1.83580100977571e-07
+"Georgia",24,"North Carolina",2.31876181505271e-07
+"Georgia",25,"North Dakota",3.31061831331404e-07
+"Georgia",26,"Ohio",0.0629984789342048
+"Georgia",27,"Oklahoma",4.13913260573825e-07
+"Georgia",28,"Pennsylvania",3.30230600914874e-07
+"Georgia",29,"Rhode Island",3.08923805600293e-07
+"Georgia",30,"South Carolina",0.165385077838799
+"Georgia",31,"South Dakota",2.33937750507057e-07
+"Georgia",32,"Tennessee",0.533467924989856
+"Georgia",33,"Texas",4.38047879207338e-07
+"Georgia",34,"Utah",3.41632405179252e-08
+"Georgia",35,"Vermont",4.78737968046661e-07
+"Georgia",36,"Virginia",0.0340754842054308
+"Georgia",37,"West Virginia",1.90197091836473e-07
+"Georgia",38,"Wisconsin",1.95169250233627e-07
+"Georgia",39,"Wyoming",3.36891170339514e-07
+"Idaho",1,"Alabama",2.4869324896068e-06
+"Idaho",2,"Arkansas",2.49053556049543e-06
+"Idaho",3,"California",1.87757630488582e-06
+"Idaho",4,"Colorado",1.52630676180656e-06
+"Idaho",5,"Connecticut",1.58521007871546e-06
+"Idaho",6,"Delaware",1.24660514961577e-06
+"Idaho",7,"Georgia",1.33071162319244e-06
+"Idaho",9,"Illinois",1.70770376649841e-06
+"Idaho",10,"Indiana",1.44592593765834e-06
+"Idaho",11,"Iowa",3.33472023184293e-06
+"Idaho",12,"Kansas",1.89973338298585e-06
+"Idaho",13,"Kentucky",4.36004299295072e-07
+"Idaho",14,"Louisiana",2.92766864767245e-06
+"Idaho",15,"Maine",3.65582632324722e-06
+"Idaho",16,"Minnesota",3.10179302408096e-06
+"Idaho",17,"Mississippi",0.0528889578739373
+"Idaho",18,"Missouri",1.35704213943499e-06
+"Idaho",19,"Montana",0.193483447301166
+"Idaho",20,"Nebraska",3.16885953866833e-06
+"Idaho",21,"Nevada",4.75434321478606e-06
+"Idaho",22,"New Hampshire",0.0494927297458813
+"Idaho",23,"New Mexico",1.5467259030401e-05
+"Idaho",24,"North Carolina",0.176298576811316
+"Idaho",25,"North Dakota",2.98773492751963e-10
+"Idaho",26,"Ohio",1.26481157146436e-06
+"Idaho",27,"Oklahoma",3.88237986348873e-06
+"Idaho",28,"Pennsylvania",1.66252201573252e-06
+"Idaho",29,"Rhode Island",1.48622630323676e-06
+"Idaho",30,"South Carolina",1.15199144689693e-06
+"Idaho",31,"South Dakota",8.85154231940774e-06
+"Idaho",32,"Tennessee",1.51212787562622e-06
+"Idaho",33,"Texas",2.35216350177571e-06
+"Idaho",34,"Utah",0.52768470910679
+"Idaho",35,"Vermont",2.05523448278225e-06
+"Idaho",36,"Virginia",8.3593178695074e-07
+"Idaho",37,"West Virginia",6.63619135221343e-05
+"Idaho",38,"Wisconsin",2.9563449023965e-06
+"Idaho",39,"Wyoming",1.40491501806949e-06
+"Illinois",1,"Alabama",0.00242873087484051
+"Illinois",2,"Arkansas",0.00326424328099153
+"Illinois",3,"California",0.112759858843448
+"Illinois",4,"Colorado",0.193781962836977
+"Illinois",5,"Connecticut",0.223417379033814
+"Illinois",6,"Delaware",0.00288686236266589
+"Illinois",7,"Georgia",0.00345315015421559
+"Illinois",8,"Idaho",0.00478975208228917
+"Illinois",10,"Indiana",0.00189389387639592
+"Illinois",11,"Iowa",0.00443751768825739
+"Illinois",12,"Kansas",0.00393897962004519
+"Illinois",13,"Kentucky",0.000921896926401097
+"Illinois",14,"Louisiana",0.00235960434171604
+"Illinois",15,"Maine",0.00336701791247994
+"Illinois",16,"Minnesota",0.00460800350086637
+"Illinois",17,"Mississippi",0.0018273703631924
+"Illinois",18,"Missouri",0.009005516396287
+"Illinois",19,"Montana",0.00620285294409952
+"Illinois",20,"Nebraska",0.00590860987324499
+"Illinois",21,"Nevada",0.0448229226681082
+"Illinois",22,"New Hampshire",0.0294467179355537
+"Illinois",23,"New Mexico",0.00462595220848957
+"Illinois",24,"North Carolina",0.000753361259873651
+"Illinois",25,"North Dakota",0.00289668615552126
+"Illinois",26,"Ohio",0.0176958741631046
+"Illinois",27,"Oklahoma",0.00290019347461667
+"Illinois",28,"Pennsylvania",0.101244129203586
+"Illinois",29,"Rhode Island",0.00265316019220777
+"Illinois",30,"South Carolina",0.00211696826143368
+"Illinois",31,"South Dakota",0.00291192751900736
+"Illinois",32,"Tennessee",0.00364712453701775
+"Illinois",33,"Texas",0.0877040085982882
+"Illinois",34,"Utah",0.00137343852243141
+"Illinois",35,"Vermont",0.00358646710830338
+"Illinois",36,"Virginia",0.0930895209445226
+"Illinois",37,"West Virginia",0.00283157694625225
+"Illinois",38,"Wisconsin",1.7788520092675e-05
+"Illinois",39,"Wyoming",0.00442897663894716
+"Indiana",1,"Alabama",8.98809288616517e-05
+"Indiana",2,"Arkansas",6.97944354969924e-05
+"Indiana",3,"California",4.11124590176807e-05
+"Indiana",4,"Colorado",1.91415254560273e-05
+"Indiana",5,"Connecticut",0.000684953066211139
+"Indiana",6,"Delaware",2.00153906232805e-05
+"Indiana",7,"Georgia",8.20985869450175e-08
+"Indiana",8,"Idaho",4.28359084544242e-07
+"Indiana",9,"Illinois",2.86485804724716e-05
+"Indiana",11,"Iowa",3.51241808430674e-05
+"Indiana",12,"Kansas",7.88516565495322e-05
+"Indiana",13,"Kentucky",2.21789320524472e-07
+"Indiana",14,"Louisiana",1.50127048232092e-05
+"Indiana",15,"Maine",0.00011091448479785
+"Indiana",16,"Minnesota",2.72595849319143e-05
+"Indiana",17,"Mississippi",1.70282457969006e-05
+"Indiana",18,"Missouri",4.13782948569833e-05
+"Indiana",19,"Montana",5.41912223014029e-06
+"Indiana",20,"Nebraska",3.52143371292366e-05
+"Indiana",21,"Nevada",6.05582312748743e-06
+"Indiana",22,"New Hampshire",8.44251370240082e-06
+"Indiana",23,"New Mexico",6.92945914934759e-07
+"Indiana",24,"North Carolina",0.247004348662722
+"Indiana",25,"North Dakota",1.58415566138958e-05
+"Indiana",26,"Ohio",3.74271520220126e-05
+"Indiana",27,"Oklahoma",3.50565653035554e-05
+"Indiana",28,"Pennsylvania",3.6223717644366e-05
+"Indiana",29,"Rhode Island",0.216300493822531
+"Indiana",30,"South Carolina",1.00467064936362e-07
+"Indiana",31,"South Dakota",5.75571684771625e-05
+"Indiana",32,"Tennessee",0.117235298984802
+"Indiana",33,"Texas",7.42079868205306e-06
+"Indiana",34,"Utah",0.00910128698333383
+"Indiana",35,"Vermont",1.47817419726471e-05
+"Indiana",36,"Virginia",0.273472568350546
+"Indiana",37,"West Virginia",0.135324029676507
+"Indiana",38,"Wisconsin",2.44952370958358e-06
+"Indiana",39,"Wyoming",1.94422575863341e-05
+"Iowa",1,"Alabama",0.0163002027895454
+"Iowa",2,"Arkansas",0.0687769084865534
+"Iowa",3,"California",0.00984560540765056
+"Iowa",4,"Colorado",0.00972643825097801
+"Iowa",5,"Connecticut",0.122816690720927
+"Iowa",6,"Delaware",0.00560359326694251
+"Iowa",7,"Georgia",0.00849418631295148
+"Iowa",8,"Idaho",0.103970282213979
+"Iowa",9,"Illinois",0.013881064326981
+"Iowa",10,"Indiana",0.00644270562868925
+"Iowa",12,"Kansas",0.0143604058308648
+"Iowa",13,"Kentucky",0.00197861024596228
+"Iowa",14,"Louisiana",0.0159946418682021
+"Iowa",15,"Maine",0.01849234671323
+"Iowa",16,"Minnesota",0.0320037332569136
+"Iowa",17,"Mississippi",1.04830612747077e-05
+"Iowa",18,"Missouri",0.0124580228867174
+"Iowa",19,"Montana",0.020875667301281
+"Iowa",20,"Nebraska",0.0218259618055296
+"Iowa",21,"Nevada",0.0114081023792983
+"Iowa",22,"New Hampshire",0.00205489325113187
+"Iowa",23,"New Mexico",0.0756580722221823
+"Iowa",24,"North Carolina",0.00281066509743836
+"Iowa",25,"North Dakota",0.117638856502877
+"Iowa",26,"Ohio",0.0114630988075237
+"Iowa",27,"Oklahoma",0.0407269556814268
+"Iowa",28,"Pennsylvania",0.0187216462810201
+"Iowa",29,"Rhode Island",0.00673896227242261
+"Iowa",30,"South Carolina",0.00495980519937541
+"Iowa",31,"South Dakota",0.0240912455372403
+"Iowa",32,"Tennessee",0.0123275458158548
+"Iowa",33,"Texas",0.0760699529218612
+"Iowa",34,"Utah",0.0180434929000899
+"Iowa",35,"Vermont",0.00967880944683094
+"Iowa",36,"Virginia",0.00514709231780618
+"Iowa",37,"West Virginia",0.0285363284703559
+"Iowa",38,"Wisconsin",0.0209608245141975
+"Iowa",39,"Wyoming",0.00910610000570089
+"Kansas",1,"Alabama",0.000766940397432607
+"Kansas",2,"Arkansas",0.0656528715429657
+"Kansas",3,"California",0.00105860452422275
+"Kansas",4,"Colorado",0.0163076989468705
+"Kansas",5,"Connecticut",0.124030623299814
+"Kansas",6,"Delaware",0.000325375476083443
+"Kansas",7,"Georgia",0.00187614522295738
+"Kansas",8,"Idaho",0.092526295895414
+"Kansas",9,"Illinois",0.000974388336674888
+"Kansas",10,"Indiana",0.000332021705542494
+"Kansas",11,"Iowa",0.000613737305286259
+"Kansas",13,"Kentucky",1.90656302052934e-06
+"Kansas",14,"Louisiana",0.000298561464261501
+"Kansas",15,"Maine",0.000329052781517367
+"Kansas",16,"Minnesota",0.000466120078405705
+"Kansas",17,"Mississippi",0.000370048742146149
+"Kansas",18,"Missouri",0.00253682272236512
+"Kansas",19,"Montana",0.000482632676016793
+"Kansas",20,"Nebraska",0.000771391567317367
+"Kansas",21,"Nevada",2.96359398220176e-05
+"Kansas",22,"New Hampshire",1.84224689445111e-05
+"Kansas",23,"New Mexico",0.000363049225616461
+"Kansas",24,"North Carolina",1.26972449279063e-10
+"Kansas",25,"North Dakota",0.000388879044451677
+"Kansas",26,"Ohio",0.0397966267402513
+"Kansas",27,"Oklahoma",0.268571863250535
+"Kansas",28,"Pennsylvania",0.0367284349652364
+"Kansas",29,"Rhode Island",0.000289363668893361
+"Kansas",30,"South Carolina",0.000840393928529986
+"Kansas",31,"South Dakota",0.00060954961515459
+"Kansas",32,"Tennessee",0.00657298160371548
+"Kansas",33,"Texas",0.000290407723947825
+"Kansas",34,"Utah",0.129317999697258
+"Kansas",35,"Vermont",0.000263211859508298
+"Kansas",36,"Virginia",0.205214524464559
+"Kansas",37,"West Virginia",0.000124421177835877
+"Kansas",38,"Wisconsin",0.000169238730125704
+"Kansas",39,"Wyoming",0.000689756519786259
+"Kentucky",1,"Alabama",9.2122107961295e-07
+"Kentucky",2,"Arkansas",0.000107206331644281
+"Kentucky",3,"California",3.70438413359027e-07
+"Kentucky",4,"Colorado",4.29666725246686e-07
+"Kentucky",5,"Connecticut",2.90547153736638e-07
+"Kentucky",6,"Delaware",6.989378993088e-06
+"Kentucky",7,"Georgia",2.97285185950597e-06
+"Kentucky",8,"Idaho",7.84927795495689e-08
+"Kentucky",9,"Illinois",4.93318650648521e-07
+"Kentucky",10,"Indiana",2.12896617611199e-06
+"Kentucky",11,"Iowa",3.91932564782236e-07
+"Kentucky",12,"Kansas",4.2440441472066e-07
+"Kentucky",14,"Louisiana",1.12774051944656e-06
+"Kentucky",15,"Maine",2.50761550366245e-07
+"Kentucky",16,"Minnesota",3.55174693831672e-07
+"Kentucky",17,"Mississippi",1.66374166307075e-06
+"Kentucky",18,"Missouri",1.54523910248391e-08
+"Kentucky",19,"Montana",2.81217127719077e-07
+"Kentucky",20,"Nebraska",3.11089470239747e-07
+"Kentucky",21,"Nevada",7.17659601439942e-07
+"Kentucky",22,"New Hampshire",0.282031453437152
+"Kentucky",23,"New Mexico",2.6073325573864e-07
+"Kentucky",24,"North Carolina",0.582815151500813
+"Kentucky",25,"North Dakota",4.13666602695837e-07
+"Kentucky",26,"Ohio",8.7823423825027e-07
+"Kentucky",27,"Oklahoma",3.67889828094107e-07
+"Kentucky",28,"Pennsylvania",3.37583284882003e-07
+"Kentucky",29,"Rhode Island",4.64443044125907e-06
+"Kentucky",30,"South Carolina",0.000195047926510006
+"Kentucky",31,"South Dakota",3.66843465676741e-07
+"Kentucky",32,"Tennessee",0.134816384173798
+"Kentucky",33,"Texas",4.47436811404665e-07
+"Kentucky",34,"Utah",2.39764517835024e-08
+"Kentucky",35,"Vermont",2.20189597486045e-06
+"Kentucky",36,"Virginia",3.15190407879605e-06
+"Kentucky",37,"West Virginia",2.27988166149272e-07
+"Kentucky",38,"Wisconsin",4.43934881576568e-07
+"Kentucky",39,"Wyoming",7.76055636445938e-07
+"Louisiana",1,"Alabama",2.37776931118042e-05
+"Louisiana",2,"Arkansas",1.24550910565395e-05
+"Louisiana",3,"California",1.12984494823802e-05
+"Louisiana",4,"Colorado",1.25041508223263e-05
+"Louisiana",5,"Connecticut",1.11942475932188e-05
+"Louisiana",6,"Delaware",1.64596325001853e-05
+"Louisiana",7,"Georgia",1.74966081629978e-05
+"Louisiana",8,"Idaho",7.28694857225775e-06
+"Louisiana",9,"Illinois",1.26387130242014e-05
+"Louisiana",10,"Indiana",1.0830339217064e-05
+"Louisiana",11,"Iowa",1.43872970421288e-05
+"Louisiana",12,"Kansas",1.40400376482872e-05
+"Louisiana",13,"Kentucky",0.0658422963354335
+"Louisiana",15,"Maine",1.19720030001307e-05
+"Louisiana",16,"Minnesota",1.81210742236149e-05
+"Louisiana",17,"Mississippi",0.216945083458082
+"Louisiana",18,"Missouri",1.02501663333676e-05
+"Louisiana",19,"Montana",9.52257570103606e-06
+"Louisiana",20,"Nebraska",1.18741317069195e-05
+"Louisiana",21,"Nevada",6.65206502109772e-06
+"Louisiana",22,"New Hampshire",0.036112423448273
+"Louisiana",23,"New Mexico",1.32190488384256e-05
+"Louisiana",24,"North Carolina",1.03772213919142e-05
+"Louisiana",25,"North Dakota",0.0367795419067234
+"Louisiana",26,"Ohio",1.1406808777538e-05
+"Louisiana",27,"Oklahoma",2.41443460563004e-05
+"Louisiana",28,"Pennsylvania",1.0134473428445e-05
+"Louisiana",29,"Rhode Island",1.28703246337647e-05
+"Louisiana",30,"South Carolina",2.70272982537284e-05
+"Louisiana",31,"South Dakota",1.64833248595185e-05
+"Louisiana",32,"Tennessee",1.37839945102582e-05
+"Louisiana",33,"Texas",0.51891915979762
+"Louisiana",34,"Utah",3.05894689399902e-05
+"Louisiana",35,"Vermont",0.124944897418446
+"Louisiana",36,"Virginia",1.15536152715537e-05
+"Louisiana",37,"West Virginia",1.22845763112548e-05
+"Louisiana",38,"Wisconsin",1.39218559514615e-05
+"Louisiana",39,"Wyoming",1.60400795415907e-05
+"Maine",1,"Alabama",0.000426399628314113
+"Maine",2,"Arkansas",0.286399549960426
+"Maine",3,"California",6.9250112271703e-05
+"Maine",4,"Colorado",4.44659105795146e-05
+"Maine",5,"Connecticut",0.106711025013463
+"Maine",6,"Delaware",0.00036724972773369
+"Maine",7,"Georgia",0.000185573952782943
+"Maine",8,"Idaho",0.00015440717512357
+"Maine",9,"Illinois",0.000117860971257676
+"Maine",10,"Indiana",0.000221831663966939
+"Maine",11,"Iowa",0.000182831794626585
+"Maine",12,"Kansas",0.000133229250635851
+"Maine",13,"Kentucky",0.000405644849348295
+"Maine",14,"Louisiana",0.000230186961011323
+"Maine",16,"Minnesota",0.000168609846119939
+"Maine",17,"Mississippi",0.000365447116252136
+"Maine",18,"Missouri",0.000172999685304815
+"Maine",19,"Montana",0.00011722358661808
+"Maine",20,"Nebraska",0.000136614441518113
+"Maine",21,"Nevada",0.0554394148786311
+"Maine",22,"New Hampshire",0.0958445752470057
+"Maine",23,"New Mexico",0.00012312876905351
+"Maine",24,"North Carolina",0.000189598541375832
+"Maine",25,"North Dakota",0.000141377680034266
+"Maine",26,"Ohio",0.000131805864451423
+"Maine",27,"Oklahoma",0.000195474162432202
+"Maine",28,"Pennsylvania",0.000135442344726616
+"Maine",29,"Rhode Island",0.0852853749794181
+"Maine",30,"South Carolina",0.000119587705855872
+"Maine",31,"South Dakota",0.000194736984073635
+"Maine",32,"Tennessee",0.000308527272870228
+"Maine",33,"Texas",0.000127754364736422
+"Maine",34,"Utah",0.000130865797023204
+"Maine",35,"Vermont",0.000275557274473282
+"Maine",36,"Virginia",2.20334786947012e-05
+"Maine",37,"West Virginia",0.364430487051307
+"Maine",38,"Wisconsin",0.000205741516714577
+"Maine",39,"Wyoming",8.81144387048407e-05
+"Minnesota",1,"Alabama",0.000406746509056979
+"Minnesota",2,"Arkansas",0.000279695246863813
+"Minnesota",3,"California",9.95711867987823e-05
+"Minnesota",4,"Colorado",0.000134405509824019
+"Minnesota",5,"Connecticut",0.369531764120516
+"Minnesota",6,"Delaware",9.14811149781408e-05
+"Minnesota",7,"Georgia",0.000159522278028173
+"Minnesota",8,"Idaho",2.12142661592911e-06
+"Minnesota",9,"Illinois",0.00020990338967264
+"Minnesota",10,"Indiana",0.000127718588271483
+"Minnesota",11,"Iowa",0.000408900048338197
+"Minnesota",12,"Kansas",0.000229238942495752
+"Minnesota",13,"Kentucky",3.19038080005328e-05
+"Minnesota",14,"Louisiana",4.45804923853588e-06
+"Minnesota",15,"Maine",0.000400140780299373
+"Minnesota",17,"Mississippi",0.0540627827582631
+"Minnesota",18,"Missouri",0.000169997408454911
+"Minnesota",19,"Montana",0.000250349972654885
+"Minnesota",20,"Nebraska",0.000329601112327005
+"Minnesota",21,"Nevada",0.000442612158838957
+"Minnesota",22,"New Hampshire",2.0621946167856e-05
+"Minnesota",23,"New Mexico",0.000256920958371942
+"Minnesota",24,"North Carolina",4.95221991548547e-05
+"Minnesota",25,"North Dakota",0.00618622462988782
+"Minnesota",26,"Ohio",0.000162512700772838
+"Minnesota",27,"Oklahoma",0.000596517143900321
+"Minnesota",28,"Pennsylvania",0.000226811928841071
+"Minnesota",29,"Rhode Island",0.000129975171064739
+"Minnesota",30,"South Carolina",0.000111907773160085
+"Minnesota",31,"South Dakota",0.000419073872136862
+"Minnesota",32,"Tennessee",0.000219829825919215
+"Minnesota",33,"Texas",0.288539911820036
+"Minnesota",34,"Utah",0.108194046167819
+"Minnesota",35,"Vermont",0.000239807771483362
+"Minnesota",36,"Virginia",6.23201896249495e-05
+"Minnesota",37,"West Virginia",0.0836803893335732
+"Minnesota",38,"Wisconsin",0.0833999008222506
+"Minnesota",39,"Wyoming",0.000130791504080208
+"Mississippi",1,"Alabama",0.0833898634189765
+"Mississippi",2,"Arkansas",0.148095680738943
+"Mississippi",3,"California",4.79784732020542e-09
+"Mississippi",4,"Colorado",5.03299702310886e-09
+"Mississippi",5,"Connecticut",2.67505851773442e-09
+"Mississippi",6,"Delaware",5.01812913309679e-09
+"Mississippi",7,"Georgia",3.33647255864935e-09
+"Mississippi",8,"Idaho",1.37096263703723e-08
+"Mississippi",9,"Illinois",4.91891543239746e-09
+"Mississippi",10,"Indiana",5.75542438128859e-09
+"Mississippi",11,"Iowa",9.23084944217856e-09
+"Mississippi",12,"Kansas",5.04397348038215e-09
+"Mississippi",13,"Kentucky",1.05248443709772e-11
+"Mississippi",14,"Louisiana",0.146196091994559
+"Mississippi",15,"Maine",1.30943627097827e-08
+"Mississippi",16,"Minnesota",6.2292605261039e-09
+"Mississippi",18,"Missouri",5.45870236749594e-09
+"Mississippi",19,"Montana",1.75283526468339e-08
+"Mississippi",20,"Nebraska",8.69776511954246e-09
+"Mississippi",21,"Nevada",4.97411406794291e-09
+"Mississippi",22,"New Hampshire",4.38808398320661e-09
+"Mississippi",23,"New Mexico",0.0624734775069778
+"Mississippi",24,"North Carolina",6.47719876216569e-09
+"Mississippi",25,"North Dakota",7.10884439130953e-09
+"Mississippi",26,"Ohio",4.64972712499707e-09
+"Mississippi",27,"Oklahoma",8.90740947750055e-09
+"Mississippi",28,"Pennsylvania",5.03952299070409e-09
+"Mississippi",29,"Rhode Island",6.43481852025308e-09
+"Mississippi",30,"South Carolina",0.429471972288426
+"Mississippi",31,"South Dakota",4.98393462471e-08
+"Mississippi",32,"Tennessee",2.94415709042542e-09
+"Mississippi",33,"Texas",4.27835192673624e-10
+"Mississippi",34,"Utah",0.130372581325568
+"Mississippi",35,"Vermont",1.36731077154239e-08
+"Mississippi",36,"Virginia",3.52762598115701e-09
+"Mississippi",37,"West Virginia",7.92396095520046e-08
+"Mississippi",38,"Wisconsin",1.73668145540834e-08
+"Mississippi",39,"Wyoming",7.19006420552584e-09
+"Missouri",1,"Alabama",1.35702212500835e-05
+"Missouri",2,"Arkansas",0.29777978260353
+"Missouri",3,"California",8.92463103787099e-06
+"Missouri",4,"Colorado",1.0585901415261e-05
+"Missouri",5,"Connecticut",1.23006443964534e-05
+"Missouri",6,"Delaware",1.38245165253029e-05
+"Missouri",7,"Georgia",1.96991928861109e-05
+"Missouri",8,"Idaho",0.0715957706209107
+"Missouri",9,"Illinois",1.37566344159442e-05
+"Missouri",10,"Indiana",3.05538938353749e-05
+"Missouri",11,"Iowa",1.31334755611474e-05
+"Missouri",12,"Kansas",1.39718737769314e-05
+"Missouri",13,"Kentucky",0.077315153653334
+"Missouri",14,"Louisiana",5.6361518144747e-06
+"Missouri",15,"Maine",2.98209441133848e-05
+"Missouri",16,"Minnesota",9.23975697623861e-06
+"Missouri",17,"Mississippi",7.14907815261263e-06
+"Missouri",19,"Montana",1.54945760253648e-05
+"Missouri",20,"Nebraska",1.44099061065168e-05
+"Missouri",21,"Nevada",0.100292587295943
+"Missouri",22,"New Hampshire",8.70379481927907e-07
+"Missouri",23,"New Mexico",9.00625857918095e-06
+"Missouri",24,"North Carolina",1.28816658252596e-05
+"Missouri",25,"North Dakota",4.75110304328747e-06
+"Missouri",26,"Ohio",0.451949834721553
+"Missouri",27,"Oklahoma",1.04836040861546e-05
+"Missouri",28,"Pennsylvania",5.51500087550101e-05
+"Missouri",29,"Rhode Island",1.82376693558846e-05
+"Missouri",30,"South Carolina",1.19547250787835e-05
+"Missouri",31,"South Dakota",1.02635445659817e-05
+"Missouri",32,"Tennessee",0.000597107704059829
+"Missouri",33,"Texas",6.82730857354892e-06
+"Missouri",34,"Utah",7.691040479735e-07
+"Missouri",35,"Vermont",1.03573098762718e-05
+"Missouri",36,"Virginia",4.13031217475928e-05
+"Missouri",37,"West Virginia",2.24888418877249e-05
+"Missouri",38,"Wisconsin",1.09242841528207e-05
+"Missouri",39,"Wyoming",1.14230065295534e-05
+"Montana",1,"Alabama",3.43921357077282e-09
+"Montana",2,"Arkansas",3.16000689174888e-09
+"Montana",3,"California",3.11369732691834e-09
+"Montana",4,"Colorado",0.1797054580521
+"Montana",5,"Connecticut",2.96585932046448e-09
+"Montana",6,"Delaware",2.53806537638152e-09
+"Montana",7,"Georgia",3.12657619271341e-09
+"Montana",8,"Idaho",0.164213097153407
+"Montana",9,"Illinois",4.65360385937472e-09
+"Montana",10,"Indiana",2.58632212467131e-09
+"Montana",11,"Iowa",5.06416832653184e-09
+"Montana",12,"Kansas",4.52816557539299e-09
+"Montana",13,"Kentucky",1.6102194725614e-09
+"Montana",14,"Louisiana",5.77512119486911e-09
+"Montana",15,"Maine",3.0622103060482e-09
+"Montana",16,"Minnesota",4.54879662098791e-09
+"Montana",17,"Mississippi",4.23896658739702e-09
+"Montana",18,"Missouri",3.20939344313366e-09
+"Montana",20,"Nebraska",5.73330888621491e-09
+"Montana",21,"Nevada",8.07391774558562e-10
+"Montana",22,"New Hampshire",0.0586744733663871
+"Montana",23,"New Mexico",0.432111706798865
+"Montana",24,"North Carolina",3.0053514499844e-11
+"Montana",25,"North Dakota",0.165295049320914
+"Montana",26,"Ohio",3.302200923747e-09
+"Montana",27,"Oklahoma",7.26821375257238e-09
+"Montana",28,"Pennsylvania",4.0759370740967e-09
+"Montana",29,"Rhode Island",2.3907409198575e-09
+"Montana",30,"South Carolina",3.6420690609943e-09
+"Montana",31,"South Dakota",5.65289100650448e-09
+"Montana",32,"Tennessee",2.95469231045048e-09
+"Montana",33,"Texas",8.8346516775292e-09
+"Montana",34,"Utah",4.67429781230143e-08
+"Montana",35,"Vermont",4.19220310174188e-09
+"Montana",36,"Virginia",3.28617867511245e-09
+"Montana",37,"West Virginia",3.5750310715006e-09
+"Montana",38,"Wisconsin",4.08156920510061e-09
+"Montana",39,"Wyoming",5.11178300679447e-08
+"Nebraska",1,"Alabama",0.00353004987553451
+"Nebraska",2,"Arkansas",0.00362407286709878
+"Nebraska",3,"California",0.0518362400258832
+"Nebraska",4,"Colorado",3.85981294562547e-05
+"Nebraska",5,"Connecticut",0.105350373055045
+"Nebraska",6,"Delaware",0.00211416686400184
+"Nebraska",7,"Georgia",0.00381188976602457
+"Nebraska",8,"Idaho",0.0544838912218656
+"Nebraska",9,"Illinois",0.00602536505973981
+"Nebraska",10,"Indiana",0.0022442888154699
+"Nebraska",11,"Iowa",0.00539221952595043
+"Nebraska",12,"Kansas",0.00577869501530112
+"Nebraska",13,"Kentucky",0.000880047384950534
+"Nebraska",14,"Louisiana",0.00253739881086447
+"Nebraska",15,"Maine",0.00249825745109012
+"Nebraska",16,"Minnesota",0.00516472774130133
+"Nebraska",17,"Mississippi",0.00280329490659771
+"Nebraska",18,"Missouri",0.00436615882755005
+"Nebraska",19,"Montana",0.198033805254166
+"Nebraska",21,"Nevada",0.00104355532781578
+"Nebraska",22,"New Hampshire",8.82921337901805e-05
+"Nebraska",23,"New Mexico",0.182087687538422
+"Nebraska",24,"North Carolina",0.00117504308665172
+"Nebraska",25,"North Dakota",0.00420337651496214
+"Nebraska",26,"Ohio",0.00587870725714913
+"Nebraska",27,"Oklahoma",0.00339407202813159
+"Nebraska",28,"Pennsylvania",0.228518249093369
+"Nebraska",29,"Rhode Island",0.00188425844269774
+"Nebraska",30,"South Carolina",0.00341524891496142
+"Nebraska",31,"South Dakota",0.00485185100480092
+"Nebraska",32,"Tennessee",0.00399877534212842
+"Nebraska",33,"Texas",8.73515684609166e-06
+"Nebraska",34,"Utah",0.061803168627094
+"Nebraska",35,"Vermont",0.00204440669898475
+"Nebraska",36,"Virginia",0.00355644362290713
+"Nebraska",37,"West Virginia",0.00308958143746155
+"Nebraska",38,"Wisconsin",0.0253933727179672
+"Nebraska",39,"Wyoming",0.0030516344490992
+"Nevada",1,"Alabama",1.57284518382616e-08
+"Nevada",2,"Arkansas",1.32711852843383e-08
+"Nevada",3,"California",0.405092743803465
+"Nevada",4,"Colorado",6.62917946930519e-08
+"Nevada",5,"Connecticut",5.63881960974002e-11
+"Nevada",6,"Delaware",2.1321292745925e-08
+"Nevada",7,"Georgia",1.44730606937002e-08
+"Nevada",8,"Idaho",4.02666029104685e-07
+"Nevada",9,"Illinois",2.10542095737097e-08
+"Nevada",10,"Indiana",2.79670419486584e-07
+"Nevada",11,"Iowa",3.46486289678159e-08
+"Nevada",12,"Kansas",1.37373096227819e-08
+"Nevada",13,"Kentucky",1.25763056438107e-08
+"Nevada",14,"Louisiana",2.11493881965774e-08
+"Nevada",15,"Maine",3.01680329037056e-08
+"Nevada",16,"Minnesota",2.51809175027957e-08
+"Nevada",17,"Mississippi",2.52812500037506e-08
+"Nevada",18,"Missouri",1.86008569217369e-08
+"Nevada",19,"Montana",1.35083096834869e-06
+"Nevada",20,"Nebraska",1.1073777133136e-07
+"Nevada",22,"New Hampshire",0.293188737469578
+"Nevada",23,"New Mexico",9.3687679052453e-06
+"Nevada",24,"North Carolina",0.30134969473049
+"Nevada",25,"North Dakota",3.66377119031318e-08
+"Nevada",26,"Ohio",1.56212851697491e-08
+"Nevada",27,"Oklahoma",1.0912252724536e-08
+"Nevada",28,"Pennsylvania",2.34420629960641e-08
+"Nevada",29,"Rhode Island",9.53813745182372e-08
+"Nevada",30,"South Carolina",2.61526341110339e-08
+"Nevada",31,"South Dakota",4.94504865825235e-08
+"Nevada",32,"Tennessee",1.48176292002722e-08
+"Nevada",33,"Texas",2.98148206593661e-08
+"Nevada",34,"Utah",3.12595625417009e-08
+"Nevada",35,"Vermont",2.73772186871979e-08
+"Nevada",36,"Virginia",2.42724280971168e-08
+"Nevada",37,"West Virginia",3.86003969191376e-08
+"Nevada",38,"Wisconsin",0.000356523180124138
+"Nevada",39,"Wyoming",3.0864300418976e-08
+"New Hampshire",1,"Alabama",2.17246206202296e-11
+"New Hampshire",2,"Arkansas",3.45273122502701e-11
+"New Hampshire",3,"California",3.37850451031278e-11
+"New Hampshire",4,"Colorado",4.03365597915615e-11
+"New Hampshire",5,"Connecticut",3.74816841931264e-11
+"New Hampshire",6,"Delaware",6.23930849620769e-11
+"New Hampshire",7,"Georgia",2.8572727512617e-11
+"New Hampshire",8,"Idaho",4.70510589872686e-11
+"New Hampshire",9,"Illinois",5.1422061972769e-11
+"New Hampshire",10,"Indiana",6.48775150734277e-11
+"New Hampshire",11,"Iowa",3.37365861461451e-11
+"New Hampshire",12,"Kansas",3.43605956021301e-11
+"New Hampshire",13,"Kentucky",0.999999990234737
+"New Hampshire",14,"Louisiana",3.61717973158449e-11
+"New Hampshire",15,"Maine",6.60465036997923e-11
+"New Hampshire",16,"Minnesota",2.64293399630567e-11
+"New Hampshire",17,"Mississippi",1.98773971855611e-11
+"New Hampshire",18,"Missouri",6.0636258312431e-11
+"New Hampshire",19,"Montana",3.94420978560817e-11
+"New Hampshire",20,"Nebraska",2.86792700001694e-11
+"New Hampshire",21,"Nevada",7.45999305713869e-09
+"New Hampshire",23,"New Mexico",1.66121118270183e-11
+"New Hampshire",24,"North Carolina",8.81082387269869e-10
+"New Hampshire",25,"North Dakota",2.27447061692744e-11
+"New Hampshire",26,"Ohio",3.85125977422648e-11
+"New Hampshire",27,"Oklahoma",5.1768388034897e-11
+"New Hampshire",28,"Pennsylvania",3.82380602521202e-11
+"New Hampshire",29,"Rhode Island",7.38946198243171e-11
+"New Hampshire",30,"South Carolina",2.38088728198784e-11
+"New Hampshire",31,"South Dakota",2.16019852993369e-11
+"New Hampshire",32,"Tennessee",2.89926402689728e-11
+"New Hampshire",33,"Texas",3.07449738859843e-11
+"New Hampshire",34,"Utah",4.53417668414704e-13
+"New Hampshire",35,"Vermont",8.96568139379595e-11
+"New Hampshire",36,"Virginia",5.57586645785626e-11
+"New Hampshire",37,"West Virginia",3.46683382373024e-11
+"New Hampshire",38,"Wisconsin",2.77447509515878e-11
+"New Hampshire",39,"Wyoming",1.0143490165455e-10
+"New Mexico",1,"Alabama",0.000156349141134215
+"New Mexico",2,"Arkansas",0.00021565873068199
+"New Mexico",3,"California",0.000172398904492535
+"New Mexico",4,"Colorado",0.000451156527258485
+"New Mexico",5,"Connecticut",4.8969878832659e-05
+"New Mexico",6,"Delaware",3.9589520578747e-05
+"New Mexico",7,"Georgia",5.52860231105134e-05
+"New Mexico",8,"Idaho",5.97539926284494e-08
+"New Mexico",9,"Illinois",0.000173169569498979
+"New Mexico",10,"Indiana",0.000151921642582685
+"New Mexico",11,"Iowa",0.000215588436101278
+"New Mexico",12,"Kansas",0.000292649289417673
+"New Mexico",13,"Kentucky",1.39562088481784e-05
+"New Mexico",14,"Louisiana",0.000481863677425764
+"New Mexico",15,"Maine",0.000135698291850333
+"New Mexico",16,"Minnesota",0.000107103107396618
+"New Mexico",17,"Mississippi",0.0718915351633884
+"New Mexico",18,"Missouri",8.93069922842768e-05
+"New Mexico",19,"Montana",0.388341937885639
+"New Mexico",20,"Nebraska",4.61581058904519e-05
+"New Mexico",21,"Nevada",4.51046472096114e-05
+"New Mexico",22,"New Hampshire",1.29247044802314e-05
+"New Mexico",24,"North Carolina",7.31836650297405e-06
+"New Mexico",25,"North Dakota",0.000774787966814659
+"New Mexico",26,"Ohio",1.29631439205712e-06
+"New Mexico",27,"Oklahoma",0.000400096794553358
+"New Mexico",28,"Pennsylvania",1.48038966169646e-06
+"New Mexico",29,"Rhode Island",2.70979386495591e-05
+"New Mexico",30,"South Carolina",0.0529428977342513
+"New Mexico",31,"South Dakota",0.000610912005203077
+"New Mexico",32,"Tennessee",3.19255590793535e-05
+"New Mexico",33,"Texas",0.000143351716506597
+"New Mexico",34,"Utah",0.431381774043633
+"New Mexico",35,"Vermont",0.000298173781211621
+"New Mexico",36,"Virginia",0.000226288318038605
+"New Mexico",37,"West Virginia",0.000148442831955213
+"New Mexico",38,"Wisconsin",0.049471477811333
+"New Mexico",39,"Wyoming",0.000394292379247688
+"North Carolina",1,"Alabama",1.24181746253849e-09
+"North Carolina",2,"Arkansas",1.15560171740077e-09
+"North Carolina",3,"California",2.35909953587131e-09
+"North Carolina",4,"Colorado",2.09980115809104e-09
+"North Carolina",5,"Connecticut",4.16631853224025e-10
+"North Carolina",6,"Delaware",1.46410086360484e-09
+"North Carolina",7,"Georgia",1.10400521223628e-09
+"North Carolina",8,"Idaho",0.0299830163395379
+"North Carolina",9,"Illinois",1.42937842208684e-09
+"North Carolina",10,"Indiana",3.7211461565421e-08
+"North Carolina",11,"Iowa",1.60503297518792e-09
+"North Carolina",12,"Kansas",1.7201863372543e-09
+"North Carolina",13,"Kentucky",0.202778585527717
+"North Carolina",14,"Louisiana",1.94687131483306e-09
+"North Carolina",15,"Maine",2.45752359205459e-09
+"North Carolina",16,"Minnesota",9.50218967023967e-10
+"North Carolina",17,"Mississippi",1.86759209409912e-09
+"North Carolina",18,"Missouri",1.42467855266914e-09
+"North Carolina",19,"Montana",2.99128074712492e-09
+"North Carolina",20,"Nebraska",1.39103054132348e-09
+"North Carolina",21,"Nevada",0.615650625787381
+"North Carolina",22,"New Hampshire",0.151587676587551
+"North Carolina",23,"New Mexico",1.59135265577173e-09
+"North Carolina",25,"North Dakota",2.14648995499653e-09
+"North Carolina",26,"Ohio",9.25698632685868e-10
+"North Carolina",27,"Oklahoma",2.69246892014564e-09
+"North Carolina",28,"Pennsylvania",7.8013012049804e-10
+"North Carolina",29,"Rhode Island",2.28700031561996e-09
+"North Carolina",30,"South Carolina",1.79341312304875e-09
+"North Carolina",31,"South Dakota",2.57910351631729e-09
+"North Carolina",32,"Tennessee",1.03912543384479e-09
+"North Carolina",33,"Texas",8.42142015015605e-10
+"North Carolina",34,"Utah",3.80004431716621e-10
+"North Carolina",35,"Vermont",2.28515963432012e-09
+"North Carolina",36,"Virginia",2.74500752072736e-09
+"North Carolina",37,"West Virginia",3.19445559441821e-09
+"North Carolina",38,"Wisconsin",7.37011835947353e-10
+"North Carolina",39,"Wyoming",4.90290438388221e-09
+"North Dakota",1,"Alabama",4.76956067888239e-08
+"North Dakota",2,"Arkansas",4.71204719679064e-08
+"North Dakota",3,"California",1.06973397409793e-08
+"North Dakota",4,"Colorado",1.48983622179957e-05
+"North Dakota",5,"Connecticut",1.12056356623153e-11
+"North Dakota",6,"Delaware",8.0888730358286e-09
+"North Dakota",7,"Georgia",5.60760327995911e-08
+"North Dakota",8,"Idaho",8.40565607070944e-09
+"North Dakota",9,"Illinois",2.14208890065664e-08
+"North Dakota",10,"Indiana",8.62756570684492e-09
+"North Dakota",11,"Iowa",2.81255529776718e-08
+"North Dakota",12,"Kansas",4.18978701267776e-08
+"North Dakota",13,"Kentucky",9.93815307660134e-09
+"North Dakota",14,"Louisiana",7.67639736635643e-07
+"North Dakota",15,"Maine",6.88993462720884e-09
+"North Dakota",16,"Minnesota",1.29001216875504e-08
+"North Dakota",17,"Mississippi",1.07047681168225e-07
+"North Dakota",18,"Missouri",3.04824178872001e-08
+"North Dakota",19,"Montana",1.08973528950007e-06
+"North Dakota",20,"Nebraska",3.63268169154925e-08
+"North Dakota",21,"Nevada",4.037367603498e-13
+"North Dakota",22,"New Hampshire",4.94724843997985e-10
+"North Dakota",23,"New Mexico",1.49694625421949e-07
+"North Dakota",24,"North Carolina",5.71812132622959e-11
+"North Dakota",26,"Ohio",5.07457501458179e-08
+"North Dakota",27,"Oklahoma",0.55218522878234
+"North Dakota",28,"Pennsylvania",3.75311964927395e-08
+"North Dakota",29,"Rhode Island",5.0272940955115e-09
+"North Dakota",30,"South Carolina",2.80839739388747e-07
+"North Dakota",31,"South Dakota",4.43439427116052e-08
+"North Dakota",32,"Tennessee",4.91985483018373e-08
+"North Dakota",33,"Texas",0.0168977347057172
+"North Dakota",34,"Utah",0.308876038706919
+"North Dakota",35,"Vermont",2.26399687221478e-08
+"North Dakota",36,"Virginia",5.24286411700103e-08
+"North Dakota",37,"West Virginia",8.81476751111759e-09
+"North Dakota",38,"Wisconsin",1.02038853249463e-08
+"North Dakota",39,"Wyoming",0.122023048294906
+"Ohio",1,"Alabama",1.21352479760083e-05
+"Ohio",2,"Arkansas",0.267439571230268
+"Ohio",3,"California",4.85065495242173e-06
+"Ohio",4,"Colorado",9.35619966945715e-06
+"Ohio",5,"Connecticut",0.23033764397928
+"Ohio",6,"Delaware",0.267315271169266
+"Ohio",7,"Georgia",0.0182762010313406
+"Ohio",8,"Idaho",8.45568059349585e-06
+"Ohio",9,"Illinois",1.82199862088287e-05
+"Ohio",10,"Indiana",4.87548010951667e-06
+"Ohio",11,"Iowa",1.2798145312662e-05
+"Ohio",12,"Kansas",1.07563838651999e-05
+"Ohio",13,"Kentucky",1.48379048633836e-09
+"Ohio",14,"Louisiana",1.19455783021157e-05
+"Ohio",15,"Maine",9.98781360003005e-06
+"Ohio",16,"Minnesota",1.45629922685998e-05
+"Ohio",17,"Mississippi",9.14825783633372e-06
+"Ohio",18,"Missouri",6.47293511666215e-05
+"Ohio",19,"Montana",1.06430510917471e-05
+"Ohio",20,"Nebraska",1.21976307413376e-05
+"Ohio",21,"Nevada",6.40557447066082e-06
+"Ohio",22,"New Hampshire",2.76090717450948e-06
+"Ohio",23,"New Mexico",9.99153565638529e-06
+"Ohio",24,"North Carolina",2.25066662718102e-06
+"Ohio",25,"North Dakota",9.13402274709899e-06
+"Ohio",27,"Oklahoma",1.0025365860102e-05
+"Ohio",28,"Pennsylvania",0.000110598303060275
+"Ohio",29,"Rhode Island",8.33201201651661e-06
+"Ohio",30,"South Carolina",8.86500678049895e-06
+"Ohio",31,"South Dakota",8.64020439975035e-06
+"Ohio",32,"Tennessee",0.185951121977731
+"Ohio",33,"Texas",0.0302053018516447
+"Ohio",34,"Utah",5.04631760523388e-06
+"Ohio",35,"Vermont",2.32150327720366e-05
+"Ohio",36,"Virginia",7.41358960398229e-06
+"Ohio",37,"West Virginia",8.03577964655992e-06
+"Ohio",38,"Wisconsin",3.14047009023684e-05
+"Ohio",39,"Wyoming",8.10579194740455e-06
+"Oklahoma",1,"Alabama",5.11944561694638e-06
+"Oklahoma",2,"Arkansas",0.0412800551553026
+"Oklahoma",3,"California",1.89417873913628e-05
+"Oklahoma",4,"Colorado",3.00341519650135e-05
+"Oklahoma",5,"Connecticut",0.00299932267666743
+"Oklahoma",6,"Delaware",4.38065572765285e-06
+"Oklahoma",7,"Georgia",3.05610109384063e-06
+"Oklahoma",8,"Idaho",7.92843492367465e-05
+"Oklahoma",9,"Illinois",5.1004340488303e-05
+"Oklahoma",10,"Indiana",3.43991459105512e-06
+"Oklahoma",11,"Iowa",2.68451414269883e-05
+"Oklahoma",12,"Kansas",0.000183679584406676
+"Oklahoma",13,"Kentucky",0.0656516716307976
+"Oklahoma",14,"Louisiana",0.557924852286865
+"Oklahoma",15,"Maine",1.15581025980629e-05
+"Oklahoma",16,"Minnesota",9.35156954624062e-05
+"Oklahoma",17,"Mississippi",1.50550850918946e-06
+"Oklahoma",18,"Missouri",6.43790351973525e-06
+"Oklahoma",19,"Montana",9.7006531697909e-06
+"Oklahoma",20,"Nebraska",1.25881628547232e-05
+"Oklahoma",21,"Nevada",5.03133215477218e-06
+"Oklahoma",22,"New Hampshire",2.60381850078298e-05
+"Oklahoma",23,"New Mexico",3.96987763669741e-06
+"Oklahoma",24,"North Carolina",3.82076909612801e-06
+"Oklahoma",25,"North Dakota",0.331507487149837
+"Oklahoma",26,"Ohio",4.39593118833307e-06
+"Oklahoma",28,"Pennsylvania",1.45313995726707e-05
+"Oklahoma",29,"Rhode Island",4.25943236363855e-06
+"Oklahoma",30,"South Carolina",9.16807357785772e-07
+"Oklahoma",31,"South Dakota",7.80835214558243e-06
+"Oklahoma",32,"Tennessee",3.03648202164774e-06
+"Oklahoma",33,"Texas",5.58029554561174e-07
+"Oklahoma",34,"Utah",8.11892635919258e-07
+"Oklahoma",35,"Vermont",2.1677977458155e-06
+"Oklahoma",36,"Virginia",3.27488122894598e-06
+"Oklahoma",37,"West Virginia",1.04694629671335e-05
+"Oklahoma",38,"Wisconsin",4.42898548900443e-06
+"Oklahoma",39,"Wyoming",-7.88904853598851e-12
+"Pennsylvania",1,"Alabama",0.000295872149866972
+"Pennsylvania",2,"Arkansas",0.419064138150257
+"Pennsylvania",3,"California",0.00016848487414527
+"Pennsylvania",4,"Colorado",4.31074776461975e-06
+"Pennsylvania",5,"Connecticut",0.200104289953762
+"Pennsylvania",6,"Delaware",4.36495297875795e-05
+"Pennsylvania",7,"Georgia",0.000207226088746583
+"Pennsylvania",8,"Idaho",0.166769568363977
+"Pennsylvania",9,"Illinois",0.000123679827605349
+"Pennsylvania",10,"Indiana",3.8043253267558e-05
+"Pennsylvania",11,"Iowa",0.000206023105496343
+"Pennsylvania",12,"Kansas",0.000297706579954703
+"Pennsylvania",13,"Kentucky",6.29644120610657e-06
+"Pennsylvania",14,"Louisiana",5.66904252572283e-05
+"Pennsylvania",15,"Maine",5.78030222412971e-05
+"Pennsylvania",16,"Minnesota",0.000356249929305269
+"Pennsylvania",17,"Mississippi",0.000116021598712652
+"Pennsylvania",18,"Missouri",0.000184761122462485
+"Pennsylvania",19,"Montana",0.000346962029084274
+"Pennsylvania",20,"Nebraska",0.00195262319545184
+"Pennsylvania",21,"Nevada",1.91871890979346e-05
+"Pennsylvania",22,"New Hampshire",4.45177759524386e-06
+"Pennsylvania",23,"New Mexico",0.00212255382358899
+"Pennsylvania",24,"North Carolina",1.67053438543567e-05
+"Pennsylvania",25,"North Dakota",0.000164731038458266
+"Pennsylvania",26,"Ohio",0.101237113208134
+"Pennsylvania",27,"Oklahoma",7.84039088079457e-08
+"Pennsylvania",29,"Rhode Island",3.68790871952202e-05
+"Pennsylvania",30,"South Carolina",0.000118400679837255
+"Pennsylvania",31,"South Dakota",0.000266204458230952
+"Pennsylvania",32,"Tennessee",0.000430147266272132
+"Pennsylvania",33,"Texas",0.0657106004420823
+"Pennsylvania",34,"Utah",0.0390307956436182
+"Pennsylvania",35,"Vermont",3.5359358265384e-05
+"Pennsylvania",36,"Virginia",7.47417679996722e-05
+"Pennsylvania",37,"West Virginia",9.4113786887156e-05
+"Pennsylvania",38,"Wisconsin",0.000188689449942931
+"Pennsylvania",39,"Wyoming",4.88468867206496e-05
+"Rhode Island",1,"Alabama",4.50516393536254e-06
+"Rhode Island",2,"Arkansas",4.67822611473164e-05
+"Rhode Island",3,"California",1.67441480986868e-06
+"Rhode Island",4,"Colorado",1.43689323851091e-06
+"Rhode Island",5,"Connecticut",1.31823804456999e-05
+"Rhode Island",6,"Delaware",0.300020538042377
+"Rhode Island",7,"Georgia",7.16772824016769e-06
+"Rhode Island",8,"Idaho",4.26364381176595e-06
+"Rhode Island",9,"Illinois",2.9287083632796e-06
+"Rhode Island",10,"Indiana",0.493123788485839
+"Rhode Island",11,"Iowa",2.82217208158041e-06
+"Rhode Island",12,"Kansas",2.74783750800489e-06
+"Rhode Island",13,"Kentucky",0.0570577576777411
+"Rhode Island",14,"Louisiana",5.81581589208677e-07
+"Rhode Island",15,"Maine",4.1634078607527e-05
+"Rhode Island",16,"Minnesota",2.36438210512045e-06
+"Rhode Island",17,"Mississippi",1.15456783462104e-06
+"Rhode Island",18,"Missouri",2.81121905024344e-05
+"Rhode Island",19,"Montana",2.22237454987949e-06
+"Rhode Island",20,"Nebraska",2.65388843472502e-06
+"Rhode Island",21,"Nevada",4.40359326458427e-05
+"Rhode Island",22,"New Hampshire",8.11907494933088e-06
+"Rhode Island",23,"New Mexico",1.45122871849198e-06
+"Rhode Island",24,"North Carolina",4.31416412118325e-07
+"Rhode Island",25,"North Dakota",8.06793510858508e-07
+"Rhode Island",26,"Ohio",1.32713175099131e-05
+"Rhode Island",27,"Oklahoma",2.37705592583679e-06
+"Rhode Island",28,"Pennsylvania",6.87612980067797e-06
+"Rhode Island",30,"South Carolina",2.09085757102498e-08
+"Rhode Island",31,"South Dakota",1.88402846012831e-06
+"Rhode Island",32,"Tennessee",0.1495320960395
+"Rhode Island",33,"Texas",1.22770906318721e-06
+"Rhode Island",34,"Utah",4.84471242428682e-07
+"Rhode Island",35,"Vermont",1.84602674883227e-06
+"Rhode Island",36,"Virginia",1.89817115368241e-06
+"Rhode Island",37,"West Virginia",1.03294078725152e-05
+"Rhode Island",38,"Wisconsin",3.06204176024253e-06
+"Rhode Island",39,"Wyoming",1.46377265779283e-06
+"South Carolina",1,"Alabama",1.44042105330663e-09
+"South Carolina",2,"Arkansas",1.47706286764219e-07
+"South Carolina",3,"California",1.94751793226038e-09
+"South Carolina",4,"Colorado",6.26778829510362e-09
+"South Carolina",5,"Connecticut",8.45039896809117e-10
+"South Carolina",6,"Delaware",6.96441039327863e-09
+"South Carolina",7,"Georgia",5.67259420900185e-06
+"South Carolina",8,"Idaho",2.74241005625854e-09
+"South Carolina",9,"Illinois",3.3200034747343e-09
+"South Carolina",10,"Indiana",4.44731528781217e-12
+"South Carolina",11,"Iowa",3.43030522503036e-09
+"South Carolina",12,"Kansas",2.04392292053341e-09
+"South Carolina",13,"Kentucky",0.0744854496379488
+"South Carolina",14,"Louisiana",1.56726699014654e-08
+"South Carolina",15,"Maine",2.31846126902223e-09
+"South Carolina",16,"Minnesota",2.1298925620131e-09
+"South Carolina",17,"Mississippi",0.405372570867584
+"South Carolina",18,"Missouri",2.05012013295031e-08
+"South Carolina",19,"Montana",2.06251524057907e-08
+"South Carolina",20,"Nebraska",4.35230964100067e-09
+"South Carolina",21,"Nevada",2.89029111547435e-09
+"South Carolina",22,"New Hampshire",1.65127852964004e-08
+"South Carolina",23,"New Mexico",3.03436463565709e-09
+"South Carolina",24,"North Carolina",4.85584109562913e-10
+"South Carolina",25,"North Dakota",7.15479099791262e-09
+"South Carolina",26,"Ohio",3.10922063906697e-06
+"South Carolina",27,"Oklahoma",1.83128731608625e-09
+"South Carolina",28,"Pennsylvania",6.46202754137292e-09
+"South Carolina",29,"Rhode Island",2.39440168123015e-09
+"South Carolina",31,"South Dakota",3.08651336898504e-09
+"South Carolina",32,"Tennessee",0.314880543333195
+"South Carolina",33,"Texas",3.43681936287434e-08
+"South Carolina",34,"Utah",9.39766564121513e-10
+"South Carolina",35,"Vermont",2.76264247205452e-07
+"South Carolina",36,"Virginia",0.171053136697885
+"South Carolina",37,"West Virginia",1.42164021421806e-09
+"South Carolina",38,"Wisconsin",0.034198909654179
+"South Carolina",39,"Wyoming",8.83619054239502e-09
+"South Dakota",1,"Alabama",0.0127648749071237
+"South Dakota",2,"Arkansas",0.016320752641397
+"South Dakota",3,"California",0.00669554172141272
+"South Dakota",4,"Colorado",0.00644104013269405
+"South Dakota",5,"Connecticut",0.0061796738142031
+"South Dakota",6,"Delaware",0.00442755220812454
+"South Dakota",7,"Georgia",0.00630359037341521
+"South Dakota",8,"Idaho",0.158233210464432
+"South Dakota",9,"Illinois",0.00625871175001539
+"South Dakota",10,"Indiana",0.00496775650581218
+"South Dakota",11,"Iowa",0.0108632181613439
+"South Dakota",12,"Kansas",0.00750396938307414
+"South Dakota",13,"Kentucky",0.00273325755956517
+"South Dakota",14,"Louisiana",0.0106212401192929
+"South Dakota",15,"Maine",0.00915289486620035
+"South Dakota",16,"Minnesota",0.0104659700701863
+"South Dakota",17,"Mississippi",0.197631606194843
+"South Dakota",18,"Missouri",0.00543810917644092
+"South Dakota",19,"Montana",0.0184805001482339
+"South Dakota",20,"Nebraska",0.0114804958435488
+"South Dakota",21,"Nevada",0.00324083486375546
+"South Dakota",22,"New Hampshire",0.000451631552737081
+"South Dakota",23,"New Mexico",0.100069277651212
+"South Dakota",24,"North Carolina",0.00384114712959332
+"South Dakota",25,"North Dakota",0.0489653859451398
+"South Dakota",26,"Ohio",0.0057299312872675
+"South Dakota",27,"Oklahoma",0.0106225940933448
+"South Dakota",28,"Pennsylvania",0.00747157799816687
+"South Dakota",29,"Rhode Island",0.00479867611411689
+"South Dakota",30,"South Carolina",0.00630173325904365
+"South Dakota",32,"Tennessee",0.00769375157700646
+"South Dakota",33,"Texas",0.0101118752146649
+"South Dakota",34,"Utah",0.17787873335717
+"South Dakota",35,"Vermont",0.00667079100104289
+"South Dakota",36,"Virginia",0.00362387170159846
+"South Dakota",37,"West Virginia",0.0729358901922675
+"South Dakota",38,"Wisconsin",0.0110890973340842
+"South Dakota",39,"Wyoming",0.00553923361953172
+"Tennessee",1,"Alabama",4.9449150460584e-08
+"Tennessee",2,"Arkansas",0.636065738172655
+"Tennessee",3,"California",1.28683409364392e-09
+"Tennessee",4,"Colorado",6.1863992798304e-10
+"Tennessee",5,"Connecticut",2.79854585930289e-08
+"Tennessee",6,"Delaware",1.44227134086187e-13
+"Tennessee",7,"Georgia",0.363934125091176
+"Tennessee",8,"Idaho",1.3586859961684e-09
+"Tennessee",9,"Illinois",7.09999452884172e-10
+"Tennessee",10,"Indiana",5.90895900492106e-10
+"Tennessee",11,"Iowa",1.36781437424883e-09
+"Tennessee",12,"Kansas",1.33484309099354e-09
+"Tennessee",13,"Kentucky",6.88360042595727e-12
+"Tennessee",14,"Louisiana",3.16903738734313e-10
+"Tennessee",15,"Maine",6.93669405855899e-10
+"Tennessee",16,"Minnesota",1.89064728139831e-09
+"Tennessee",17,"Mississippi",1.66849787831249e-09
+"Tennessee",18,"Missouri",2.85705403274234e-10
+"Tennessee",19,"Montana",8.36227846493041e-10
+"Tennessee",20,"Nebraska",2.23903935459129e-09
+"Tennessee",21,"Nevada",1.34811052777958e-10
+"Tennessee",22,"New Hampshire",1.68675296910941e-11
+"Tennessee",23,"New Mexico",2.82884192540479e-09
+"Tennessee",24,"North Carolina",1.18357060562617e-10
+"Tennessee",25,"North Dakota",6.45741870359445e-10
+"Tennessee",26,"Ohio",1.53393008800456e-09
+"Tennessee",27,"Oklahoma",3.38058272063182e-10
+"Tennessee",28,"Pennsylvania",4.12422550088593e-09
+"Tennessee",29,"Rhode Island",9.33799671185664e-12
+"Tennessee",30,"South Carolina",6.55096977713831e-10
+"Tennessee",31,"South Dakota",2.45809893705203e-09
+"Tennessee",33,"Texas",5.07593315858744e-10
+"Tennessee",34,"Utah",1.01243715070201e-08
+"Tennessee",35,"Vermont",1.27684157117681e-10
+"Tennessee",36,"Virginia",3.43415629214364e-10
+"Tennessee",37,"West Virginia",1.01276182225301e-08
+"Tennessee",38,"Wisconsin",9.77755497833999e-09
+"Tennessee",39,"Wyoming",2.24524312113414e-10
+"Texas",1,"Alabama",1.49694754154029e-08
+"Texas",2,"Arkansas",0.0751537030034816
+"Texas",3,"California",2.49491836866767e-09
+"Texas",4,"Colorado",2.25509032708632e-09
+"Texas",5,"Connecticut",9.51780562247496e-06
+"Texas",6,"Delaware",1.6242215566385e-09
+"Texas",7,"Georgia",5.22489829819697e-09
+"Texas",8,"Idaho",3.02242880844578e-09
+"Texas",9,"Illinois",2.46439546635018e-09
+"Texas",10,"Indiana",1.62387303315266e-09
+"Texas",11,"Iowa",5.88541788388582e-09
+"Texas",12,"Kansas",4.35671761845509e-09
+"Texas",13,"Kentucky",9.20603585837581e-10
+"Texas",14,"Louisiana",0.212902373392504
+"Texas",15,"Maine",2.21229595606131e-09
+"Texas",16,"Minnesota",0.164245953305657
+"Texas",17,"Mississippi",1.96379504160732e-08
+"Texas",18,"Missouri",2.38872240625112e-09
+"Texas",19,"Montana",3.4341686344388e-09
+"Texas",20,"Nebraska",6.51424213007256e-09
+"Texas",21,"Nevada",8.9695947303375e-10
+"Texas",22,"New Hampshire",4.95509225172855e-10
+"Texas",23,"New Mexico",9.89235831626783e-09
+"Texas",24,"North Carolina",1.0160405505166e-09
+"Texas",25,"North Dakota",0.281662491371749
+"Texas",26,"Ohio",7.76354920268563e-09
+"Texas",27,"Oklahoma",4.4676061662473e-09
+"Texas",28,"Pennsylvania",0.266025536495396
+"Texas",29,"Rhode Island",1.62624497704872e-09
+"Texas",30,"South Carolina",3.25228465241586e-09
+"Texas",31,"South Dakota",5.78185619294336e-09
+"Texas",32,"Tennessee",1.64689919849099e-11
+"Texas",34,"Utah",1.25669593843469e-07
+"Texas",35,"Vermont",1.07506479624532e-09
+"Texas",36,"Virginia",1.73054501356065e-09
+"Texas",37,"West Virginia",3.2461915668088e-09
+"Texas",38,"Wisconsin",1.77413054579278e-07
+"Texas",39,"Wyoming",1.25285246177098e-09
+"Utah",1,"Alabama",3.7965080461839e-11
+"Utah",2,"Arkansas",2.90563902894666e-11
+"Utah",3,"California",1.45757982468478e-11
+"Utah",4,"Colorado",1.25344145306206e-11
+"Utah",5,"Connecticut",2.54242143084327e-11
+"Utah",6,"Delaware",7.47123432560916e-12
+"Utah",7,"Georgia",1.72354236588793e-11
+"Utah",8,"Idaho",1.37099942672243e-11
+"Utah",9,"Illinois",1.21017684145779e-11
+"Utah",10,"Indiana",8.32757261648461e-12
+"Utah",11,"Iowa",1.79063998608588e-11
+"Utah",12,"Kansas",2.4142644177933e-11
+"Utah",13,"Kentucky",2.91690169376818e-12
+"Utah",14,"Louisiana",1.11448013075202e-11
+"Utah",15,"Maine",1.13191904344851e-11
+"Utah",16,"Minnesota",9.19709756360427e-12
+"Utah",17,"Mississippi",2.37425533010435e-11
+"Utah",18,"Missouri",1.08165015558757e-11
+"Utah",19,"Montana",9.55203891526535e-12
+"Utah",20,"Nebraska",6.62678342432108e-12
+"Utah",21,"Nevada",2.77666831717437e-12
+"Utah",22,"New Hampshire",1.65715500745157e-13
+"Utah",23,"New Mexico",0.999999999516976
+"Utah",24,"North Carolina",3.80589383593501e-12
+"Utah",25,"North Dakota",1.60155243977732e-11
+"Utah",26,"Ohio",1.4512433009834e-11
+"Utah",27,"Oklahoma",1.77282175999847e-11
+"Utah",28,"Pennsylvania",1.55312814627595e-11
+"Utah",29,"Rhode Island",7.28563441280597e-12
+"Utah",30,"South Carolina",1.31310958216645e-11
+"Utah",31,"South Dakota",1.13092069257004e-13
+"Utah",32,"Tennessee",2.26773953395976e-11
+"Utah",33,"Texas",1.0228167898925e-11
+"Utah",35,"Vermont",6.0067641574475e-12
+"Utah",36,"Virginia",8.58952544661355e-12
+"Utah",37,"West Virginia",2.69888810996333e-11
+"Utah",38,"Wisconsin",4.99374523557156e-12
+"Utah",39,"Wyoming",6.70589798742677e-12
+"Vermont",1,"Alabama",8.32856719761655e-06
+"Vermont",2,"Arkansas",7.41912153136661e-06
+"Vermont",3,"California",3.35634565980806e-06
+"Vermont",4,"Colorado",4.06870140936144e-06
+"Vermont",5,"Connecticut",5.39750235032939e-06
+"Vermont",6,"Delaware",1.4753016521503e-08
+"Vermont",7,"Georgia",5.71997141272868e-06
+"Vermont",8,"Idaho",2.88325280760291e-06
+"Vermont",9,"Illinois",6.01378090011615e-06
+"Vermont",10,"Indiana",4.51452765946772e-06
+"Vermont",11,"Iowa",4.91572803388801e-06
+"Vermont",12,"Kansas",4.4078467217641e-06
+"Vermont",13,"Kentucky",0.366443299139323
+"Vermont",14,"Louisiana",0.007581381013028
+"Vermont",15,"Maine",6.81903561275516e-06
+"Vermont",16,"Minnesota",4.64114977632904e-06
+"Vermont",17,"Mississippi",5.60076370628071e-06
+"Vermont",18,"Missouri",1.42654625407952e-05
+"Vermont",19,"Montana",3.96918433760183e-06
+"Vermont",20,"Nebraska",4.33497622880016e-06
+"Vermont",21,"Nevada",5.39013825798962e-06
+"Vermont",22,"New Hampshire",5.19616060939312e-05
+"Vermont",23,"New Mexico",3.53463271879044e-06
+"Vermont",24,"North Carolina",3.16700531772603e-06
+"Vermont",25,"North Dakota",2.76969272502493e-06
+"Vermont",26,"Ohio",2.60961440264376e-05
+"Vermont",27,"Oklahoma",3.68022937695583e-06
+"Vermont",28,"Pennsylvania",8.27452022460319e-06
+"Vermont",29,"Rhode Island",8.2703234238395e-06
+"Vermont",30,"South Carolina",0.0407025060306975
+"Vermont",31,"South Dakota",3.61627890571647e-06
+"Vermont",32,"Tennessee",1.16247542660816e-05
+"Vermont",33,"Texas",0.585022437317059
+"Vermont",34,"Utah",1.54821865714045e-06
+"Vermont",36,"Virginia",6.16856304491526e-06
+"Vermont",37,"West Virginia",4.30188294370929e-06
+"Vermont",38,"Wisconsin",8.4316845569073e-06
+"Vermont",39,"Wyoming",4.87015404081773e-06
+"Virginia",1,"Alabama",1.06694901670083e-05
+"Virginia",2,"Arkansas",1.65284015977343e-05
+"Virginia",3,"California",1.03356978142646e-05
+"Virginia",4,"Colorado",5.92343359661016e-06
+"Virginia",5,"Connecticut",9.25975370086871e-06
+"Virginia",6,"Delaware",8.7639112093508e-06
+"Virginia",7,"Georgia",1.85963841667014e-05
+"Virginia",8,"Idaho",0.133364594171014
+"Virginia",9,"Illinois",1.29882259401913e-05
+"Virginia",10,"Indiana",7.99522041816691e-05
+"Virginia",11,"Iowa",1.16203833090084e-05
+"Virginia",12,"Kansas",1.32177279527393e-05
+"Virginia",13,"Kentucky",0.153819554252685
+"Virginia",14,"Louisiana",4.41537061980606e-06
+"Virginia",15,"Maine",1.53523998386749e-05
+"Virginia",16,"Minnesota",7.75890635542814e-06
+"Virginia",17,"Mississippi",6.03744688907256e-06
+"Virginia",18,"Missouri",0.00118247883962549
+"Virginia",19,"Montana",0.00117565285583525
+"Virginia",20,"Nebraska",1.31470918114197e-05
+"Virginia",21,"Nevada",0.0249582148749889
+"Virginia",22,"New Hampshire",0.0356254413748119
+"Virginia",23,"New Mexico",5.26555783805351e-06
+"Virginia",24,"North Carolina",0.00903157603366734
+"Virginia",25,"North Dakota",5.81560067937325e-06
+"Virginia",26,"Ohio",0.000242168546968367
+"Virginia",27,"Oklahoma",9.8087993903826e-06
+"Virginia",28,"Pennsylvania",3.5225323981147e-05
+"Virginia",29,"Rhode Island",1.26192300364125e-05
+"Virginia",30,"South Carolina",0.640195777724467
+"Virginia",31,"South Dakota",1.04052849857109e-05
+"Virginia",32,"Tennessee",2.9620501874131e-05
+"Virginia",33,"Texas",5.99990647483314e-06
+"Virginia",34,"Utah",4.42840748420182e-06
+"Virginia",35,"Vermont",8.49360625160151e-06
+"Virginia",37,"West Virginia",1.37387533123804e-05
+"Virginia",38,"Wisconsin",8.58562585311193e-06
+"Virginia",39,"Wyoming",9.96777358539612e-06
+"West Virginia",1,"Alabama",0.0170179638739721
+"West Virginia",2,"Arkansas",0.0230586442737342
+"West Virginia",3,"California",0.00228577582902234
+"West Virginia",4,"Colorado",0.00233181783245404
+"West Virginia",5,"Connecticut",0.33070830743894
+"West Virginia",6,"Delaware",0.00452441439451747
+"West Virginia",7,"Georgia",0.00520115345863743
+"West Virginia",8,"Idaho",0.00397773095561564
+"West Virginia",9,"Illinois",0.00288187140779738
+"West Virginia",10,"Indiana",0.259419841339445
+"West Virginia",11,"Iowa",0.00395682525063266
+"West Virginia",12,"Kansas",0.00440886886968008
+"West Virginia",13,"Kentucky",0.0247393863131346
+"West Virginia",14,"Louisiana",0.00363216126243066
+"West Virginia",15,"Maine",0.0262675955597755
+"West Virginia",16,"Minnesota",0.00294466210612633
+"West Virginia",17,"Mississippi",0.010465584250899
+"West Virginia",18,"Missouri",0.00421543167687065
+"West Virginia",19,"Montana",0.00230851776934344
+"West Virginia",20,"Nebraska",0.00285223199121487
+"West Virginia",21,"Nevada",0.000931431124929473
+"West Virginia",22,"New Hampshire",0.00116652656106247
+"West Virginia",23,"New Mexico",0.00153606672129444
+"West Virginia",24,"North Carolina",0.00357367662729461
+"West Virginia",25,"North Dakota",0.00310237893408934
+"West Virginia",26,"Ohio",0.00351849905389278
+"West Virginia",27,"Oklahoma",0.0035476199533668
+"West Virginia",28,"Pennsylvania",0.00286522945098187
+"West Virginia",29,"Rhode Island",0.0091790872524999
+"West Virginia",30,"South Carolina",0.00402013812639887
+"West Virginia",31,"South Dakota",0.00557365355247484
+"West Virginia",32,"Tennessee",0.0094798191830678
+"West Virginia",33,"Texas",0.0021161916125226
+"West Virginia",34,"Utah",0.201786940664582
+"West Virginia",35,"Vermont",0.00320210077102896
+"West Virginia",36,"Virginia",0.00278290017793921
+"West Virginia",38,"Wisconsin",0.0016805035543404
+"West Virginia",39,"Wyoming",0.00273845082559514
+"Wisconsin",1,"Alabama",0.0819473154086135
+"Wisconsin",2,"Arkansas",2.06722387043029e-08
+"Wisconsin",3,"California",3.29080142113364e-06
+"Wisconsin",4,"Colorado",2.89824624376495e-06
+"Wisconsin",5,"Connecticut",0.361227568870884
+"Wisconsin",6,"Delaware",3.89261157691455e-05
+"Wisconsin",7,"Georgia",4.8530313769884e-05
+"Wisconsin",8,"Idaho",8.66006193809199e-06
+"Wisconsin",9,"Illinois",3.55224656869405e-06
+"Wisconsin",10,"Indiana",1.47678758685998e-05
+"Wisconsin",11,"Iowa",7.82323192873133e-06
+"Wisconsin",12,"Kansas",5.98812139607826e-06
+"Wisconsin",13,"Kentucky",1.4574238889919e-06
+"Wisconsin",14,"Louisiana",6.12444346161155e-06
+"Wisconsin",15,"Maine",1.83253540451287e-05
+"Wisconsin",16,"Minnesota",2.4540084370972e-06
+"Wisconsin",17,"Mississippi",0.138122778651617
+"Wisconsin",18,"Missouri",1.09006662232314e-05
+"Wisconsin",19,"Montana",4.06914372891895e-06
+"Wisconsin",20,"Nebraska",6.74357405322859e-06
+"Wisconsin",21,"Nevada",1.36082137965391e-06
+"Wisconsin",22,"New Hampshire",1.37846905959284e-07
+"Wisconsin",23,"New Mexico",0.0659285860640511
+"Wisconsin",24,"North Carolina",2.22187780066501e-06
+"Wisconsin",25,"North Dakota",3.79494695656167e-06
+"Wisconsin",26,"Ohio",2.43554839670372e-05
+"Wisconsin",27,"Oklahoma",3.35737985765342e-06
+"Wisconsin",28,"Pennsylvania",1.45601554198062e-05
+"Wisconsin",29,"Rhode Island",0.151086060781647
+"Wisconsin",30,"South Carolina",1.83704851770853e-05
+"Wisconsin",31,"South Dakota",1.58187954473346e-05
+"Wisconsin",32,"Tennessee",6.22644879608119e-05
+"Wisconsin",33,"Texas",1.27480121077253e-06
+"Wisconsin",34,"Utah",0.139599538487186
+"Wisconsin",35,"Vermont",3.50179801090057e-06
+"Wisconsin",36,"Virginia",5.50544316511511e-06
+"Wisconsin",37,"West Virginia",0.0617447363861757
+"Wisconsin",39,"Wyoming",2.35872515120009e-06
+"Wyoming",1,"Alabama",1.72002280446093e-05
+"Wyoming",2,"Arkansas",1.40704730336269e-05
+"Wyoming",3,"California",1.31486819253199e-05
+"Wyoming",4,"Colorado",0.63768118904082
+"Wyoming",5,"Connecticut",6.41046740983238e-07
+"Wyoming",6,"Delaware",6.20065312726997e-06
+"Wyoming",7,"Georgia",1.6424955498997e-05
+"Wyoming",8,"Idaho",6.92400753097308e-08
+"Wyoming",9,"Illinois",1.236813538191e-05
+"Wyoming",10,"Indiana",2.32121896958652e-05
+"Wyoming",11,"Iowa",1.85087879579601e-05
+"Wyoming",12,"Kansas",1.67695212131904e-05
+"Wyoming",13,"Kentucky",0.18871461859339
+"Wyoming",14,"Louisiana",1.38056782582113e-06
+"Wyoming",15,"Maine",1.24695836723484e-05
+"Wyoming",16,"Minnesota",7.68907144129007e-06
+"Wyoming",17,"Mississippi",2.83964906980725e-05
+"Wyoming",18,"Missouri",1.41689070315231e-05
+"Wyoming",19,"Montana",3.36102526954253e-05
+"Wyoming",20,"Nebraska",1.98024539517539e-05
+"Wyoming",21,"Nevada",1.04657176435611e-05
+"Wyoming",22,"New Hampshire",0.0931811938536898
+"Wyoming",23,"New Mexico",5.76862378004774e-05
+"Wyoming",24,"North Carolina",0.00513490331894854
+"Wyoming",25,"North Dakota",0.0746620305949813
+"Wyoming",26,"Ohio",1.52326872817887e-05
+"Wyoming",27,"Oklahoma",2.44091612928142e-05
+"Wyoming",28,"Pennsylvania",1.08443910045503e-05
+"Wyoming",29,"Rhode Island",1.00827693651613e-05
+"Wyoming",30,"South Carolina",2.03575100636913e-06
+"Wyoming",31,"South Dakota",3.09651854244643e-05
+"Wyoming",32,"Tennessee",1.74388262722872e-05
+"Wyoming",33,"Texas",2.3247995426562e-06
+"Wyoming",34,"Utah",9.51978413720293e-05
+"Wyoming",35,"Vermont",1.7371499373781e-05
+"Wyoming",36,"Virginia",5.26563082081126e-05
+"Wyoming",37,"West Virginia",1.32154796530419e-05
+"Wyoming",38,"Wisconsin",1.00067027609646e-05
