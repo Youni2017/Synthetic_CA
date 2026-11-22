@@ -5,8 +5,8 @@
 .Ruserdata
 
 # Generated Part 1 report files
-/replication.html
-/replication_files/
-/replication_cache/
-/replication.knit.md
-/replication.utf8.md
+/part1/replication.html
+/part1/replication_files/
+/part1/replication_cache/
+/part1/replication.knit.md
+/part1/replication.utf8.md

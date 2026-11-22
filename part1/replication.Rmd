@@ -9,7 +9,7 @@ output:
 
 This document replicates the synthetic control analysis in Abadie, Diamond and Hainmueller (2010): predictor balance, donor weights, treatment effects, in-space placebos, and post/pre MSPE ratios (Tables 1–2 and Figures 2–8). It covers Part 1 only.
 
-Open this file in RStudio and click **Knit** to run the analysis from the original data. First install the packages with `install.packages(c("Synth", "haven", "ggplot2", "rmarkdown", "knitr", "digest"))`. The original replication used R 4.5.2 and Synth 1.1-10; other versions may produce numerical differences. Refitting all 38 placebos can take considerable time. Tables and plots are generated directly in the report without external scripts, saved fits, CSV files, or image files.
+Open this file in RStudio and click **Knit** to run the analysis from the original data. First install the packages with `install.packages(c("Synth", "haven", "ggplot2", "rmarkdown", "knitr", "digest"))`. The original replication used R 4.5.2 and Synth 1.1-10; other versions may produce numerical differences. Refitting all 38 placebos can take considerable time. Tables and plots are generated directly in the report without external scripts or saved fits. Each of the seven plots is also saved as a separate vector PDF in `figures/` beside this Rmd; rerunning the document updates those PDFs.
 
 # Prepare the environment and retrieve the original data
 
@@ -32,6 +32,16 @@ if (as.character(packageVersion("Synth")) != "1.1.10")
   warning("Original replication used Synth 1.1-10; your version may give different numerical results.")
 tab <- function(x, digits = 3) knitr::kable(x, digits = digits, row.names = FALSE)
 num <- function(x) formatC(x, digits = 2, format = "f")
+
+# Save vector PDFs beside the source document, independently of the calling directory.
+source_dir <- dirname(normalizePath(knitr::current_input(dir = TRUE), mustWork = TRUE))
+figure_dir <- file.path(source_dir, "figures")
+dir.create(figure_dir, recursive = TRUE, showWarnings = FALSE)
+save_figure <- function(plot, filename) {
+  ggplot2::ggsave(file.path(figure_dir, filename), plot = plot,
+                 device = grDevices::pdf, width = 8, height = 5,
+                 units = "in", bg = "white")
+}
 ```
 
 # Define the treatment period, donor pool, and predictors
@@ -279,6 +289,7 @@ p <- ggplot(long, aes(year, sales, colour = series, linetype = series)) +
   labs(title = "California and its synthetic control", subtitle = "Original Figure 2 | Proposition 99 takes effect in January 1989",
        x = NULL, y = "Cigarette sales (packs per person per year)", colour = NULL, linetype = NULL)
 
+save_figure(p, "figure2_paths.pdf")
 print(p)
 ```
 
@@ -293,6 +304,7 @@ p <- ggplot(ca_path, aes(year, gap)) +
   labs(title = "Estimated effect on cigarette sales", subtitle = "Original Figure 3 | Gap = California minus synthetic California",
        x = NULL, y = "Sales gap (packs per person per year)")
 
+save_figure(p, "figure3_gaps.pdf")
 print(p)
 tab(ca$stats[c("average_post_gap", "gap_2000", "relative_change_percent", "pre_mspe", "post_mspe", "mspe_ratio")])
 ```
@@ -332,6 +344,8 @@ for (i in seq_along(c(Inf, 20, 5, 2))) {
          subtitle = paste0("Original Figure ", i+3, " | ", subtitle),
          x = NULL, y = "Observed minus synthetic sales (packs per person)",
          caption = "Dark line: California. Gray lines: state placebos. Cutoffs apply to MSPE, not RMSPE.")
+  suffix <- if (is.infinite(cutoff)) "all" else paste0(cutoff, "x")
+  save_figure(p, paste0("figure", i + 3, "_placebos_", suffix, ".pdf"))
   print(p)
 }
 ```
@@ -350,6 +364,7 @@ p <- ggplot(stat, aes(mspe_ratio, fill = assignment)) +
        caption = sprintf("California: %.1f. Rank: %d of 39. Upper-tail rank p = %.5f.",
                          ca_stat$mspe_ratio, ca_stat$ratio_rank, mean(stat$mspe_ratio >= ca_stat$mspe_ratio)))
 
+save_figure(p, "figure8_mspe_ratios.pdf")
 print(p)
 tab(stat[c("state", "pre_mspe", "post_mspe", "mspe_ratio", "ratio_rank")])
 ```
