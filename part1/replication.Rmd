@@ -1,39 +1,45 @@
 ---
-title: "California Proposition 99 — Part 1 Replication"
+title: "Synthetic_CA — Part 1 Replication"
 output:
   html_document:
-    toc: true
     number_sections: true
     self_contained: true
 ---
 
-This document replicates the synthetic control analysis in Abadie, Diamond and Hainmueller (2010): predictor balance, donor weights, treatment effects, in-space placebos, and post/pre MSPE ratios (Tables 1–2 and Figures 2–8). It covers Part 1 only.
-
-Open this file in RStudio and click **Knit** to run the analysis from the original data. First install the packages with `install.packages(c("Synth", "haven", "ggplot2", "rmarkdown", "knitr", "digest"))`. The original replication used R 4.5.2 and Synth 1.1-10; other versions may produce numerical differences. Refitting all 38 placebos can take considerable time. Tables and plots are generated directly in the report without external scripts or saved fits. Each of the seven plots is also saved as a separate vector PDF in `figures/` beside this Rmd; rerunning the document updates those PDFs.
+The first part of the project will replicate the synthetic control analysis in the paper, including: predictor balance, donor weights, treatment effects, in-space placebos, and post/pre MSPE ratios (specifically, Tables 1–2 and Figures 2–8). 
 
 # Prepare the environment and retrieve the original data
 
 Code is shown throughout so that each step can be inspected. The authors’ original Stata dataset is downloaded to a temporary file and checked against the SHA-256 checksum of the data used in the original replication. An internet connection is required for the download; no data directory is created in the repository.
 
-```{r setup}
+```{r setup,echo=FALSE}
+# set the output layout
 knitr::opts_chunk$set(echo = TRUE, message = FALSE, warning = TRUE,
                       fig.width = 8, fig.height = 5)
+
+# check the required package
 required <- c("Synth", "haven", "ggplot2", "knitr", "digest")
 missing <- required[!vapply(required, requireNamespace, logical(1), quietly = TRUE)]
 if (length(missing)) stop("Install missing packages: ", paste(missing, collapse = ", "))
 data_url <- "https://raw.githubusercontent.com/j-hai/synth-stata/main/s/smoking.dta"
 data_file <- tempfile(fileext = ".dta")
+
+# get the required dataset
 download.file(data_url, data_file, mode = "wb", quiet = TRUE)
+
+# check if the dataset is identical
 expected_sha256 <- "3a9b6ead5803a86b0f22adc3fb71fac5ed2a8eba6620f745660a520acf3d68b5"
 actual_sha256 <- digest::digest(file = data_file, algo = "sha256")
 if (!identical(actual_sha256, expected_sha256))
   stop("Source data checksum changed; review the input before continuing.")
 if (as.character(packageVersion("Synth")) != "1.1.10")
   warning("Original replication used Synth 1.1-10; your version may give different numerical results.")
+
+# show charts and number of digits
 tab <- function(x, digits = 3) knitr::kable(x, digits = digits, row.names = FALSE)
 num <- function(x) formatC(x, digits = 2, format = "f")
 
-# Save vector PDFs beside the source document, independently of the calling directory.
+# save plots as PDF for report
 source_dir <- dirname(normalizePath(knitr::current_input(dir = TRUE), mustWork = TRUE))
 figure_dir <- file.path(source_dir, "figures")
 dir.create(figure_dir, recursive = TRUE, showWarnings = FALSE)
@@ -46,20 +52,23 @@ save_figure <- function(plot, filename) {
 
 # Define the treatment period, donor pool, and predictors
 
-Treatment starts in 1989. Use 1970–1988 for fitting and 1989–2000 for evaluation. Income, age composition, and retail price are averaged over 1980–1988; beer consumption is averaged over 1984–1988. Add cigarette sales in 1975, 1980, and 1988. Each assignment excludes its treated state and uses the other 38 states as potential donors. All fitting inputs come from the pre-treatment period.
+Treatment(CA99) starts in 1989, so we use 1970–1988 for **fitting** and 1989–2000 for **evaluation** as instructed in paper. Income, age composition, and retail price are averaged over 1980–1988, beer consumption is averaged over 1984–1988. Add cigarette sales in 1975, 1980, and 1988. Each assignment excludes its treated state and uses the other 38 states as potential donors. All fitting inputs come from the pre-treatment period.
 
 ```{r specification}
+# def experiment
 settings <- list(
   treatment_state = "California", treatment_id = 3,
   pre_years = 1970:1988, post_years = 1989:2000, all_years = 1970:2000,
   predictor_years = 1980:1988, beer_years = 1984:1988,
   sales_predictor_years = c(1988, 1980, 1975),
+  # different optimizer -> the curse of local min
   optimizers = c("Nelder-Mead", "BFGS", "nlminb"),
   sigf_ipop = 7, fallback_sigf_ipop = 5, margin_ipop = 0.0005, bound_ipop = 10,
   refinement_maxit = 10000L, refinement_reltol = 1e-8,
   seed = 5900, placebo_mspe_cutoffs = c(20, 5, 2)
 )
 
+# read and collect data
 read_panel <- function() {
   d <- as.data.frame(haven::read_dta(data_file))
   d$state_name <- as.character(haven::as_factor(d$state))
@@ -68,6 +77,7 @@ read_panel <- function() {
   d[order(d$state, d$year), ]
 }
 
+# SCM inputs
 make_inputs <- function(d, treated_id) {
   Synth::dataprep(
     foo = d, predictors = c("lnincome", "age15to24", "retprice"),
@@ -88,9 +98,10 @@ make_inputs <- function(d, treated_id) {
 
 # Read and validate the panel
 
-Convert Stata state labels to names and check that the panel contains 39 states × 31 years = 1,209 observations, with no duplicate state-years or missing outcomes. Missing predictors are allowed outside the selected fitting windows only; no values are imputed or interpolated. Source: the authors’ [synth-stata dataset](https://github.com/j-hai/synth-stata/blob/main/s/smoking.dta). Sales are measured in cigarette packs per person per year.
+Then we convert Stata state labels to names and check that the panel contains 39 states × 31 years = 1,209 observations, with no duplicate state-years or missing outcomes. Missing predictors are allowed outside the selected fitting windows only; no values are imputed or interpolated. 
 
 ```{r data-checks}
+# read the panel and check state-year observations
 d <- read_panel()
 ids <- sort(unique(d$state))
 stopifnot(nrow(d) == 1209L, length(ids) == 39L,
@@ -98,10 +109,12 @@ stopifnot(nrow(d) == 1209L, length(ids) == 39L,
           !anyDuplicated(d[c("state", "year")]), !anyNA(d$cigsale),
           all(table(d$state) == 31L),
           unique(d$state_name[d$state == 3]) == "California")
+# check the states excluded from the donor pool
 excluded <- c("Alaska", "Arizona", "Florida", "Hawaii", "Maryland", "Massachusetts",
               "Michigan", "New Jersey", "New York", "Oregon", "Washington", "District of Columbia")
 stopifnot(!any(excluded %in% d$state_name))
 
+# check missing values in the selected predictor years
 selected <- list(lnincome = 1980:1988, age15to24 = 1980:1988,
                  retprice = 1980:1988, beer = 1984:1988)
 for (v in names(selected)) stopifnot(!anyNA(d[d$year %in% selected[[v]], v]))
@@ -110,16 +123,19 @@ tab(data.frame(states = length(ids), years = length(unique(d$year)), observation
 
 # Define the synthetic control estimator
 
-The inner optimization chooses nonnegative donor weights W that sum to one and match the predictors. The outer optimization chooses predictor weights V to minimize pre-treatment outcome MSPE. Retain the original analysis’s multiple local optimizers and additional Nelder–Mead refinement, accepting a refinement only when the returned fit improves pre-treatment loss. If the seven-digit inner solver fails, retry at five-digit precision and record the setting and warnings. Local optimization does not guarantee a global optimum; weights and placebo counts are not forced to match the paper. The function returns weights, paths, gaps, and diagnostics in memory.
+The inner optimization chooses nonnegative donor weights $W$ that sum to one and match the predictors. The outer optimization chooses predictor weights $V$ to minimize pre-treatment outcome MSPE. Retain the original analysis’s multiple local optimizers and additional Nelder–Mead refinement, accepting a refinement only when the returned fit improves pre-treatment loss. If the seven-digit inner solver fails, retry at five-digit precision and record the setting and warnings. Local optimization does not guarantee a global optimum; weights and placebo counts are not forced to match the paper. The function returns weights, paths, gaps, and diagnostics in memory.
 
 ```{r fit-function}
+# fit SCM for one treated or placebo state
 fit_one <- function(id) {
   set.seed(settings$seed + id)
   state_name <- unique(d$state_name[d$state == id])
   message("Fitting ", state_name)
+  # prepare predictor and outcome matrices
   dp <- make_inputs(d, id)
   stopifnot(!anyNA(dp$X0), !anyNA(dp$X1), !anyNA(dp$Z0), !anyNA(dp$Z1),
             nrow(dp$Z0) == 19, ncol(dp$X0) == 38)
+  # run Synth and collect optimizer warnings
   recorded_warnings <- character()
   fit_at_precision <- function(precision) withCallingHandlers(
       Synth::synth(dp, optimxmethod = settings$optimizers, Sigf.ipop = precision,
@@ -128,6 +144,7 @@ fit_one <- function(id) {
         recorded_warnings <<- c(recorded_warnings, conditionMessage(w))
         invokeRestart("muffleWarning")
       })
+  # retry at lower precision if the inner solver fails
   used_precision <- settings$sigf_ipop
   fit <- tryCatch(fit_at_precision(used_precision), error = function(e) {
     recorded_warnings <<- c(recorded_warnings, paste0("Seven-figure solver failed: ", conditionMessage(e),
@@ -137,8 +154,7 @@ fit_one <- function(id) {
   })
   initial_optimizer <- fit$rgV.optim
   initial_pre_loss <- as.numeric(fit$loss.v)
-  # Synth's local optimizers use their default iteration limits. Refine the
-  # best V with a larger explicit budget, using precisely the same pre-loss.
+  # scale predictors the same way as Synth for the V search
   divisor <- sqrt(apply(cbind(dp$X0, dp$X1), 1, var))
   objective <- function(v) {
     if (!all(is.finite(v)) || sum(abs(v)) == 0) return(1e12)
@@ -150,30 +166,34 @@ fit_one <- function(id) {
     if (inherits(value, "try-error") || !is.finite(value)) return(1e12)
     as.numeric(value)
   }
+  # search for a better V using pre-treatment MSPE
   refinement <- optim(as.numeric(fit$solution.v), objective, method = "Nelder-Mead",
                       control = list(maxit = settings$refinement_maxit, reltol = settings$refinement_reltol))
   if (is.finite(refinement$value) && refinement$value < initial_pre_loss) {
     candidate <- Synth::synth(dp, custom.v = abs(refinement$par) / sum(abs(refinement$par)),
                                Sigf.ipop = used_precision, Margin.ipop = settings$margin_ipop,
                                Bound.ipop = settings$bound_ipop)
-    # Re-solving after normalization can change a numerical QP solution. Use
-    # the actually returned outcome loss, not only the outer objective value.
+    # keep the candidate only if its actual pre-treatment loss is lower
     if (as.numeric(candidate$loss.v) < initial_pre_loss) fit <- candidate
   }
   if (refinement$convergence != 0) {
     recorded_warnings <- c(recorded_warnings, paste("V refinement convergence code", refinement$convergence))
   }
+  # get donor weights and check that they sum to one
   w <- as.numeric(fit$solution.w)
   stopifnot(all(is.finite(w)), min(w) > -1e-7, abs(sum(w) - 1) < 1e-5)
   donor_ids <- as.numeric(rownames(fit$solution.w))
   names_by_id <- setNames(d$state_name[match(ids, d$state)], ids)
+  # calculate synthetic sales and yearly treatment gaps
   path <- data.frame(state_id = id, state = state_name, year = settings$all_years,
                      observed = as.numeric(dp$Y1plot),
                      synthetic = as.numeric(dp$Y0plot %*% w))
   path$gap <- path$observed - path$synthetic
+  # compare prediction errors before and after treatment
   pre <- path$year %in% settings$pre_years
   pre_mspe <- mean(path$gap[pre]^2)
   post_mspe <- mean(path$gap[!pre]^2)
+  # collect treatment effects and optimizer status
   stat <- data.frame(state_id = id, state = state_name,
                      pre_mspe = pre_mspe, pre_rmspe = sqrt(pre_mspe),
                      post_mspe = post_mspe, mspe_ratio = post_mspe / pre_mspe,
@@ -187,6 +207,7 @@ fit_one <- function(id) {
                      refinement_code = refinement$convergence,
                      refinement_evaluations = unname(refinement$counts["function"]),
                      warning_count = length(recorded_warnings))
+  # keep fitted objects and results for later tables and checks
   out <- list(dp = dp, fit = fit, path = path, stats = stat,
               weights = data.frame(treated_state = state_name, donor_id = donor_ids,
                                     donor_state = unname(names_by_id[as.character(donor_ids)]), weight = w),
@@ -201,32 +222,38 @@ fit_one <- function(id) {
 
 # Estimate California and all 38 state placebos
 
-Apply the same estimation rules to every state. A placebo state cannot be its own donor; California is eligible as a donor for every placebo, following the paper. Sequential fitting works on Windows, macOS, and Linux.
+Apply the same estimation rules to every state. A placebo state cannot be its own donor. California is eligible as a donor for every placebo, following the paper. 
 
 ```{r estimate, results="hide"}
+# fit all 39 states using the same settings
 set.seed(settings$seed)
 fits <- lapply(ids, fit_one)
+# stop if any state fit is incomplete
 failed <- vapply(fits, function(x) inherits(x, "try-error") || !is.list(x) || is.null(x$stats), logical(1))
 if (any(failed)) {
   print(fits[failed])
   stop("Fits failed for state ids: ", paste(ids[failed], collapse = ", "))
 }
+# collect California and all state results
 names(fits) <- ids
 ca <- fits[[as.character(settings$treatment_id)]]
 stat <- do.call(rbind, lapply(fits, `[[`, "stats"))
 stat$refinement_accepted <- stat$pre_mspe < stat$initial_pre_mspe - 1e-9
+# rank MSPE ratios and mark the placebo cutoffs
 stat$ratio_rank <- rank(-stat$mspe_ratio, ties.method = "min")
 stat$relative_pre_mspe <- stat$pre_mspe / ca$stats$pre_mspe
 stat$eligible_20x <- stat$relative_pre_mspe <= 20
 stat$eligible_5x <- stat$relative_pre_mspe <= 5
 stat$eligible_2x <- stat$relative_pre_mspe <= 2
 stat <- stat[order(-stat$mspe_ratio), ]
+# combine yearly paths and weights across states
 paths <- do.call(rbind, lapply(fits, `[[`, "path"))
 all_weights <- do.call(rbind, lapply(fits, `[[`, "weights"))
 all_v <- do.call(rbind, lapply(fits, `[[`, "v"))
+# calculate the upper-tail rank p including California
 p_ratio <- mean(stat$mspe_ratio >= ca$stats$mspe_ratio - 1e-10)
 
-# Explicitly verify California is an eligible donor in all 38 placebo runs.
+# check each placebo includes California and excludes itself
 placebo_weights <- all_weights[all_weights$treated_state != "California", ]
 stopifnot(sum(placebo_weights$donor_state == "California") == 38L,
           all(all_weights$treated_state != all_weights$donor_state))
@@ -234,9 +261,10 @@ stopifnot(sum(placebo_weights$donor_state == "California") == 38L,
 
 # Examine pre-treatment balance and donor weights (Tables 1–2)
 
-Compare the estimated predictors and weights with the paper’s reported values. Multiply the age share by 100 only for display. All calculations use unrounded weights. The source data do not contain population counts, so the population-weighted national series in Figure 1 and the population-weighted control averages are not independently reconstructed.
+Compare the estimated predictors and weights with the paper’s reported values. All calculations use unrounded weights. The source data do not contain population counts, so the population-weighted national series in Figure 1 and the population-weighted control averages are not independently reconstructed.
 
 ```{r balance-weights}
+# enter the published values for comparison only
 published_weights <- c(Colorado = .164, Connecticut = .069, Montana = .199,
                        Nevada = .234, Utah = .334)
 published_predictors <- data.frame(
@@ -249,17 +277,20 @@ published_predictors <- data.frame(
   published_population_weighted_controls = c(9.86, 17.29, 87.27, 23.75, 114.20, 136.58, 132.81)
 )
 
+# calculate predictor balance; show age share as a percentage
 balance <- published_predictors
 factor_scale <- c(1, 100, 1, 1, 1, 1, 1)
 balance$replicated_california <- as.numeric(ca$dp$X1) * factor_scale
 balance$replicated_synthetic <- as.numeric(ca$dp$X0 %*% ca$fit$solution.w) * factor_scale
 balance$unweighted_control_mean <- rowMeans(ca$dp$X0) * factor_scale
+# compare estimated and published donor weights
 weights <- ca$weights
 weights$published_weight <- unname(published_weights[weights$donor_state])
 weights$published_weight[is.na(weights$published_weight)] <- 0
 weights$weight_difference <- weights$weight - weights$published_weight
 
 
+# show predictor balance, donor weights, and pre-treatment fit
 tab(balance[c("predictor", "replicated_california", "replicated_synthetic", "published_synthetic")])
 tab(weights[weights$weight >= .001 | weights$published_weight > 0,
             c("donor_state", "weight", "published_weight")])
@@ -271,6 +302,7 @@ tab(ca$stats[c("pre_mspe", "pre_rmspe", "max_abs_pre_gap")])
 A close match before treatment supports the counterfactual comparison. The dotted line at 1988.5 separates pre-treatment and post-treatment years. The outcome measures tax-paid sales, which may differ from actual consumption.
 
 ```{r paths}
+# set a common plot layout
 suppressPackageStartupMessages(library(ggplot2))
 ca_path <- paths[paths$state == "California", ]
 ca_stat <- stat[stat$state == "California", ]
@@ -279,9 +311,12 @@ theme_set(theme_minimal(base_size = 12) +
         plot.title = element_text(face = "bold", size = 14),
         plot.subtitle = element_text(size = 10), legend.position = "bottom",
         plot.caption = element_text(hjust = 0, size = 9)))
+# mark the start of treatment between 1988 and 1989
 policy_line <- function() geom_vline(xintercept = 1988.5, linetype = "dotted", colour = "#7c8592")
+# arrange observed and synthetic sales for plotting
 long <- rbind(data.frame(year = ca_path$year, sales = ca_path$observed, series = "California"),
               data.frame(year = ca_path$year, sales = ca_path$synthetic, series = "Synthetic California"))
+# plot observed and synthetic California sales
 p <- ggplot(long, aes(year, sales, colour = series, linetype = series)) +
   policy_line() + geom_line(linewidth = 0.9) +
   scale_colour_manual(values = c("California" = "#142c48", "Synthetic California" = "#c4532e")) +
@@ -289,15 +324,17 @@ p <- ggplot(long, aes(year, sales, colour = series, linetype = series)) +
   labs(title = "California and its synthetic control", subtitle = "Original Figure 2 | Proposition 99 takes effect in January 1989",
        x = NULL, y = "Cigarette sales (packs per person per year)", colour = NULL, linetype = NULL)
 
+# save the PDF and show the plot in the report
 save_figure(p, "figure2_paths.pdf")
 print(p)
 ```
 
 # Calculate and plot treatment effects (Figure 3)
 
-The annual estimated effect is observed sales minus synthetic sales; a negative gap indicates a reduction. Average the 1989–2000 gaps for the mean effect. The percentage reduction is minus the sum of post-treatment gaps divided by the sum of synthetic sales, multiplied by 100; it is not the simple average of annual percentage reductions.
+The annual estimated effect is observed sales minus synthetic sales—— a negative gap indicates a reduction. Average the 1989–2000 gaps for the mean effect. The percentage reduction is minus the sum of post-treatment gaps divided by the sum of synthetic sales, multiplied by 100.
 
 ```{r effects}
+# plot the yearly gap; negative values mean lower sales
 p <- ggplot(ca_path, aes(year, gap)) +
   geom_hline(yintercept = 0, colour = "#7c8592", linewidth = .4) + policy_line() +
   geom_line(colour = "#142c48", linewidth = .9) +
@@ -316,6 +353,7 @@ The average effect over 1989–2000 is **`r num(ca$stats$average_post_gap)` pack
 Show all placebos first, then retain states with pre-treatment MSPE no greater than 20, 5, or 2 times California’s. These cutoffs use mean squared prediction error (MSPE), not its square root (RMSPE). Gray lines represent placebos and the dark line represents California. Poor pre-treatment fit can produce large gaps that are not informative comparisons. Placebo counts exclude California.
 
 ```{r placebo-counts}
+# count placebos and calculate ranks at each pre-MSPE cutoff
 filter_table <- do.call(rbind, lapply(c(Inf, settings$placebo_mspe_cutoffs), function(k) {
   s <- stat[stat$relative_pre_mspe <= k, ]
   data.frame(cutoff = if (is.infinite(k)) "All" else paste0(k, "x"),
@@ -323,6 +361,7 @@ filter_table <- do.call(rbind, lapply(c(Inf, settings$placebo_mspe_cutoffs), fun
              ratio_rank_p = mean(s$mspe_ratio >= ca$stats$mspe_ratio - 1e-10),
              negative_mean_gap_rank_p = mean(s$average_post_gap <= ca$stats$average_post_gap + 1e-10))
 }))
+# add the paper counts without changing estimated membership
 filter_table$published_placebo_count <- c(38, 34, 29, 19)
 
 
@@ -330,13 +369,16 @@ tab(filter_table)
 ```
 
 ```{r placebo-plots, fig.keep="all"}
+# draw one placebo plot for each pre-treatment fit cutoff
 for (i in seq_along(c(Inf, 20, 5, 2))) {
   cutoff <- c(Inf, 20, 5, 2)[i]
+  # retain states with pre-MSPE within the cutoff
   eligible <- stat$state[stat$pre_mspe <= cutoff * ca_stat$pre_mspe]
   placebo <- paths[paths$state != "California" & paths$state %in% eligible, ]
   n <- length(unique(placebo$state))
   subtitle <- if (is.infinite(cutoff)) "All 38 placebo states" else
     paste0("", n, " placebos with pre-treatment MSPE <= ", cutoff, " x California's")
+  # compare gray placebo gaps with the dark California gap
   p <- ggplot() + geom_hline(yintercept = 0, colour = "#7c8592", linewidth = .4) + policy_line() +
     geom_line(data = placebo, aes(year, gap, group = state), colour = "#b1b7bf", linewidth = .4, alpha = .8) +
     geom_line(data = ca_path, aes(year, gap), colour = "#142c48", linewidth = 1) +
@@ -344,6 +386,7 @@ for (i in seq_along(c(Inf, 20, 5, 2))) {
          subtitle = paste0("Original Figure ", i+3, " | ", subtitle),
          x = NULL, y = "Observed minus synthetic sales (packs per person)",
          caption = "Dark line: California. Gray lines: state placebos. Cutoffs apply to MSPE, not RMSPE.")
+  # save each cutoff plot as a separate PDF
   suffix <- if (is.infinite(cutoff)) "all" else paste0(cutoff, "x")
   save_figure(p, paste0("figure", i + 3, "_placebos_", suffix, ".pdf"))
   print(p)
@@ -352,10 +395,12 @@ for (i in seq_along(c(Inf, 20, 5, 2))) {
 
 # Calculate post/pre MSPE ratios and ranks (Figure 8)
 
-For each state, divide post-treatment MSPE by pre-treatment MSPE. Using all 39 assignments, divide the number of states whose ratio is at least California’s by 39; California is included in both numerator and denominator. Squared gaps do not distinguish the direction of the effect. Because the policy was not randomly assigned, the rank is placebo evidence rather than an unconditional randomized-experiment p-value.
+For each state, divide post-treatment MSPE by pre-treatment MSPE. Using all 39 assignments, divide the number of states whose ratio is at least California’s by 39; California is included in both numerator and denominator. Squared gaps do not distinguish the direction of the effect. 
 
 ```{r mspe-ratios}
+# distinguish California from the placebo states
 stat$assignment <- ifelse(stat$state == "California", "California", "Placebos")
+# plot the distribution of post/pre MSPE ratios
 p <- ggplot(stat, aes(mspe_ratio, fill = assignment)) +
   geom_histogram(binwidth = 10, boundary = 0, position = "stack", colour = "white", linewidth = .3) +
   scale_fill_manual(values = c("California" = "#c4532e", "Placebos" = "#96a2b2")) +
@@ -376,9 +421,11 @@ California’s ratio is **`r num(ca$stats$mspe_ratio)`**, ranked **`r ca$stats$r
 The paper reports an average reduction of almost 20 packs, approximately 26 fewer packs in 2000, an MSPE ratio of about 130, and a rank of 1/39. As a separate diagnostic, apply its rounded published donor weights; these never replace estimated weights or enter the placebo analysis. The original replication retained 32/28/18 placebos at the 20x/5x/2x cutoffs, compared with 34/29/19 in the paper. Numerical optimization and data versions may affect these counts; the available evidence does not establish every discrepancy’s cause.
 
 ```{r published-comparison}
+# reconstruct sales using the paper weights as a separate benchmark
 rounded_w <- weights$published_weight
 rounded_syn <- as.numeric(ca$dp$Y0plot %*% rounded_w)
 rounded_gap <- ca$path$observed - rounded_syn
+# compare fitted results, paper values, and the rounded-weight benchmark
 comparison <- data.frame(
   quantity = c("Average effect, 1989-2000 (packs)", "Effect in 2000 (packs)",
                "Relative reduction (%)", "Pre-treatment MSPE", "Post/pre MSPE ratio", "MSPE-ratio rank p"),
@@ -394,66 +441,64 @@ comparison <- data.frame(
 tab(comparison)
 ```
 
-# Verify the estimator and numerical consistency
+# Check that the estimation code works correctly
 
 Check convex donor weights, agreement between paths and weighted outcomes, agreement between MSPE and optimizer loss, and non-worsening refinement. Replace all post-treatment outcomes and covariates with extreme values and confirm that the four optimization input matrices remain unchanged, ruling out leakage of post-treatment data into fitting. Checks do not require estimates to equal the paper’s rounded numbers.
 
 ```{r verification}
+# record each check and stop if it fails
 checks <- list()
 record <- function(name, ok) {
   checks[[length(checks) + 1L]] <<- data.frame(check = name, passed = isTRUE(ok))
   if (!isTRUE(ok)) stop("Verification failed: ", name)
 }
+# check that all state fits are available
 record("39 fits completed", length(fits) == 39)
 for (x in fits) {
+  # check nonnegative weights and their sum
   record(paste(x$stats$state, "weights form a convex combination"),
          min(x$weights$weight) >= -1e-7 && abs(sum(x$weights$weight) - 1) < 1e-5)
+  # recalculate pre-treatment MSPE from yearly gaps
   record(paste(x$stats$state, "reported pre-MSPE equals direct outcome calculation"),
          abs(x$stats$pre_mspe - mean(x$path$gap[x$path$year <= 1988]^2)) < 1e-9)
+  # rebuild the synthetic path from donor sales and weights
   record(paste(x$stats$state, "saved synthetic path agrees with saved donor weights"),
          max(abs(x$path$synthetic - as.numeric(x$dp$Y0plot %*% x$weights$weight))) < 1e-9)
+  # compare the optimizer loss with the calculated MSPE
   record(paste(x$stats$state, "optimizer pre-loss equals saved outcome MSPE"),
          abs(as.numeric(x$fit$loss.v) - x$stats$pre_mspe) < 1e-7)
+  # check that refinement did not worsen pre-treatment fit
   record(paste(x$stats$state, "refinement does not worsen initial pre-treatment fit"),
          x$stats$pre_mspe <= x$stats$initial_pre_mspe + 1e-7)
 }
-# Replace every post-policy outcome AND covariate with implausible values.
-# No matrix passed to the nested optimizer may change, for any assignment.
+# replace post-treatment data to check for leakage into fitting
 changed <- d
 for (v in c("cigsale", "lnincome", "beer", "age15to24", "retprice")) {
   changed[changed$year >= 1989, v] <- 1e6 + changed$state[changed$year >= 1989]
 }
 for (x in fits) {
+  # check that post-treatment changes leave fitting inputs unchanged
   altered_dp <- make_inputs(changed, x$stats$state_id)
   record(paste(x$stats$state, "optimizer inputs unaffected by post-treatment data"),
          all(vapply(c("X0", "X1", "Z0", "Z1"), function(k) identical(x$dp[[k]], altered_dp[[k]]), logical(1))))
 }
+# check California is a donor in every placebo fit
 record("all 38 placebos include California among eligible donors",
        all(vapply(fits[names(fits) != "3"], function(x) "California" %in% x$weights$donor_state, logical(1))))
+# check California is counted in the rank numerator and denominator
 record("MSPE-ratio rank p includes California in numerator and denominator",
        abs(p_ratio - mean(stat$mspe_ratio >= fits[["3"]]$stats$mspe_ratio - 1e-10)) < 1e-12)
 
+# combine the checks and report the total
 verification <- do.call(rbind, checks)
 cat(nrow(verification), "checks passed.\n")
 ```
 
 ```{r solver-diagnostics}
+# show numerical settings and warnings for each state
 tab(stat[c("state", "sigf_ipop_used", "refinement_code", "refinement_accepted", "warning_count")])
 for (x in fits) if (length(x$warnings)) {
   cat(x$stats$state, ": ", paste(x$warnings, collapse = "; "), "\n", sep = "")
 }
 ```
 
-# Interpret the findings and record the software environment
-
-The synthetic control comparison supports a decline in California’s tax-paid cigarette sales after the policy. A causal interpretation still requires a credible counterfactual, no important spillovers, and no unaccounted California-specific concurrent changes. This analysis does not separately identify tax, media, or later policy effects, and cannot exclude cross-border purchasing. Record the actual software environment below to help interpret numerical differences across machines.
-
-```{r session-info}
-sessionInfo()
-```
-
-# References
-
-Abadie, A., Diamond, A., & Hainmueller, J. (2010). Synthetic Control Methods for Comparative Case Studies: Estimating the Effect of California’s Tobacco Control Program. *JASA*, 105(490), 493–505. <https://doi.org/10.1198/jasa.2009.ap08746>.
-
-Abadie, A., Diamond, A., & Hainmueller, J. (2011). Synth: An R Package for Synthetic Control Methods in Comparative Case Studies. *Journal of Statistical Software*, 42(13), 1–17. <https://doi.org/10.18637/jss.v042.i13>.
