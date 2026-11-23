@@ -10,3 +10,15 @@
 /part1/replication_cache/
 /part1/replication.knit.md
 /part1/replication.utf8.md
+
+# LaTeX report build artifacts
+/final_report/*.aux
+/final_report/*.bbl
+/final_report/*.blg
+/final_report/*.log
+/final_report/*.out
+/final_report/*.toc
+/final_report/*.fls
+/final_report/*.fdb_latexmk
+/final_report/*.synctex.gz
+/final_report/report.pdf
