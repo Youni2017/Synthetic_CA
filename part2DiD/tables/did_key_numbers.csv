@@ -1,1 +1,16 @@
-
+"quantity","value"
+"DiD estimate (1970-88 pre)",-27.3491110819309
+"SCM estimate (Part 1)",-18.8635575375964
+"DiD minus SCM",-8.48555354433447
+"DiD % change",-31.1851633667684
+"SCM % change",-23.8135467069549
+"DiD pre-RMSPE",7.1572017067716
+"SCM pre-RMSPE",1.77707959676183
+"DiD placebo p (effect)",0.102564102564103
+"DiD placebo p (MSPE ratio)",0.102564102564103
+"SCM placebo p (effect)",0.0512820512820513
+"SCM placebo p (MSPE ratio)",0.0256410256410256
+"Gap slope 1970-80 (packs/yr)",-1.85270337008973
+"Gap slope 1981-88 (packs/yr)",-0.33173590734192
+"DiD estimate (1980-88 pre)",-21.2920321553772
+"DiD estimate (1985-88 pre)",-20.4528503501625
