@@ -2,7 +2,7 @@
 if (dir.exists(".tools/R")) .libPaths(c(normalizePath(".tools/R"), .libPaths()))
 library(ggplot2)
 
-output_dir <- "results/construction_sensitivity"
+output_dir <- "part_iii_sensitivity/results"
 comparison <- read.csv(file.path(output_dir, "construction_comparison.csv"))
 
 # Main replication benchmark (reported to two decimal places).

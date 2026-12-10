@@ -5,11 +5,11 @@
 .Ruserdata
 
 # Generated Part 1 report files
-/part1/replication.html
-/part1/replication_files/
-/part1/replication_cache/
-/part1/replication.knit.md
-/part1/replication.utf8.md
+/part_i_replication/replication.html
+/part_i_replication/replication_files/
+/part_i_replication/replication_cache/
+/part_i_replication/replication.knit.md
+/part_i_replication/replication.utf8.md
 
 # LaTeX report build artifacts
 /final_report/*.aux
@@ -27,12 +27,12 @@
 /.tools/
 /.cache/
 /data/
-/results/replication.rds
-/results/tables/
-/results/sessionInfo.txt
-/results/bracketing/
-/part2DiD/did_analysis_files/
-/part2DiD/did_analysis_cache/
+/part_i_replication/results/replication.rds
+/part_i_replication/results/tables/
+/part_i_replication/results/sessionInfo.txt
+/part_iv_bracketing/results/
+/part_ii_did/did_analysis_files/
+/part_ii_did/did_analysis_cache/
 /Rplots.pdf
 
 # Microsoft Office lock files

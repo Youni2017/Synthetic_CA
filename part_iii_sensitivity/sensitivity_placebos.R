@@ -6,7 +6,7 @@
 # is constructed using different donors and predictors.
 #
 # Run from the project root:
-# Rscript scripts/04_sensitivity_placebos.R
+# Rscript part_iii_sensitivity/sensitivity_placebos.R
 # ============================================================
 
 source("scripts/common.R")
@@ -18,7 +18,7 @@ d <- read_panel()
 ca_id <- settings$treatment_id
 all_ids <- sort(unique(d$state))
 
-out_dir <- "results/construction_sensitivity"
+out_dir <- "part_iii_sensitivity/results"
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 # ------------------------------------------------------------
@@ -91,7 +91,7 @@ specs <- list(
 # Use the original replication's fitted donor weights,
 # not arbitrary states.
 
-replication <- readRDS("results/replication.rds")
+replication <- readRDS("part_i_replication/results/replication.rds")
 baseline_fit <- replication$fits[[as.character(ca_id)]]
 
 positive_donors <- subset(
@@ -165,7 +165,7 @@ fit_scm <- function(treated_id, spec, state_pool) {
   )
 
   # Match the additional optimization refinement
-  # used in scripts/01_replicate.R.
+  # used in part_i_replication/run.R.
 
   initial_loss <- as.numeric(fit$loss.v)
 

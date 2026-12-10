@@ -1,6 +1,6 @@
 # Shared input preparation for the construction and bracketing extensions.
 # Run scripts from the repository root. Part 1 remains the source of its specification.
-if (!file.exists("part1/replication.Rmd")) stop("Run this script from the repository root.")
+if (!file.exists("part_i_replication/replication.Rmd")) stop("Run this script from the repository root.")
 if (dir.exists(".tools/R")) .libPaths(c(normalizePath(".tools/R"), .libPaths()))
 required <- c("Synth", "haven", "ggplot2", "knitr", "rmarkdown", "digest")
 missing <- required[!vapply(required, requireNamespace, logical(1), quietly = TRUE)]
@@ -20,7 +20,7 @@ if (!identical(digest::digest(file = data_file, algo = "sha256"), expected_sha25
 }
 
 # Reuse settings, read_panel(), and make_inputs() without duplicating the model.
-rmd <- readLines("part1/replication.Rmd", warn = FALSE)
+rmd <- readLines("part_i_replication/replication.Rmd", warn = FALSE)
 start <- grep("^```\\{r specification[,}]", rmd)
 stopifnot(length(start) == 1L)
 end <- start + which(rmd[(start + 1L):length(rmd)] == "```")[1L]

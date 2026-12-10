@@ -277,7 +277,7 @@ cat("\nMain Analysis Ordering Checks:\n")
 print(results_1970$ordering_results)
 
 # Export results explicitly so command-line runs reproduce the report assets.
-out_dir <- "results/bracketing"
+out_dir <- "part_iv_bracketing/results"
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 write.csv(all_results, file.path(out_dir, "group_estimates.csv"), row.names = FALSE)
 write.csv(all_ordering, file.path(out_dir, "ordering_checks.csv"), row.names = FALSE)

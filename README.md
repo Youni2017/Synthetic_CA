@@ -1,48 +1,64 @@
 # California Proposition 99: replication and robustness analyses
 
-This repository contains the code for **all parts** of the project based on Abadie, Diamond, and Hainmueller (2010), using California and the original 38 comparison states, 1970–2000.
+The `main` branch contains all four analysis parts. Reading materials are grouped in `material/`; each analysis keeps its code and outputs together.
 
-| Analysis | Main source | Run from the repository root | Outputs |
-|---|---|---|---|
-| Part 1: synthetic control and state placebos | [`part1/replication.Rmd`](part1/replication.Rmd) | `Rscript scripts/01_replicate.R` | Part 1 HTML/PDF figures; shared tables and fitted objects |
-| Part 2: DiD, trend/window checks, SCM comparison | [`part2DiD/did_analysis.Rmd`](part2DiD/did_analysis.Rmd) | `Rscript scripts/02_did.R` | `part2DiD/figures/`, `part2DiD/tables/`, HTML |
-| Construction sensitivity | [`scripts/03_construction_sensitivity.R`](scripts/03_construction_sensitivity.R) | `Rscript scripts/03_construction_sensitivity.R` | `results/construction_sensitivity/` |
-| Specification-specific state placebos | [`scripts/04_sensitivity_placebos.R`](scripts/04_sensitivity_placebos.R) | `Rscript scripts/04_sensitivity_placebos.R` | Sensitivity placebo tables and figures in the same results folder |
-| Presentation comparison plots | [`scripts/update_sensitivity_plots.R`](scripts/update_sensitivity_plots.R) | `Rscript scripts/update_sensitivity_plots.R` | Updated effect and pre-fit comparison PNGs |
-| Bracketing and grouping-window checks | [`scripts/Bracketing Approach.R`](<scripts/Bracketing Approach.R>) | `Rscript "scripts/Bracketing Approach.R"` | `results/bracketing/`: estimates, ordering checks, membership, paths, PNG/PDF figures |
+```text
+material/                     Course instructions, proposal, and the two reference papers
+part_i_replication/           Original synthetic control replication and state placebos
+part_ii_did/                  DiD, trend/window checks, and comparison with SCM
+part_iii_sensitivity/         Donor/predictor sensitivity and specification-specific placebos
+part_iv_bracketing/           Grouped-control DiD and grouping-window sensitivity
+scripts/                      Shared setup, data preparation, and the full-project runner
+final_report/                 Tracked report sources and report assets
+```
 
-## Reproduce the project
+## Materials
 
-Install R and Pandoc (or use RStudio's bundled Pandoc), then run:
+- [Course requirements](material/finalproject.doc)
+- [Project proposal](<material/Observational Studies Project Proposal.docx>)
+- [Abadie, Diamond, and Hainmueller (2010)](<material/Synthetic Control Methods for Comparative Case Studies  Estimating the Effect of California s Tobacco Control Program.pdf>)
+- [Hasegawa, Webster, and Small (2019)](<material/evaluating-missouris-handgun-purchaser-law-a-bracketing (1).pdf>)
+
+## Run all analyses
+
+From the repository root, with R and Pandoc installed (or RStudio's bundled Pandoc):
 
 ```sh
 Rscript scripts/00_setup.R
 Rscript scripts/run_all.R
 ```
 
-Setup installs missing R packages into the ignored `.tools/R/` directory. Internet access is required for missing packages and data retrieval. The standalone Part 1 Rmd downloads its verified input on each run; the extension helpers reuse the verified `.cache/` copy. Original results used R 4.5.2 and Synth 1.1-10; local numerical optimization and software versions can affect weights and placebo counts. The full specification-specific placebo stage fits hundreds of models and can take considerable time. Stages stop on failure and run in separate R processes.
+Setup installs missing packages into ignored `.tools/R/`. Original results used R 4.5.2 and Synth 1.1-10; other versions and local optimization can change numerical results. Part I retrieves and checksum-verifies the authors' input on each run; the shared helpers cache a verified copy in `.cache/`. The full sensitivity-placebo stage fits hundreds of models and can take considerable time.
 
-To inspect the execution order or resume after a completed stage:
+| Part | Source and command | Outputs |
+|---|---|---|
+| I: SCM replication | [`replication.Rmd`](part_i_replication/replication.Rmd); `Rscript part_i_replication/run.R` | `part_i_replication/figures/`, HTML, `part_i_replication/results/` |
+| II: DiD | [`did_analysis.Rmd`](part_ii_did/did_analysis.Rmd); `Rscript part_ii_did/run.R` | `part_ii_did/figures/`, `tables/`, HTML |
+| III: construction sensitivity | `Rscript part_iii_sensitivity/construction_sensitivity.R` | `part_iii_sensitivity/results/` |
+| III: specification placebos | `Rscript part_iii_sensitivity/sensitivity_placebos.R` | Same results directory |
+| III: presentation plots | `Rscript part_iii_sensitivity/update_plots.R` | Updated effect and pre-fit PNGs |
+| IV: bracketing | `Rscript part_iv_bracketing/bracketing.R` | `part_iv_bracketing/results/`: tables and PNG/PDF figures |
+
+Stages run in fresh R processes and stop on failure. Inspect the plan or resume after completed prerequisites:
 
 ```sh
 Rscript scripts/run_all.R --list
 Rscript scripts/run_all.R --from=construction
 ```
 
-Resuming does not regenerate earlier inputs: run Part 1 before DiD or sensitivity placebos, and construction before the presentation plot update. Run all stages afresh after changing the data or specification. No stored estimates are silently substituted for newly fitted results.
+Run Part I before Part II or sensitivity placebos, and construction before the presentation plot update. Run every stage afresh after changing the specification or input. No saved estimates are silently substituted for newly fitted results.
 
-## Shared inputs without duplicate estimators
+## Shared dependencies
 
-[`scripts/common.R`](scripts/common.R) downloads the authors' `smoking.dta` into ignored `.cache/`, checks its SHA-256, and reads the settings/input functions directly from the Part 1 Rmd. It produces the ignored `data/processed/smoking.csv` expected by the original Part 2 notebook.
+`part_i_replication/run.R` executes the actual Part I Rmd; `export_results.R` exports its in-memory analysis to `part_i_replication/results/tables/` and `results/replication.rds` inside that same part. These are the common SCM benchmark inputs for Part II and the sensitivity placebo script. The Rmd remains independently knittable, but use its runner to create inputs for later analyses.
 
-[`scripts/01_replicate.R`](scripts/01_replicate.R) executes Part 1's actual Rmd, then [`scripts/export_part1.R`](scripts/export_part1.R) exports its in-memory results to `results/tables/` and `results/replication.rds`. Part 2 and the sensitivity placebo script consume those outputs. The Part 2 Rmd remains unchanged. The Part 1 Rmd can still be knitted independently, but use the wrapper to create inputs for later parts.
+`scripts/common.R` reads the shared settings and input functions directly from the Part I Rmd and writes ignored `data/processed/smoking.csv`, used by Part II. Part II's statistical code is retained; only directory references have changed. Runtime inputs, dependencies, and fitted-object caches remain ignored by Git.
 
-Bracketing now uses the same verified panel instead of requiring a separate `tidysynth` dataset. Group construction uses 1970–1980 (and the documented sensitivity windows), with 1981–1988 pre-treatment and 1989–2000 post-treatment. Approximate intervals treat California's change as fixed; they are not formal bracketing inference, and the primary observed ordering check fails.
+## Interpreting the runs
 
-## Interpreting the stored results
+- Part I's refined estimate is −18.86 packs/person/year (23.81%).
+- The construction script independently fits an unrefined baseline of −18.83. Its presentation plot labels −18.86 as the **replication baseline**, without changing the underlying construction CSV.
+- The specification-specific placebo script uses an additional refinement. Its estimates and retained-placebo counts can differ from the construction script and Part I. These are distinct computational runs.
+- Bracketing uses the same verified 39-state panel: grouping uses 1970–1980 and alternative grouping windows; estimation uses 1981–1988 before treatment and 1989–2000 afterward. Its approximate intervals hold California's change fixed and are not formal bracketing inference; the primary observed-ordering check fails.
 
-Part 1's refined estimate is −18.86 packs/person/year (23.81%). The construction script independently fits an unrefined baseline of −18.83. The presentation plot script labels −18.86 as the **replication baseline** without altering the underlying construction CSV. The specification-specific placebo script uses an additional refinement, so its estimates and retained-placebo counts can differ from the construction script and the original Part 1 placebo fits. These are distinct computational runs, not interchangeable rounded results.
-
-Existing construction and DiD tables/figures are retained as the collaborators' reported outputs; rerunning their stages updates them. Generated data, package libraries, and fitted-object caches are ignored rather than added to Git. Project reading materials and the tracked report sources are retained. Uncommitted local report edits are not part of this repository maintenance change.
-
-Reference: Abadie, Diamond, and Hainmueller (2010), *JASA*, 105(490), 493–505. <https://doi.org/10.1198/jasa.2009.ap08746>.
+Existing collaborators' result files are retained; rerunning each stage updates its own outputs. Local uncommitted paper revisions are not included in this directory-only reorganization.

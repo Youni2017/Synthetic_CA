@@ -7,7 +7,7 @@ d <- read_panel()
 ca_id <- settings$treatment_id
 donors <- setdiff(sort(unique(d$state)), ca_id)
 
-output_dir <- "results/construction_sensitivity"
+output_dir <- "part_iii_sensitivity/results"
 dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 
 # Original predictor specification
