@@ -22,3 +22,18 @@
 /final_report/*.fdb_latexmk
 /final_report/*.synctex.gz
 /final_report/report.pdf
+
+# Reproducibility runtime: regenerate rather than commit dependencies and caches.
+/.tools/
+/.cache/
+/data/
+/results/replication.rds
+/results/tables/
+/results/sessionInfo.txt
+/results/bracketing/
+/part2DiD/did_analysis_files/
+/part2DiD/did_analysis_cache/
+/Rplots.pdf
+
+# Microsoft Office lock files
+~$*

@@ -1,15 +1,10 @@
-# Load packages and data
-library(tidysynth)
+# Use the same checksum-verified 39-state panel as the other project analyses.
+source("scripts/common.R")
 library(dplyr)
 library(tidyr)
 library(ggplot2)
-
-data("smoking", package = "tidysynth")
-
-smoking_data <- smoking %>%
-  filter(year >= 1970, year <= 2000) %>%
-  mutate(state = as.character(state))
-
+smoking_data <- read_panel()
+smoking_data$state <- smoking_data$state_name
 
 # Define analysis periods
 smoking_periods <- smoking_data %>%
@@ -196,7 +191,7 @@ print(
 
 
 # Plot DiD estimates across grouping windows
-ggplot(
+bracketing_did_plot <- ggplot(
   all_results,
   aes(
     x = grouping_window,
@@ -249,7 +244,7 @@ main_trends <- smoking_data %>%
     .groups = "drop"
   )
 
-ggplot(
+bracketing_trends_plot <- ggplot(
   main_trends,
   aes(
     x = year,
@@ -280,3 +275,17 @@ cat("\nMain Analysis Results:\n")
 print(main_results)
 cat("\nMain Analysis Ordering Checks:\n")
 print(results_1970$ordering_results)
+
+# Export results explicitly so command-line runs reproduce the report assets.
+out_dir <- "results/bracketing"
+dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+write.csv(all_results, file.path(out_dir, "group_estimates.csv"), row.names = FALSE)
+write.csv(all_ordering, file.path(out_dir, "ordering_checks.csv"), row.names = FALSE)
+write.csv(results_1970$groups, file.path(out_dir, "main_group_membership.csv"), row.names = FALSE)
+write.csv(main_trends, file.path(out_dir, "sales_paths.csv"), row.names = FALSE)
+for (ext in c("png", "pdf")) {
+  ggsave(file.path(out_dir, paste0("bracketing_did.", ext)), bracketing_did_plot,
+         width = 8, height = 5, dpi = 300)
+  ggsave(file.path(out_dir, paste0("bracketing_trends.", ext)), bracketing_trends_plot,
+         width = 8, height = 5, dpi = 300)
+}

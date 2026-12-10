@@ -1,3 +1,5 @@
+# Use dependencies installed by scripts/00_setup.R when available.
+if (dir.exists(".tools/R")) .libPaths(c(normalizePath(".tools/R"), .libPaths()))
 library(ggplot2)
 
 output_dir <- "results/construction_sensitivity"
