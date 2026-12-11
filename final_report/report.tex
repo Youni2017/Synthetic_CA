@@ -18,6 +18,9 @@
 \usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
 \usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
 \setlength{\parskip}{0.35em}
 \setlength{\parindent}{0pt}
 \setlist{nosep,leftmargin=*}
@@ -26,7 +29,7 @@
 \renewcommand{\arraystretch}{1.15}
 \graphicspath{{figures/}}
 
-% Numeric Part 1 source: current part_i_replication/replication.html.
+% Numeric Part 1 source: current part1/replication.html.
 % Annual paths at 54cf38b independently reproduce its reported effects and MSPEs.
 % Blue prompts are writing instructions, not completed findings.
 % Replace every \todo{...} and \TBD before submission.
@@ -46,170 +49,99 @@
 \title{Revisiting California's Tobacco Control Program:\\
   A Robustness Analysis of Synthetic Control Estimates}
 \author{Osvaldo Aceves \and Youni Chen \and Amanda Huie \and Tony Vu}
-\date{STAT 5900/9210 Final Project \quad | \quad December 2026}
+\date{}
 
 \begin{document}
 \maketitle
-\vspace{-1.5em}
-
+\vspace{-2em}
 \begin{abstract}
 \noindent
-We examine whether the estimated effect of California's Proposition 99 on
-per-capita cigarette sales is robust to alternative estimation methods and
-synthetic control specifications. Using annual data for California and the
-original 38 comparison states from 1970--2000, we replicate the analysis of
-\citet{adh2010}, compare its average effect with difference-in-differences,
-vary the synthetic control donor pool and predictors, and implement a bracketing
-comparison based on \citet{hasegawa2019}.
-\todo{Replace this prompt with 2--3 sentences reporting the main estimates,
-the most consequential sensitivity result, and whether the bracketing interval
-excludes zero. Keep the final abstract to approximately 120--160 words.}
+We assess the robustness of Abadie, Diamond, and Hainmueller’s (2010) estimated effect of California’s Proposition 99 on cigarette sales. Using annual data for California and 38 comparison states over 1970–2000, we replicate the synthetic control analysis and examine difference-in-differences (DiD), alternative donor and predictor specifications, and bracketing-inspired comparisons. The replication estimates an average reduction of 18.86 packs per person per year over 1989–2000, or 23.81\%, with California’s post/pre-treatment MSPE ratio ranking first among 39 assignments. Baseline DiD estimates a larger reduction of 27.35 packs but exhibits substantially poorer pre-treatment fit. Alternative synthetic control constructions yield reductions of 17.48–20.53 packs, although pre-treatment fit and placebo evidence vary more across specifications. Comparisons with lower- and higher-sales control groups also produce negative estimates, but the primary specification fails the observed-ordering check and does not establish formal causal bounds. Overall, the estimated direction is stable, while its magnitude and evidential strength depend on counterfactual assumptions and analytical choices.
 \end{abstract}
-
+\vspace{-1.5em}
 \section{Introduction}
 \label{sec:introduction}
-
-Evaluating a statewide public health policy requires more than documenting
-that the outcome declined after implementation. Cigarette sales were already
-falling in California before Proposition 99, and national smoking patterns were
-also changing. The central question is therefore \textit{how California's cigarette
-sales would have evolved without the program.} In their study of Proposition 99,
-\citet{adh2010} show that even before the intervention California's sales
-trajectory differed from that of the rest of the United States. An unadjusted
-national comparison or an extrapolation of California's own trend can therefore
-confound the policy effect with pre-existing differences in smoking behavior.
-
-Passed in November 1988 and implemented in January 1989, Proposition 99 raised
-California's cigarette excise tax by 25 cents per pack and directed revenues
-toward health and anti-smoking education. It also funded media campaigns and
-encouraged local clean indoor-air ordinances. As described by
-\citet[Section 3.1]{adh2010}, this was a broad tobacco control program. Its scale makes it an important case for
-evaluating population-level prevention policy, while its multiple components
-make it difficult to attribute an estimated overall effect to any single
-mechanism.
-
-\citet{adh2010} address the counterfactual problem by constructing a \textit{synthetic}
-California: a weighted combination of comparison states chosen to reproduce
-California's pre-treatment outcomes and predictors. Nonnegative weights that
-sum to one make the comparison transparent and avoid extrapolating beyond
-weighted combinations of the donor states. Their motivating factor model also
-allows the influence of unobserved characteristics to change over time, whereas
-a conventional fixed-effects DiD model imposes a more restrictive structure on
-untreated outcome differences. These advantages do not eliminate the need for
-credible controls and good pre-treatment fit. The paper evaluates the
-California gap using in-space placebo assignments, recognizing that uncertainty
-about the counterfactual remains even when aggregate outcomes are observed.
-Its headline finding is an average reduction of almost 20 packs per person per
-year, approximately 25\%, over 1989--2000.
-
-Our project asks whether this conclusion depends on the estimation method and
-on the choices used to construct the comparison group. We first replicate the
-synthetic control, its pre-treatment fit, and its placebo evidence. We then
-compare the average effect with DiD using the same states and years, and
-examine sensitivity to donor and predictor choices. Finally, we use the bracketing approach of \citet{hasegawa2019}, forming
-lower- and upper-sales control groups using 1970--1980 and estimating their
-DiD contrasts over 1981--2000. These comparisons probe different aspects of
-the counterfactual. The completed replication estimates an average reduction of
-18.86 packs, or 23.81\%, with California's post/pre MSPE ratio ranked first
-among 39 assignments. Thus, the baseline reproduces the paper's substantive
-finding, while the extensions assess how far that finding survives alternative
-analytical choices. Throughout, negative effects denote lower tax-paid sales.
-
+\vspace{-0.5em}
+California implemented Proposition 99 in January 1989, raising cigarette excise
+taxes by 25 cents per pack and funding anti-smoking education and media
+campaigns. Because cigarette sales were declining, evaluating the
+program requires a reliable estimate of sales without the policy.
+\citet{adh2010} construct Synthetic California from comparison states matched
+on pre-treatment outcomes and predictors. They estimate an average reduction
+of almost 20 packs per person per year, approximately 25\%, over 1989--2000. We examine whether that conclusion survives changes in estimation method and
+comparison-group construction. We replicate synthetic control (SCM) and
+its in-space placebo analysis, then compare SCM with difference-in-differences
+(DiD), vary donors and predictors, and conduct grouped-control comparisons
+motivated by \citet{hasegawa2019}. 
+\vspace{-0.5em}
 \section{Data and Study Design}
 \label{sec:data}
+\vspace{-0.5em}
+The authors' \texttt{smoking.dta} contains 1,209 annual observations for
+California and 38 comparison states over 1970--2000. The outcome $Y_{it}$ is
+tax-paid cigarette sales in packs per person, which may differ from consumption
+because of cross-border purchases or smuggling. The paper's Appendix A
+documents the underlying sources. We verify the file's checksum and require
+complete outcomes and selected predictor windows, without imputation.
 
-\subsection{Panel, outcome, and target effect}
-The panel contains California and the original 38 comparison states observed
-annually from 1970 through 2000 for 1209 state-year observations. The outcome
-$Y_{it}$ is annual tax-paid cigarette sales in packs per person. Treatment begins
-in 1989. For the baseline synthetic control and DiD comparisons, the
-pre-treatment period is 1970--1988 and the post-treatment period is 1989--2000.
-The target is California's average post-treatment effect,
+Following the original study, we exclude four states with large tobacco-control
+programs, seven with cigarette-tax increases of at least 50 cents during
+1989--2000, and the District of Columbia. The target is California's average
+post-treatment effect,
 \begin{equation}
-  \bar\tau=\frac{1}{12}\sum_{t=1989}^{2000}
-    \left\{Y_{\mathrm{CA},t}(1)-Y_{\mathrm{CA},t}(0)\right\}.
-  \label{eq:estimand}
+ \bar\tau=\frac{1}{12}\sum_{t=1989}^{2000}
+ \{Y_{\mathrm{CA},t}(1)-Y_{\mathrm{CA},t}(0)\},
+ \label{eq:estimand}
 \end{equation}
-Only $Y_{\mathrm{CA},t}(1)$ is observed after treatment, each method constructs
-a different estimate of the untreated counterfactual $Y_{\mathrm{CA},t}(0)$.
+where $Y(1)$ and $Y(0)$ denote outcomes with and without the program. Each
+method estimates the unobserved $Y_{\mathrm{CA},t}(0)$ differently.
+\Cref{tab:design} separates the baseline and bracketing windows.
 
-We use the authors' distributed \texttt{smoking.dta} dataset, conduct the analysis 
-in R, and verify data integrity using a SHA-256 checksum. The underlying
-sales and price series come from \emph{The Tax Burden on Tobacco}, the paper's
-Appendix A describes the income, demographic, and beer-consumption sources.
-Following \citet[Section 3.2]{adh2010}, the donor pool excludes Massachusetts,
-Arizona, Oregon, and Florida because they adopted large-scale tobacco control
-programs, and Alaska, Hawaii, Maryland, Michigan, New Jersey, New York, and
-Washington because their cigarette taxes rose by at least 50 cents during
-1989--2000. The District of Columbia is also excluded. The outcome is complete,
-we check that the selected predictor windows contain no missing values and do
-not impute missing covariates outside those windows. Tax-paid sales can be
-affected by cross-border purchases or smuggling, so their interpretation differs
-from survey-based smoking prevalence.
-
-\subsection{Analysis windows and comparability}
 \begin{table}[htbp]
 \centering\small
-\caption{Periods and comparison groups specified in the project proposal.}
+\caption{Comparison groups and analysis windows. All post-periods are 1989--2000.}
 \label{tab:design}
-\begin{tabularx}{\linewidth}{@{}lYYY@{}}
+\begin{tabularx}{\linewidth}{@{}lYl@{}}
 \toprule
-Analysis & Group construction & Pre-treatment & Post-treatment \\
+Analysis & Comparison-group construction & Pre-period \\
 \midrule
-Baseline SCM & Original 38 donors & 1970--1988 & 1989--2000 \\
-Baseline DiD & Same 38 comparison states & 1970--1988 & 1989--2000 \\
-SCM sensitivity & Prespecified donors/predictors & 1970--1988 & 1989--2000 \\
-Bracketing DiD & Lower/upper groups formed using 1970--1980 sales & 1981--1988 & 1989--2000 \\
+Baseline SCM / DiD & Original 38 comparison states & 1970--1988 \\
+SCM sensitivity & Alternative donors / predictors & 1970--1988 \\
+Bracketing DiD & Lower / upper sales in 1970--1980 & 1981--1988 \\
 \bottomrule
 \end{tabularx}
 \end{table}
-{\color{blue}This part can be modified.}
-The bracketing analysis deliberately separates group construction from effect
-estimation. Its pre-treatment period differs from the baseline analyses;
-differences in estimates therefore reflect both design and window choices.
-\todo{If presenting a matched-window SCM/DiD comparison for 1981--1988, label
-it as an additional analysis rather than silently replacing the proposal's baseline.}
-
-\section{Part 1: Synthetic Control Replication}
+\vspace{-1em}
+\section{Synthetic Control Replication}
 \label{sec:scm}
 
-\subsection{Estimator and implementation}
-Let $X_1$ contain California's predictors and $X_0$ the corresponding donor
-predictors. The nonnegative donor weights solve
+\subsection{Estimation and pre-treatment fit}
+Let $X_1\in\mathbb R^{7\times1}$ contain California's predictors,
+$X_0\in\mathbb R^{7\times38}$ the donor predictors, and
+$W\in\mathbb R^{38\times1}$ the donor weights. For a given diagonal
+predictor-weight matrix $V\in\mathbb R^{7\times7}$, the inner problem is
 \begin{equation}
  \widehat W(V)=\underset{W\geq0,\,\boldsymbol{1}'W=1}{\operatorname{argmin}}
  (X_1-X_0W)'V(X_1-X_0W),\qquad
  \widehat Y_{\mathrm{CA},t}(0)=\sum_{j=1}^{38}\widehat w_jY_{jt}.
  \label{eq:scm}
 \end{equation}
-The diagonal predictor weights $V$ minimize outcome MSPE over 1970--1988.
-Predictors are 1980--1988 means of log income, the population share aged 15--24,
-and retail cigarette price; the 1984--1988 mean of beer consumption; and sales
-in 1975, 1980, and 1988. The shorter beer window follows the note to Table 1
-of \citet{adh2010}. The annual effect is
-$\widehat\tau_t=Y_{\mathrm{CA},t}-\widehat Y_{\mathrm{CA},t}(0)$; no
-post-treatment outcomes or predictors enter weight selection.
+Predictor rows are standardized internally by \texttt{Synth}. The outer search
+selects $V$ to minimize annual outcome MSPE over 1970--1988. Predictors are
+1980--1988 means of log income, age share 15--24, and retail price; beer
+consumption averaged over 1984--1988; and sales in 1975, 1980, and 1988.
+Weights use only pre-treatment information. Local searches are refined only
+when pre-MSPE improves; global optimality is not guaranteed.
 
-The implementation uses R's \texttt{Synth} package, comparing
-Nelder--Mead, BFGS, and \texttt{nlminb} searches and refining the best predictor
-weights $V$ with an additional Nelder--Mead search. A refinement is accepted only
-if its re-solved model lowers pre-treatment MSPE. All 39 assignments use these
-same rules. The inner solver starts at seven-digit precision and retries at
-five digits on failure; Colorado requires that fallback. 
-
-\subsection{Pre-treatment balance and donor composition}
-The five substantively weighted donors are the same as those in the paper:
-Colorado (0.145), Connecticut (0.062), Montana (0.212), Nevada (0.239), and
-Utah (0.342). The paper reports 0.164, 0.069, 0.199, 0.234, and 0.334,
-respectively. Other fitted weights are each below 0.001, none are truncated
-when calculating synthetic outcomes. The pre-treatment MSPE is 3.158,
-corresponding to an RMSPE of 1.777 packs, close to the paper's MSPE of about 3.
+The five main donors match the paper: Colorado (0.145), Connecticut (0.062),
+Montana (0.212), Nevada (0.239), and Utah (0.342). Other weights are each
+below 0.001. Pre-treatment MSPE is 3.158 (RMSPE 1.777 packs), versus about 3
+in the paper. Predictor balance is close except for income (\cref{tab:balance}). Population counts are absent, preventing reconstruction of the
+population-weighted national comparison.
 
 \begin{table}[htbp]
 \centering\small
-\caption{Pre-treatment predictor balance. Age shares are shown as percentages.
-The final column is the published synthetic value in ADH Table 1, not a fitted
-quantity from our replication.}
+\caption{Predictor balance; published synthetic values are from ADH Table 1.}
 \label{tab:balance}
 \begin{tabularx}{\linewidth}{@{}Yrrr@{}}
 \toprule
@@ -226,59 +158,42 @@ Cigarette sales, 1975 & 127.100 & 127.013 & 126.99 \\
 \end{tabularx}
 \end{table}
 
-\Cref{tab:balance} shows close matching on age composition, price, beer
-consumption, and lagged sales, with a larger income discrepancy that is also
-present in the original paper. California's observed age share is 17.353\%
-in the distributed data, compared with 17.40\% in the published table; this
-observed-data discrepancy cannot be removed by changing synthetic weights.
-The source variable is labeled log income here, following the supplied data
-and the paper's Appendix A, although its Table 1 labels it log GDP per capita.
-The distributed file contains no population counts, so we do not independently
-reproduce the population-weighted control column or the national series in
-ADH Figure 1. The replication covers the fitted predictor and donor-weight
-comparisons and Figures 2--8.
-
 \begin{figure}[htbp]
 \centering
-\projectfigure{figure2_paths.pdf}{0.70}
-\caption{Replicated California and synthetic California sales paths,
-corresponding to ADH Figure 2. The dotted line separates the 1970--1988
-fitting period from treatment beginning in 1989.}
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\projectfigure{figure2_paths.pdf}{1}
+\caption{California and synthetic sales paths (ADH Figure 2). Treatment begins in 1989.}
 \label{fig:scm-paths}
-\end{figure}
-
-\begin{figure}[htbp]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
 \centering
-\projectfigure{figure3_gaps.pdf}{0.70}
-\caption{Replicated California-minus-synthetic sales gaps, corresponding to
-ADH Figure 3. Negative gaps indicate lower sales in California relative to
-its synthetic control. Treatment begins in 1989.}
+\projectfigure{figure3_gaps.pdf}{1}
+\caption{California-minus-synthetic gaps (ADH Figure 3). Negative values indicate lower sales.}
 \label{fig:scm-gaps}
+\end{minipage}
 \end{figure}
-
+\vspace{-1em}
 \subsection{Post-treatment effects}
-The paths track closely before treatment and diverge afterward
-(\cref{fig:scm-paths,fig:scm-gaps}). California's gap is negative in all 12 post-treatment years,
-from $-7.43$ packs in 1989 to $-25.60$ in 2000. The average effect over
-1989--2000 is $-18.86$ packs per person per year. We calculate the relative
-reduction as
-$-100\sum_{t=1989}^{2000}\widehat\tau_t/
-\sum_{t=1989}^{2000}\widehat Y_{\mathrm{CA},t}(0)$,
-yielding 23.81\%. Both the level and percentage effects are close to the
-paper's headline estimates (\cref{tab:replication}).
+\Cref{fig:scm-paths,fig:scm-gaps} show close pre-treatment tracking followed
+by divergence. The gap $\widehat\tau_t=Y_{\mathrm{CA},t}-
+\widehat Y_{\mathrm{CA},t}(0)$ is negative in every post-treatment year,
+from $-7.43$ packs in 1989 to $-25.60$ in 2000. Averaging the 12 gaps gives
+$-18.86$ packs per person per year (\cref{tab:replication}). The 23.81\%
+relative reduction is minus the total post-treatment gap divided by total
+synthetic sales, multiplied by 100.
 
 \begin{table}[htbp]
 \centering\small
-\caption{Published benchmarks and independently estimated replication results.
-Placebo counts exclude California; the ratio rank statistic includes it.}
+\caption{Published and replicated results. Placebo counts exclude California.}
 \label{tab:replication}
 \begin{tabularx}{\linewidth}{@{}Yll@{}}
 \toprule
-Quantity & Published benchmark & Replication \\
+Quantity & ADH (2010) & Replication \\
 \midrule
 Mean effect, 1989--2000 (packs/person/year) & Almost $-20$ & $-18.86$ \\
-Relative reduction & Approximately 25\% & 23.81\% \\
-Effect in 2000 (packs/person) & Approximately $-26$ & $-25.60$ \\
+Relative reduction & About 25\% & 23.81\% \\
+Effect in 2000 (packs/person) & About $-26$ & $-25.60$ \\
 Pre-treatment MSPE & About 3 & 3.158 \\
 Post/pre MSPE ratio & About 130 & 124.42 \\
 Ratio rank statistic & $1/39$ & $1/39=0.02564$ \\
@@ -286,150 +201,381 @@ Placebos at 20x / 5x / 2x cutoffs & 34 / 29 / 19 & 32 / 28 / 18 \\
 \bottomrule
 \end{tabularx}
 \end{table}
-
-\subsection{In-space placebos and the MSPE-ratio comparison}
-Following \citet[Section 3.4]{adh2010}, we reassign treatment to each donor
-state in turn, exclude it from its own donor pool, and include California
-among its 38 potential donors. For assignment $i$, define
+\vspace{-1em}
+\subsection{Placebo evidence and interpretation}
+We reassign treatment to each donor state, excluding that state from its own
+controls and including California, using the same fitting rules. For assignment
+$i$, pre- and post-treatment MSPE and their ratio are
 \begin{equation}
  M_i^{\mathrm{pre}}=\frac{1}{19}\sum_{t=1970}^{1988}\widehat\tau_{it}^{\,2},\quad
  M_i^{\mathrm{post}}=\frac{1}{12}\sum_{t=1989}^{2000}\widehat\tau_{it}^{\,2},\quad
  R_i=\frac{M_i^{\mathrm{post}}}{M_i^{\mathrm{pre}}}.
  \label{eq:mspe}
 \end{equation}
-Poor pre-treatment fit can itself generate large post-treatment gaps. We
-therefore reproduce the unfiltered placebo comparison and the paper's
-20x, 5x, and 2x pre-MSPE filters. These retain 32, 28, and 18 placebo states,
-respectively, rather than the paper's 34, 29, and 19. At each finite cutoff,
-California has the most negative average post-treatment gap in the retained
-set. Without filtering, a poorly fitted Rhode Island has a more negative
-average gap; California's raw gap is therefore not the most negative across
-all states. The filtered comparisons and ratio statistic are important for
-interpreting its unusual post-treatment divergence.
+Because poorly fitted states can have large gaps, we apply the paper's 20x,
+5x, and 2x pre-MSPE filters. California has the most negative average gap in
+each filtered set, although poorly fitted Rhode Island has a more negative
+unfiltered gap. California's ratio, 124.42, exceeds every placebo ratio
+(next largest: Georgia, 78.61), giving
+$p_{\mathrm{rank}}=\#\{i:R_i\geq R_{\mathrm{CA}}\}/39=1/39=0.02564$.
 
 \begin{figure}[htbp]
 \centering
-\projectfigure{figure6_placebos_5x.pdf}{0.70}
-\caption{Replicated placebo gaps for the 28 control states with pre-treatment
-MSPE at most five times California's, corresponding to ADH Figure 6.
-The dark line highlights California; gray lines represent placebo states.}
+\begin{minipage}[t]{0.49\linewidth}
+\centering
+\projectfigure{figure6_placebos_5x.pdf}{1}
+\caption{California and 28 placebo gaps passing the 5x pre-MSPE filter (ADH Figure 6).}
 \label{fig:placebo-gaps}
-\end{figure}
-
-\begin{figure}[htbp]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
 \centering
-\projectfigure{figure8_mspe_ratios.pdf}{0.70}
-\caption{Replicated post/pre MSPE ratios for all 39 assignments, corresponding
-to ADH Figure 8. California has the largest ratio; no pre-treatment fit cutoff
-is applied to this comparison.}
+\projectfigure{figure8_mspe_ratios.pdf}{1}
+\caption{Post/pre MSPE ratios for all 39 assignments, without filtering (ADH Figure 8).}
 \label{fig:placebo-ratios}
+\end{minipage}
 \end{figure}
 
-\Cref{fig:placebo-gaps} shows the filtered gap comparison, while
-\cref{fig:placebo-ratios} compares all assignments by their MSPE ratios.
-California's post-treatment MSPE is 392.926 and its ratio is 124.42, exceeding
-the largest placebo ratio, Georgia's 78.61. Using all assignments gives
-\[
- p_{\mathrm{rank}}=
- \frac{\#\{i:R_i\geq R_{\mathrm{CA}}\}}{39}
- =\frac{1}{39}=0.02564.
-\]
-This reproduces the paper's ratio ranking without choosing a pre-fit cutoff.
-At the strictest 2x cutoff, only 19 assignments including California remain,
-so even a first-place ratio has a conditional rank statistic of $1/19=0.0526$,
-compared with $1/20=0.05$ in the paper. The small numerical discrepancies can
-thus matter for a conventional 5\% threshold in the filtered comparison, even
-though the unfiltered ratio conclusion is unchanged. The ratio uses squared
-gaps and does not establish direction, the negative annual gaps establish the
-estimated reduction. Because treatment was not randomly assigned, the rank
-statistic is interpreted as placebo evidence rather than an unconditional
-randomized-experiment p-value.
-
-\subsection{Numerical agreement and interpretation}
-As a separate diagnostic, applying the paper's rounded donor weights to the
-same data gives an average gap of $-18.97$ packs, a 2000 gap of $-25.73$,
-and an MSPE ratio of 128.38. This closely reconstructs the published
-magnitudes but is not used for the fitted effects or placebo tests.
-Differences in numerical optimization can affect fitted weights and which
-states cross the pre-MSPE cutoffs; the available outputs do not establish
-that optimization explains every discrepancy. Nine assignments also report
-simplex-degeneracy codes during refinement, although California's refinement
-converges normally. The Rmd reports these diagnostics and 237 passing checks
-of weight constraints, paths, loss calculations, and invariance of fitting
-inputs to changes in post-treatment data.
-
-The baseline therefore reproduces a large negative sales gap and the original
-first-place MSPE-ratio ranking, while documenting imperfect numerical agreement.
-A causal reading still requires that the weighted donor trajectory is a credible
-untreated California and that spillovers or California-specific concurrent
-changes do not drive the divergence. The estimate concerns the tobacco control
-program and its policy environment; it does not separately identify the
-excise-tax increase, media campaigns, or subsequent smoking restrictions.
+\Cref{fig:placebo-gaps,fig:placebo-ratios} reproduce the main placebo pattern. At the 2x cutoff, the first-place ratio gives
+$1/19=0.0526$, versus the paper's $1/20=0.05$. Squared gaps do not establish direction; negative annual gaps do. These ranks indicate how unusual California's result is relative to the placebo states, but should not be interpreted as randomization-test \(p\)-values because treatment was not randomly assigned. Numerical and
+data discrepancies affect weights and cutoff membership. A causal reading
+still requires a credible counterfactual without important spillovers or
+California-specific concurrent shocks; the program's tax and media effects
+are not separately identified.
 
 \section{Extensions: Estimator and Synthetic Control Specification}
 \label{sec:extensions}
-\todo{Compare the baseline synthetic control estimate with DiD using the same
-states and observation period, and assess sensitivity to donor-pool and
-pre-treatment predictor choices. Report the estimates, diagnostics, and
-implications for robustness.}
 
+% ===============================================================
+% Part 2: SCM vs. DiD (Osvaldo). Goes inside \section{Extensions: ...},
+% before the donor/predictor sensitivity subsection.
+% Source: part2_DiD/did_analysis.Rmd
+% Figure needed in figures/: did_vs_scm_gaps.pdf
+% ===============================================================
+
+\subsection{Synthetic control versus difference-in-differences}
+\label{sec:did}
+
+To test whether the conclusion depends on the estimator, we estimate DiD under
+the baseline design in \cref{tab:design}: the same 38 comparison states,
+pre- and post-treatment periods, and target $\bar\tau$ in \cref{eq:estimand}.
+\vspace{-1em}
+\paragraph{Estimator.}
+With $\bar Y_{C,t}=\frac{1}{38}\sum_{j=1}^{38}Y_{jt}$ the unweighted comparison
+average, DiD imputes
+\begin{equation}
+ \widehat Y^{\mathrm{DiD}}_{\mathrm{CA},t}(0)=\bar Y_{C,t}
+ +\frac{1}{19}\sum_{s=1970}^{1988}\left(Y_{\mathrm{CA},s}-\bar Y_{C,s}\right),
+ \label{eq:did}
+\end{equation}
+so that the average effect is the two-by-two contrast
+$\widehat\tau_{\mathrm{DiD}}=(\bar Y^{\mathrm{post}}_{\mathrm{CA}}-\bar Y^{\mathrm{pre}}_{\mathrm{CA}})
+-(\bar Y^{\mathrm{post}}_{C}-\bar Y^{\mathrm{pre}}_{C})
+=(60.35-116.21)-(102.06-130.57)=-27.35$, identical to the treatment coefficient
+in a two-way fixed-effects regression. Comparing \cref{eq:did} with
+\cref{eq:scm}, DiD is a synthetic control with fixed weights $w_j=1/38$ plus a
+constant intercept. It is valid only if California and the unweighted average
+would have moved in parallel without the program. Because the estimators differ
+only in how they form the counterfactual, any disagreement should also appear
+as different pre-treatment gaps. With only one treated state, conventional
+clustered standard errors are not reliable, so we reuse the placebo design of
+\cref{sec:scm}: each of the 39 states is treated in turn, and we report the
+share of assignments whose average effect is at least as negative as
+California's ($p_{\mathrm{eff}}$) and the share with $R_i\geq R_{\mathrm{CA}}$
+in \cref{eq:mspe} ($p_{\mathrm{ratio}}$).
+\vspace{-1em}
+\paragraph{Results.}
+DiD estimates an average effect of $-27.35$ packs per person per year, a
+31.19\% reduction. This is 8.49 packs, or about 45\%, larger in magnitude than the SCM
+estimate of $-18.86$ (23.81\%). The two estimators agree on the direction of
+the effect but not its size.
+
+\begin{figure}[htbp]
+\centering
+\projectfigure{did_vs_scm_gaps.pdf}{0.7}
+\caption{Annual effect estimates $\widehat\tau_t$ under SCM and under DiD with
+the baseline (1970--1988) and an additional (1980--1988) pre-treatment period.
+A credible counterfactual should give gaps near 0 before 1989.}
+\label{fig:did-gaps}
+\end{figure}
+
+\Cref{fig:did-gaps} shows that the disagreement predates treatment.
+California's sales fell relative to the comparison average by about 1.85 packs
+per year over 1970--1980 but by only 0.33 over 1981--1988, so parallel trends
+fails over the full pre-treatment period. Because \cref{eq:did} fits one
+intercept to this drifting gap, the baseline DiD gap falls from $+17.3$ in 1970
+to an average of $-5.9$ over 1981--1987, when the SCM gap averages $-0.4$
+(pre-treatment RMSPE 7.16 versus 1.78). Most of the post-treatment difference
+is therefore a continuation of a gap that SCM's fitted weights remove and DiD's
+equal weights do not.
+
+Placebo evidence is also weaker. California's DiD estimate ranks fourth of 39
+on both statistics ($p_{\mathrm{eff}}=p_{\mathrm{ratio}}=4/39=0.103$), compared
+with $2/39$ and $1/39$ under SCM. The three larger placebo effects (New
+Hampshire, Nevada, and North Carolina) belong to states with very poor DiD fits
+(pre-treatment RMSPE 19.6--30.0). California ranks first once states with
+pre-treatment MSPE above five times California's are dropped. California's own
+DiD pre-MSPE (51.23) is about 16 times its SCM value, however, so this filter
+removes only three states.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Average effect over 1989--2000. Rows below the baseline DiD are
+additional analyses, not replacements for the proposal's baseline. Reduction
+follows \cref{sec:scm}; $p_{\mathrm{eff}}$ and $p_{\mathrm{ratio}}$ are placebo
+rank statistics over 39 assignments.}
+\label{tab:did}
+\begin{tabularx}{\linewidth}{@{}Ylrrrrr@{}}
+\toprule
+Estimator & Pre-period & Effect & Reduction (\%) & Pre RMSPE
+  & $p_{\mathrm{eff}}$ & $p_{\mathrm{ratio}}$ \\
+\midrule
+SCM (\cref{sec:scm})   & 1970--1988 & $-18.86$ & 23.81 & 1.78 & 2/39 & 1/39 \\
+DiD, baseline          & 1970--1988 & $-27.35$ & 31.19 & 7.16 & 4/39 & 4/39 \\
+\addlinespace
+DiD                    & 1975--1988 & $-23.70$ & 28.20 & 3.67 & 4/39 & 1/39 \\
+DiD                    & 1980--1988 & $-21.29$ & 26.08 & 1.46 & 2/39 & 1/39 \\
+DiD                    & 1985--1988 & $-20.45$ & 25.31 & 1.46 & 2/39 & 2/39 \\
+DiD, 1988 excluded     & 1970--1987 & $-27.87$ & 31.59 & 6.99 & 4/39 & 5/39 \\
+DiD + linear trend     & 1970--1988 & $-8.26$  & 12.04 & 2.39 & 8/39 & 7/39 \\
+DiD + linear trend     & 1980--1988 & $-16.86$ & 21.84 & 0.97 & 4/39 & 2/39 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Sensitivity.}
+Restricting the pre-treatment period to years when the gap was roughly flat
+moves DiD toward SCM ($-21.29$ for 1980--1988 and $-20.45$ for 1985--1988), with
+pre-treatment fit and placebo ranks comparable to SCM's (\cref{tab:did}).
+Excluding 1988, when Proposition 99 passed, changes little ($-27.87$), so
+anticipation does not explain the difference. A California-specific linear
+trend is unstable: fitted over 1970--1988 it extrapolates the 1970s decline and
+shrinks the estimate to $-8.26$, but fitted over 1980--1988 it gives $-16.86$.
+
+\paragraph{Implications.}
+The direction of the effect is robust to the estimator, but its magnitude is
+not. Under the baseline design, DiD overstates the reduction by about 45\%
+because the unweighted comparison average does not share California's
+pre-1989 trajectory. Restricted to years in which parallel trends is
+plausible, DiD agrees with SCM to within about 2.5 packs. That window was
+chosen after inspecting the data, however, whereas SCM selects its comparison
+by an explicit pre-treatment fit criterion. The comparison therefore supports
+the original study's choice of SCM over a conventional DiD design.
+
+\subsection{Reconstructing Synthetic California}
+\label{sec:reconstructca}
+To assess the robustness of the estimated effect of Proposition 99, we examined how alternative constructions of Synthetic California influenced the estimated treatment effect, pre-treatment fit, and strength of placebo-based evidence.
+
+First, we conducted a leave-one-donor-out analysis where we removed one positively weighted donor state at a time while holding the original predictor specification constant. This allowed us to assess whether particular states disproportionately influenced the estimated treatment effect. Then, we removed predictor variables and modified historical cigarette-sales predictors while holding the original donor states constant to measure pre-treatment fit.
+
+We evaluated the resulting synthetic controls using three metrics: the average estimated treatment effect over the post-intervention period (1989–2000), the root mean squared prediction error (RMSPE) over the pre-intervention period (1970–1988), and the placebo rank proportion based on the ratio of post-treatment to pre-treatment mean squared prediction error (MSPE).
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.49\linewidth}
+    \centering
+    \projectfigure{effect_comparison.png}{1}
+    \caption{Average treatment effects over 1989--2000
+    under alternative donor and predictor specifications.}
+    \label{fig:effect-comparison}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+    \centering
+    \projectfigure{pre_fit_comparison.png}{1}
+    \caption{Pre-treatment RMSPE over 1970--1988.
+    Lower values indicate better fit.}
+    \label{fig:pre-fit-comparison}
+\end{minipage}
+\end{figure}
+
+% \begin{figure}[htbp]
+% \centering
+% \projectfigure{effect_comparison.png}{0.8}
+% \caption{Sensitivity of Estimated Treatment Effects to Alternative Synthetic Control Specifications: Average estimated treatment effects of Proposition 99 over the post-treatment period (1989–2000) under alternative donor state (green) and predictor (blue) specifications.}
+% \label{fig:did-gaps}
+% \end{figure}
+\vspace{-2em}
+\paragraph{Treatment Effect Robustness.} 
+As shown in Figure 6, the estimated average treatment effect remained negative across all alternative constructions of Synthetic California, ranging from $-20.53$ to $-17.48$ packs per capita annually, compared with the baseline estimate of $-18.86$ packs per capita from the replication. This suggests that the estimated reduction in cigarette sales is relatively robust to changes in donor selection and predictor specification.
+
+Among the donor-pool modifications, excluding Nevada produced the largest estimated reduction in cigarette sales at 20.53 packs per capita annually, while excluding Montana produced the smallest estimated reduction at 17.48 packs per capita annually. These results suggest that Nevada and Montana were the most influential in shifting the magnitude of the estimated treatment effect.
+
+Among the predictor variables, removing beer consumption produced the largest deviation from the replication estimate, yielding an estimated treatment effect of $-17.61$ packs per capita annually. Removing cigarette prices and demographic information also reduced the magnitude of the estimated effect, while removing income had a relatively small impact. Adding 1985 cigarette sales as an additional predictor produced an estimate of $-18.88$, which is very similar to the replication baseline.
+
+% \begin{figure}[htbp]
+% \centering
+% \projectfigure{pre_fit_comparison.png}{0.8}
+% \caption{Pre-Treatment Fit Across Alternative Synthetic Control Specifications: Pre-treatment root mean squared prediction error (RMSPE) over 1970–1988 for alternative donor-pool (green) and predictor (blue) specifications, with the baseline specification shown in red. A lower RMSPE indicates a closer match between the observed and synthetic outcomes during the pre-intervention period.}
+% \label{fig:did-gaps}
+% \end{figure}
+
+\paragraph{Pre-Treatment Fit.} While the estimated treatment effect remained relatively stable, the quality of pre-treatment fit was more sensitive to the construction of Synthetic California. We measured pre-treatment fit using RMSPE, which captures the magnitude of the differences between actual and synthetic California before Proposition 99 was implemented.
+
+As shown in Figure 7, the baseline specification achieved a pre-treatment RMSPE of approximately 1.78. Removing 1975 cigarette sales from the predictor specification resulted in the largest deterioration in pre-treatment fit, increasing RMSPE to 4.20, which is approximately 2.36 times the baseline value. This finding highlights the importance of incorporating historical outcome information when constructing a synthetic control. Among the donor-pool modifications, excluding Utah resulted in the greatest change in pre-treatment fit, increasing RMSPE to 2.72. Excluding Nevada also worsened pre-treatment fit, increasing RMSPE to 2.44.
+
+Removing income increased RMSPE to 2.60, despite having a relatively small impact on the estimated treatment effect. In contrast, adding 1985 cigarette sales produced an RMSPE of 1.79, indicating that the additional historical outcome predictor provided little improvement over the original specification.
+
+\begin{figure}[htbp]
+\centering
+\projectfigure{sensitivity_placebo_rank.png}{0.85}
+\caption{Sensitivity of California’s Placebo Rank Across Alternative Specifications. Placebo rank proportion based on the ratio of post-treatment to pre-treatment mean squared prediction error (MSPE) under synthetic control specifications. Placebo states with pre-treatment MSPE exceeding five times California’s pre-treatment MSPE are excluded. Lower rank proportions indicate stronger placebo-based evidence.}
+\label{fig:sensitivity-placebo-rank}
+\end{figure}
+\vspace{-2em}
+\paragraph{Placebo-Based Evidence.} To evaluate whether we would observe similarly large differences in states that did not receive the intervention, we conducted a placebo analysis under alternative donor-pool and predictor specifications. For each specification, we hypothetically assigned the intervention to other states, constructed synthetic controls, and calculated the ratio of post-treatment to pre-treatment MSPE for California and each placebo state. We filtered to states within five times California’s corresponding pre-treatment MSPE to ensure that California is compared with states with reasonably fitted synthetic controls. We then calculated California’s placebo rank proportion as the proportion of retained states, including California itself, whose post/pre-treatment MSPE ratios were at least as large as California’s. A smaller rank proportion indicates that California’s post-treatment divergence is more unusual relative to the comparison states.
+
+As shown in Figure 8, the baseline specification produced a placebo rank proportion of 0.036, with California exhibiting the largest post/pre-treatment MSPE ratio among the 28 retained states. Excluding Nevada, excluding New Mexico, adding 1985 cigarette sales, and excluding age maintained similarly low rank proportions. However, excluding Utah increased the rank proportion to 0.161, while removing 1975 cigarette sales and income increased it to 0.147 and 0.129, respectively.
+
+Across the 15 specifications evaluated, eight produced placebo rank proportions below the conventional 0.05 reference threshold, while seven exceeded it. These findings suggest that although the estimated treatment effect remains relatively stable, the strength of placebo-based evidence is more sensitive to donor selection and predictor specification.
+\vspace{-1em}
 \section{Additional Comparison: Bracketing}
 \label{sec:bracketing}
-\todo{Form lower- and upper-sales control groups using average sales over
-1970--1980, estimate DiD against each group using 1981--1988 as the pre-treatment
-period and 1989--2000 as the post-treatment period, and assess whether the
-bracketed effect interval excludes zero. State the bracketing assumptions and
-distinguish the estimated bracket from sampling uncertainty.}
+\vspace{-1em}
+To assess the robustness of the estimated effect of California's Proposition 99, we conducted a bracketing analysis based on the approach described by Hasegawa, Webster, and Small (2019). The purpose of this approach is to examine whether the estimated effect is sensitive to alternative comparison groups that may differ in their levels of unmeasured confounding. We first used average per-capita cigarette sales from 1970 through 1980 to classify the 38 control states into two groups relative to California. States with average cigarette sales below California's average were assigned to the lower control group, while states with averages above California's were assigned to the upper control group. This produced a lower control group of 20 states and an upper control group of 18 states. We then conducted separate difference-in-differences (DiD) analyses comparing California with each control group. The before period was defined as 1981--1988, and the after period as 1989--2000, corresponding to the implementation of Proposition 99 in 1989. Each control state was given equal weight when calculating its group's average cigarette sales.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.4\linewidth}
+    \centering
+    \projectfigure{bracketing_trends.png}{1}
+    \caption{Cigarette sales in California and the lower
+    and upper control groups, 1981--2000.}
+    \label{fig:bracketing-trends}
+\end{minipage}\hspace{4em}
+\begin{minipage}[t]{0.4\linewidth}
+    \centering
+    \projectfigure{bracketing_did.png}{1}
+    \caption{DiD estimates across grouping periods,
+    with approximate 95\% intervals.}
+    \label{fig:bracketing-did}
+\end{minipage}
+\end{figure}
+
+\subsection{Main Results}
+
+During the 1981--1988 before period, average cigarette sales were 104.96 packs per capita in California, 110.37 in the lower control group, and 142.72 in the upper control group. It should be noted that, although the lower control group's average cigarette sales were below those of the upper control group during the before period, California's average was below both groups. The results should be interpreted as comparisons with lower- and higher-sales control groups rather than as a complete application of the paper's formal bracketing procedure. The DiD estimate comparing California with the lower control group was $-24.60$ packs per capita. The estimate comparing California with the upper control group was $-17.00$ packs per capita. Both estimates were negative, indicating that cigarette sales declined more in California than in either comparison group after Proposition 99 was implemented.
+
+
+
+% \begin{figure}[H]
+%   \centering
+%   \includegraphics[width=0.6\linewidth]{bracketing_trends.png}
+%   \caption{Average per-capita cigarette sales in California and the lower and upper control groups from 1981 to 2000. The dashed vertical line marks the implementation of Proposition 99 in 1989. Control-group averages give equal weight to each state.}
+%   \label{fig:bracketing-trends}
+% \end{figure}
+
+Figure~\ref{fig:bracketing-trends} illustrates the differences in cigarette sales over time. Although cigarette sales declined in all three groups, California experienced a particularly pronounced decline after Proposition 99 was implemented. This pattern is consistent with the negative DiD estimates.
+
+\subsection{Sensitivity Analyses}
+
+To examine whether the results depended on the years used to construct the control groups, we repeated the analysis using three alternative grouping periods: 1974--1980, 1976--1980, and 1978--1980. For each period, states were reclassified according to their average cigarette sales relative to California, while the same 1981--1988 and 1989--2000 DiD periods were retained.
+
+% NOTE: the 1974/1976/1978 rows below are copied from the Word doc as written.
+% My own re-run of the same method on the Prop 99 data gave these two-decimal values:
+%   1970 Upper  -16.95 [-22.99, -10.92]
+%   1974 Lower  -24.47 [-28.56, -20.39]   1974 Upper  -18.14 [-23.72, -12.57]
+%   1976 Lower  -24.40 [-28.13, -20.67]   1976 Upper  -19.20 [-24.32, -14.07]
+%   1978 Lower  -23.71 [-28.39, -19.02]   1978 Upper  -20.00 [-24.66, -15.34]
+% Compare with print(all_results) in the R script before submitting.
+\begin{table}[H]
+  \centering
+  \caption{Difference-in-differences estimates across alternative grouping periods}
+  \label{tab:bracketing-did}
+  \begin{tabular}{llccc}
+    \toprule
+    Grouping period & Control group & Number of states & DiD estimate & Approx.\ 95\% interval \\
+    \midrule
+    1970--1980 & Lower & 20 & $-24.60$ & $[-28.51,\ -20.68]$ \\
+    1970--1980 & Upper & 18 & $-17.00$ & $[-22.99,\ -10.92]$ \\
+    1974--1980 & Lower & 17 & $-24.50$ & $[-28.60,\ -20.40]$ \\
+    1974--1980 & Upper & 21 & $-18.10$ & $[-23.70,\ -12.60]$ \\
+    1976--1980 & Lower & 13 & $-24.40$ & $[-28.10,\ -20.70]$ \\
+    1976--1980 & Upper & 25 & $-19.20$ & $[-24.30,\ -14.10]$ \\
+    1978--1980 & Lower & 10 & $-23.70$ & $[-28.40,\ -19.00]$ \\
+    1978--1980 & Upper & 28 & $-20.00$ & $[-24.70,\ -15.30]$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The results were consistent in direction across all four grouping periods. All eight DiD estimates were negative, and all of their approximate 95\% confidence intervals excluded zero. However, the observed-outcome bracketing condition was satisfied only in the 1978--1980 specification, meaning that the other specifications provide comparisons against lower- and higher-sales groups without fully reproducing the bracketing arrangement described in Hasegawa et al.\ (2019). The lower-group estimates ranged from $-24.6$ to $-23.7$ packs per capita, while the upper-group estimates ranged from $-20.0$ to $-17.0$ packs per capita. This indicates that California experienced a larger estimated reduction in cigarette sales than either comparison group across all four specifications. The lower-group estimates were particularly stable across grouping periods. Although the upper-group estimates varied somewhat more, they remained negative throughout. Thus, the overall finding did not appear to depend on the particular grouping period used to construct the comparison groups.
+
+% \bigskip\bigskip
+% \begin{figure}[H]
+%   \centering
+%   \includegraphics[width=0.7\linewidth]{bracketing_did.png}
+%   \caption{DiD estimates for the lower and upper control groups across the four grouping periods. Error bars represent the approximate 95\% intervals reported in Table~\ref{tab:bracketing-did}.}
+%   \label{fig:bracketing-did}
+% \end{figure}
+
+Figure~\ref{fig:bracketing-did} provides a visual comparison of the estimates across the four specifications. The lower-group estimates remain relatively stable, while the upper-group estimates become somewhat more negative as the grouping period narrows. Nevertheless, all estimates remain negative, and all the approximate intervals shown exclude zero.
+
+\subsection{Ordering Checks}
+
+We also examined the ordering of average cigarette sales during the 1981--1988 before period. The lower control group's average was below the upper control group's average in all four specifications. However, California's average cigarette sales fell strictly between the two control-group averages only in the 1978--1980 specification. For the primary 1970--1980 specification, California's before-period average was 104.96 packs per capita, compared with 110.37 in the lower group and 142.72 in the upper group. Thus, although the lower group's average was below the upper group's average, California's average was slightly below the lower group's average.
+
+This distinction is important when interpreting the bracketing analysis. The lower-versus-upper ordering and the stricter condition that California's observed average fall between the two group averages are separate checks.
+
+\subsection{Interpretation and Limitations}
+
+The bracketing analysis provides an additional robustness check by comparing California with two sets of states that had lower and higher cigarette sales during the grouping period. The consistently negative estimates across both comparison groups and all four grouping periods suggest that the findings are not driven solely by the choice of one comparison group or one grouping period. However, the analysis does not eliminate all concerns about unmeasured confounding. Its causal interpretation depends on assumptions about how unmeasured confounding differs across the treated and comparison groups. Overall, the analysis provides additional evidence consistent with Prop. 99 having reduced cigarette sales in California relative to the comparison groups. The negative estimates remain consistent across alternative grouping periods, suggesting that the direction of the findings does not depend heavily on the specific years used to construct the control groups.
 
 \section{Discussion and Conclusion}
 \label{sec:discussion}
+Our analyses broadly support the finding of \citet{adh2010}
+that Proposition 99 reduced California's cigarette sales.
+The replication estimates an average reduction of 18.86 packs
+per person per year over 1989-2000 (23.81\%). Alternative donor and predictor
+specifications preserve the negative effect, although placebo
+evidence varies. DiD also yields a negative estimate, but its
+magnitude depends on the pre-treatment window and trend
+specification, highlighting the importance of counterfactual
+construction and pre-treatment fit.
 
-\todo{Write a synthesis rather than repeating each results table:
-(1) how closely the baseline reproduces the paper;
-(2) whether SCM and DiD agree on direction and magnitude;
-(3) which donor/predictor choices matter most; and
-(4) what the bracketing comparison adds.
-Explain disagreements using counterfactual assumptions, fit, weighting, and
-different pre-treatment windows where relevant.}
+The grouped-control comparisons provide further evidence
+consistent with a reduction, but the primary specification
+fails the observed-ordering check and does not establish formal
+causal bounds. Overall, the direction is stable across the
+analyses, while the magnitude and evidential strength remain
+design-dependent. Causal interpretation requires a credible
+counterfactual without important spillovers or concurrent
+California-specific shocks. The results concern tax-paid sales
+and cannot separately identify the program's tax and media effects.
 
-\todo{Discuss shared limitations: no randomized policy assignment, possible
-California-specific concurrent changes, spillovers/cross-border purchasing,
-tax-paid sales versus consumption, one treated state, and numerical optimization.
-Do not claim to separate the tax, media, and subsequent policy components.
-Conclude with a calibrated answer to the robustness question.}
+\section*{Acknowledgments}
 
-\paragraph{Reproducibility.}
-Part 1 is implemented in \texttt{part_i_replication/replication.Rmd}; the report imports its
-existing PDF figures. Source data are retrieved from the authors' software
-repository and verified by checksum in that analysis.
-\todo{Record the final software versions and commit, exact Part 2/extension
-script locations, and commands needed to recreate all reported results.
-Remove writing prompts and verify every numeric entry and figure caption before submission.}
+We thank Dr. Dylan Small for his valuable feedback and guidance on
+this project.
 
 \bibliographystyle{plainnat}
 \bibliography{references}
 
-\ifincludeappendix
-\clearpage
 \appendix
-\section{Additional Replication Diagnostics}
-% Include only if the course page limit allows; keep the main conclusions
-% and essential diagnostics in the main text.
-\todo{Add donor weights, predictor balance, full placebo cutoff counts, and
-group membership as needed. This appendix is optional, not an exemption from
-the course's page limit.}
-\begin{figure}[htbp]
-\centering
-\projectfigure{figure6_placebos_5x.pdf}{0.75}
-\caption{State placebo gaps restricted to five times California's pre-MSPE.}
-\label{fig:placebos}
-\end{figure}
-\begin{figure}[htbp]
-\centering
-\projectfigure{figure8_mspe_ratios.pdf}{0.75}
-\caption{Post/pre MSPE ratios for all 39 assignments.}
-\label{fig:ratios}
-\end{figure}
-\fi
+\section{Reproducibility}
+\label{app:reproducibility}
+
+The analysis code and reported outputs are available at
+\url{https://github.com/Youni2017/Synthetic_CA}
+(commit \texttt{f240314}). The repository is organized into
+four parts:
+\path{part_i_replication/} contains the SCM replication;
+\path{part_ii_did/} contains the DiD comparisons;
+\path{part_iii_sensitivity/} contains donor/predictor
+sensitivity analyses and specification-specific placebos;
+and \path{part_iv_bracketing/} contains the grouped-control
+comparisons. Course requirements, the proposal, and reference
+papers are stored in \path{material/}.
+
+All analyses use the authors' original 39-state panel,
+verified by a SHA-256 checksum. With R and Pandoc installed,
+run the following commands from the repository root:
+\begin{verbatim}
+Rscript scripts/00_setup.R
+Rscript scripts/run_all.R
+\end{verbatim}
+
+The original SCM replication used R 4.5.2 and
+\texttt{Synth} 1.1-10; software versions and numerical
+optimization may affect results. Part II uses the Part I
+SCM benchmark, whereas construction sensitivity uses
+a separate, unrefined baseline.
 
 \end{document}
